@@ -1,4 +1,3 @@
-# -*- coding: utf-8 -*-
 """
 Phase 1 - controlled dataset verification, cleaning and freeze.
 
