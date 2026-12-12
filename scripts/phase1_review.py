@@ -115,22 +115,20 @@ def cmd_assign(a):
                 f"near-duplicate ({r['cosine']}) of {r['split']} row {r['split_id']}: {r['split_text']!r}")
     wide["auto_flag"] = wide.group_id.map(lambda g: " | ".join(flags.get(g, [])))
     os.makedirs(SHEETS, exist_ok=True)
-    for i in range(N_REVIEWERS):
-        part = wide[wide.rid == i].sort_values("group_id")
-        sheet = pd.DataFrame({"group_id": part.group_id, "round": "1",
-                              "reviewer": reviewer_name(i), "gold_sentiment": part.gold_sentiment,
-                              "devanagari": part.devanagari, "romanized": part.romanized,
-                              "code_mixed": part.code_mixed,
-                              "auto_flag": part.auto_flag})
-        for c in SHEET_COLS:
-            if c not in sheet:
-                sheet[c] = ""
-        path = f"{SHEETS}/review_round1_person{i + 1}.csv"
-        if os.path.exists(path) and not a.force:
-            print(f"SKIP {path} exists (use --force to overwrite - this DISCARDS verdicts)")
-            continue
-        write(sheet[SHEET_COLS], path, bom=True)
-        print(f"{path}: {len(sheet)} triplets  {part.gold_sentiment.value_counts().to_dict()}")
+    wide = wide.sort_values(["rid", "group_id"])
+    sheet = pd.DataFrame({"group_id": wide.group_id, "round": "1",
+                          "reviewer": wide.rid.map(reviewer_name), "gold_sentiment": wide.gold_sentiment,
+                          "devanagari": wide.devanagari, "romanized": wide.romanized,
+                          "code_mixed": wide.code_mixed, "auto_flag": wide.auto_flag})
+    for c in SHEET_COLS:
+        if c not in sheet:
+            sheet[c] = ""
+    path = f"{SHEETS}/review_round1.csv"
+    if os.path.exists(path) and not a.force:
+        sys.exit(f"{path} exists (use --force to overwrite - this DISCARDS verdicts)")
+    write(sheet[SHEET_COLS], path, bom=True)
+    print(f"{path}: {len(sheet)} triplets in one sheet; per reviewer:")
+    print(sheet.groupby("reviewer").gold_sentiment.value_counts().unstack(fill_value=0))
 
 
 # ----------------------------------------------------------------------------- merge/validate
@@ -210,17 +208,16 @@ def cmd_revisions(a):
         return
     out = pd.DataFrame(new)
     n = int(out["round"].iloc[0])
-    for rv, part in out.groupby("reviewer"):
-        path = f"{SHEETS}/review_round{n}_person{rv.split()[-1]}.csv"
-        write(part[SHEET_COLS], path, bom=True)
-        print(f"{path}: {len(part)} revised triplets for re-review")
+    path = f"{SHEETS}/review_round{n}.csv"
+    write(out[SHEET_COLS], path, bom=True)
+    print(f"{path}: {len(out)} revised triplets for re-review (reviewer column = someone other than the original)")
 
 
 def cmd_apply_ai(a):
     """Copy AI pre-screen verdicts into blank review rows. Humans must still confirm each row."""
     ai = read(a.ai_file).set_index("group_id")
     n = 0
-    for f in sorted(glob.glob(f"{SHEETS}/*round1*.csv")):
+    for f in sorted(glob.glob(f"{SHEETS}/review_round1.csv")):
         d = read(f)
         for c in SHEET_COLS:
             if c not in d:
