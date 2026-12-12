@@ -1,0 +1,22 @@
+file,id,group_id,script,sentiment,action,text
+train,romanized_68,romanized_pair_68,romanized,negative,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
+train,romanized_74,romanized_pair_74,romanized,positive,drop_conflicting_label,Aasuu aayo hjr roko dekhera
+train,romanized_703,romanized_pair_703,romanized,positive,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
+train,romanized_881,romanized_pair_881,romanized,negative,drop_conflicting_label,Aasuu aayo hjr roko dekhera
+train,romanized_dev_68,romanized_pair_68,devanagari,negative,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
+train,romanized_dev_74,romanized_pair_74,devanagari,positive,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
+train,romanized_dev_703,romanized_pair_703,devanagari,positive,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
+train,romanized_dev_881,romanized_pair_881,devanagari,negative,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
+train,nepsee_1827904383398404342,nepsee_1827904383398404342,devanagari,positive,drop_exact_duplicate,गौरा पर्वको सबैमा हार्दिक शुभकामना।
+train,nepsee_2032644897967321558,nepsee_2032644897967321558,devanagari,negative,drop_exact_duplicate,नेकपा एमालेका अध्यक्ष एवं पूर्वप्रधानमन्त्री केपी शर्मा ओलीज्यूका पूजनीय पिता मोहनप्रसाद ओलीज्यूको असामयिक निधनको दुःखद खबरले मर्माहत बनाएको छ।
+unified,romanized_68,romanized_pair_68,romanized,negative,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
+unified,romanized_74,romanized_pair_74,romanized,positive,drop_conflicting_label,Aasuu aayo hjr roko dekhera
+unified,romanized_703,romanized_pair_703,romanized,positive,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
+unified,romanized_881,romanized_pair_881,romanized,negative,drop_conflicting_label,Aasuu aayo hjr roko dekhera
+unified,romanized_dev_68,romanized_pair_68,devanagari,negative,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
+unified,romanized_dev_74,romanized_pair_74,devanagari,positive,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
+unified,romanized_dev_703,romanized_pair_703,devanagari,positive,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
+unified,romanized_dev_881,romanized_pair_881,devanagari,negative,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
+unified,nepsee_1827904383398404342,nepsee_1827904383398404342,devanagari,positive,drop_exact_duplicate,गौरा पर्वको सबैमा हार्दिक शुभकामना।
+unified,nepsee_2032644897967321558,nepsee_2032644897967321558,devanagari,negative,drop_exact_duplicate,नेकपा एमालेका अध्यक्ष एवं पूर्वप्रधानमन्त्री केपी शर्मा ओलीज्यूका पूजनीय पिता मोहनप्रसाद ओलीज्यूको असामयिक निधनको दुःखद खबरले मर्माहत बनाएको छ।
+unified,romanized_789,romanized_pair_789,romanized,neutral,drop_exact_duplicate,ATM niskyo dde?
