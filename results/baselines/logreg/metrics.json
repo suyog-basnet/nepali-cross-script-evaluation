@@ -1,0 +1,85 @@
+{
+  "model": "TF-IDF + Logistic Regression",
+  "fit_on": "train",
+  "features": "char_2-5",
+  "C": 3.0,
+  "train_seconds": 3.9,
+  "validation": {
+    "n": 1571,
+    "accuracy": 0.709102482495226,
+    "macro_precision": 0.7108801812982478,
+    "macro_recall": 0.7089739419075087,
+    "macro_f1": 0.7097533214735071,
+    "per_class": {
+      "negative": {
+        "precision": 0.6963562753036437,
+        "recall": 0.694949494949495,
+        "f1": 0.6956521739130435,
+        "support": 495
+      },
+      "neutral": {
+        "precision": 0.650709219858156,
+        "recall": 0.6758747697974218,
+        "f1": 0.6630532971996387,
+        "support": 543
+      },
+      "positive": {
+        "precision": 0.7855750487329435,
+        "recall": 0.7560975609756098,
+        "f1": 0.7705544933078394,
+        "support": 533
+      }
+    },
+    "per_script": {
+      "devanagari": {
+        "n": 376,
+        "accuracy": 0.699468085106383,
+        "macro_f1": 0.6914970031623332
+      },
+      "romanized": {
+        "n": 1195,
+        "accuracy": 0.7121338912133891,
+        "macro_f1": 0.7144388058121743
+      }
+    }
+  },
+  "test": {
+    "n": 1563,
+    "accuracy": 0.6903390914907229,
+    "macro_precision": 0.6947327207582061,
+    "macro_recall": 0.6884197397257888,
+    "macro_f1": 0.6902074986115272,
+    "per_class": {
+      "negative": {
+        "precision": 0.6897321428571429,
+        "recall": 0.6319018404907976,
+        "f1": 0.6595517609391676,
+        "support": 489
+      },
+      "neutral": {
+        "precision": 0.61,
+        "recall": 0.6879699248120301,
+        "f1": 0.6466431095406361,
+        "support": 532
+      },
+      "positive": {
+        "precision": 0.7844660194174757,
+        "recall": 0.7453874538745388,
+        "f1": 0.7644276253547777,
+        "support": 542
+      }
+    },
+    "per_script": {
+      "devanagari": {
+        "n": 365,
+        "accuracy": 0.6986301369863014,
+        "macro_f1": 0.6826239811247001
+      },
+      "romanized": {
+        "n": 1198,
+        "accuracy": 0.6878130217028381,
+        "macro_f1": 0.6903169319869676
+      }
+    }
+  }
+}
