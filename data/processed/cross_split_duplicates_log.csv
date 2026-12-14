@@ -1,0 +1,3 @@
+id,group_id,text,sentiment,script,split,why
+nepsee_2032356691808043471:0,merged_nepsee_2032356691808043471:0,नेकपा एमालेका अध्यक्ष एवं पूर्वप्रधानमन्त्री केपी शर्मा ओलीज्यूका पूजनीय पिता मोहनप्रसाद ओलीज्यूको असमायिक निधनको दुःखद खबरले मर्माहत बनाएको छ।,negative,devanagari,train,shared_text
+nepsee_1827904383398404342:0,merged_nepsee_1827904383398404342:0,गौरा पर्वको सबैमा हार्दिक शुभकामना।,positive,devanagari,train,shared_text

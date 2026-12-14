@@ -1,22 +1,79 @@
 file,id,group_id,script,sentiment,action,text
-train,romanized_68,romanized_pair_68,romanized,negative,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
-train,romanized_74,romanized_pair_74,romanized,positive,drop_conflicting_label,Aasuu aayo hjr roko dekhera
-train,romanized_703,romanized_pair_703,romanized,positive,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
-train,romanized_881,romanized_pair_881,romanized,negative,drop_conflicting_label,Aasuu aayo hjr roko dekhera
-train,romanized_dev_68,romanized_pair_68,devanagari,negative,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
-train,romanized_dev_74,romanized_pair_74,devanagari,positive,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
-train,romanized_dev_703,romanized_pair_703,devanagari,positive,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
-train,romanized_dev_881,romanized_pair_881,devanagari,negative,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
-train,nepsee_1827904383398404342,nepsee_1827904383398404342,devanagari,positive,drop_exact_duplicate,गौरा पर्वको सबैमा हार्दिक शुभकामना।
-train,nepsee_2032644897967321558,nepsee_2032644897967321558,devanagari,negative,drop_exact_duplicate,नेकपा एमालेका अध्यक्ष एवं पूर्वप्रधानमन्त्री केपी शर्मा ओलीज्यूका पूजनीय पिता मोहनप्रसाद ओलीज्यूको असामयिक निधनको दुःखद खबरले मर्माहत बनाएको छ।
+train,nepsee_1491394692252303361:2,merged_nepsee_1491394692252303361:2,devanagari,positive,drop_exact_duplicate,सानो स्वरमा भएनि एउटा क्रान्ती घन्किन्छ पाप र पिडा बिच एउटा अर्को कवी जन्मिन्छ
+train,romanized_704,merged_romanized_pair_704,romanized,positive,drop_exact_duplicate,ma pani nisha ruyeko dekhera ruye
+train,romanized_dev_704,merged_romanized_pair_704,devanagari,positive,drop_exact_duplicate,मा पनि निशा रुएको देखेर रुए
+train,romanized_705,merged_romanized_pair_705,romanized,positive,drop_exact_duplicate,Dharei man parxa
+train,romanized_dev_705,merged_romanized_pair_705,devanagari,positive,drop_exact_duplicate,धरै मन पर्छ
+train,romanized_706,merged_romanized_pair_706,romanized,positive,drop_exact_duplicate,Dherai maya kathmandu bata
+train,romanized_dev_706,merged_romanized_pair_706,devanagari,positive,drop_exact_duplicate,धेरै माया काठमाण्डु बाट
+train,romanized_707,merged_romanized_pair_707,romanized,positive,drop_exact_duplicate,Mami sanga aajhai video haru aauna paryoooooo
+train,romanized_dev_707,merged_romanized_pair_707,devanagari,positive,drop_exact_duplicate,ममी सँग अझै भिडियो हरु आउन पर्योओ
+train,romanized_708,merged_romanized_pair_708,romanized,positive,drop_exact_duplicate,Dheraii dheraii maya didi
+train,romanized_dev_708,merged_romanized_pair_708,devanagari,positive,drop_exact_duplicate,धेरै माया दिदी
+train,romanized_787,merged_romanized_pair_69,romanized,neutral,drop_exact_duplicate,ATM paunu vayo ki naii nishha
+train,romanized_dev_787,merged_romanized_pair_69,devanagari,neutral,drop_exact_duplicate,एटिएम पाउनु भए कि नै निशा
+train,romanized_790,merged_romanized_pair_73,romanized,neutral,drop_exact_duplicate,Tapaiko Mamy Kun country basera aaunu vako ho
+train,romanized_dev_790,merged_romanized_pair_73,devanagari,neutral,drop_exact_duplicate,तपाईको ममी कुन कन्ट्री बसेर आउनु भको हो
+train,romanized_791,merged_romanized_pair_791,romanized,neutral,drop_exact_duplicate,Kun country dekhi aunu bhako
+train,romanized_dev_791,merged_romanized_pair_791,devanagari,neutral,drop_exact_duplicate,कुन कन्ट्री देखि आउनु भाको
+train,romanized_859,merged_romanized_pair_761,romanized,neutral,drop_exact_duplicate,Rabi ko nasa risi lai Pani lagechha
+train,romanized_dev_859,merged_romanized_pair_761,devanagari,neutral,drop_exact_duplicate,रबी को नसा रिसी लाई पनि लागेछ
+train,romanized_860,merged_romanized_pair_762,romanized,neutral,drop_exact_duplicate,Garo xa hoo yo tau kata parxa Nepal ho Aru nai tau hooo
+train,romanized_dev_860,merged_romanized_pair_762,devanagari,neutral,drop_exact_duplicate,गरो छ हो आ यो ताउ कता पर्छ नेपाल हो अरु नै होउ
+train,romanized_861,merged_romanized_pair_763,romanized,neutral,drop_exact_duplicate,Garo xa Damala g lai
+train,romanized_dev_861,merged_romanized_pair_763,devanagari,neutral,drop_exact_duplicate,गरो छ दमला ग लाई
+train,romanized_908,merged_romanized_pair_874,romanized,negative,drop_exact_duplicate,Vaisi aru ko video ma kukur hape jasari hasxas
+train,romanized_dev_908,merged_romanized_pair_874,devanagari,negative,drop_exact_duplicate,भैसी अरु को भिडियो मा कुकुर हेप जसरी हास्छस्
+train,romanized_1373,merged_romanized_pair_1373,romanized,negative,drop_exact_duplicate,Panauti lagaisakey ko thiyo tw bihanai
+train,romanized_dev_1373,merged_romanized_pair_1373,devanagari,negative,drop_exact_duplicate,पनौती लगाइसके को थियो त्व बिहानै
+test,romanized_909,merged_romanized_pair_875,romanized,negative,drop_exact_duplicate,Xikne chaine vanda dher ta na hasnu ni jabarjasti haseko ch haseko ch Randi ko ban haserai kama paisa
+test,romanized_dev_909,merged_romanized_pair_875,devanagari,negative,drop_exact_duplicate,छिक्ने चाइने भन्दा धेर ता न हास्नु नि जबर्जस्ती हासेको च राँदी को बन हासेरै कामा पैसा
+test,romanized_1447,merged_romanized_pair_1447,romanized,positive,drop_exact_duplicate,yo har nai hoina ho jeet nai ho
+test,romanized_dev_1447,merged_romanized_pair_1447,devanagari,positive,drop_exact_duplicate,यो हार नै होइन हो जीत
 unified,romanized_68,romanized_pair_68,romanized,negative,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
-unified,romanized_74,romanized_pair_74,romanized,positive,drop_conflicting_label,Aasuu aayo hjr roko dekhera
-unified,romanized_703,romanized_pair_703,romanized,positive,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
-unified,romanized_881,romanized_pair_881,romanized,negative,drop_conflicting_label,Aasuu aayo hjr roko dekhera
 unified,romanized_dev_68,romanized_pair_68,devanagari,negative,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
+unified,romanized_74,romanized_pair_74,romanized,positive,drop_conflicting_label,Aasuu aayo hjr roko dekhera
 unified,romanized_dev_74,romanized_pair_74,devanagari,positive,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
+unified,romanized_703,romanized_pair_703,romanized,positive,drop_conflicting_label,Aafhu pani runi hamlai pani rauni
 unified,romanized_dev_703,romanized_pair_703,devanagari,positive,drop_conflicting_label,आफु पनि रुनी हामलाई रौनी
+unified,romanized_881,romanized_pair_881,romanized,negative,drop_conflicting_label,Aasuu aayo hjr roko dekhera
 unified,romanized_dev_881,romanized_pair_881,devanagari,negative,drop_conflicting_label,असु आयो एचजेआर रोको देखेर
-unified,nepsee_1827904383398404342,nepsee_1827904383398404342,devanagari,positive,drop_exact_duplicate,गौरा पर्वको सबैमा हार्दिक शुभकामना।
-unified,nepsee_2032644897967321558,nepsee_2032644897967321558,devanagari,negative,drop_exact_duplicate,नेकपा एमालेका अध्यक्ष एवं पूर्वप्रधानमन्त्री केपी शर्मा ओलीज्यूका पूजनीय पिता मोहनप्रसाद ओलीज्यूको असामयिक निधनको दुःखद खबरले मर्माहत बनाएको छ।
+unified,romanized_1108,romanized_pair_1108,romanized,neutral,drop_conflicting_label,dami
+unified,romanized_dev_1108,romanized_pair_1108,devanagari,neutral,drop_conflicting_label,डमी
+unified,romanized_1113,romanized_pair_1113,romanized,positive,drop_conflicting_label,Dami dami
+unified,romanized_dev_1113,romanized_pair_1113,devanagari,positive,drop_conflicting_label,डमी
+unified,nepsee_1491394692252303361:2,nepsee_1491394692252303361:2,devanagari,positive,drop_exact_duplicate,सानो स्वरमा भएनि एउटा क्रान्ती घन्किन्छ पाप र पिडा बिच एउटा अर्को कवी जन्मिन्छ
+unified,nepsee_1827904383398404342:0,nepsee_1827904383398404342:0,devanagari,positive,drop_exact_duplicate,गौरा पर्वको सबैमा हार्दिक शुभकामना।
+unified,nepsee_2032644897967321558:0,nepsee_2032644897967321558:0,devanagari,negative,drop_exact_duplicate,नेकपा एमालेका अध्यक्ष एवं पूर्वप्रधानमन्त्री केपी शर्मा ओलीज्यूका पूजनीय पिता मोहनप्रसाद ओलीज्यूको असामयिक निधनको दुःखद खबरले मर्माहत बनाएको छ।
+unified,romanized_704,romanized_pair_704,romanized,positive,drop_exact_duplicate,ma pani nisha ruyeko dekhera ruye
+unified,romanized_dev_704,romanized_pair_704,devanagari,positive,drop_exact_duplicate,मा पनि निशा रुएको देखेर रुए
+unified,romanized_705,romanized_pair_705,romanized,positive,drop_exact_duplicate,Dharei man parxa
+unified,romanized_dev_705,romanized_pair_705,devanagari,positive,drop_exact_duplicate,धरै मन पर्छ
+unified,romanized_706,romanized_pair_706,romanized,positive,drop_exact_duplicate,Dherai maya kathmandu bata
+unified,romanized_dev_706,romanized_pair_706,devanagari,positive,drop_exact_duplicate,धेरै माया काठमाण्डु बाट
+unified,romanized_707,romanized_pair_707,romanized,positive,drop_exact_duplicate,Mami sanga aajhai video haru aauna paryoooooo
+unified,romanized_dev_707,romanized_pair_707,devanagari,positive,drop_exact_duplicate,ममी सँग अझै भिडियो हरु आउन पर्योओ
+unified,romanized_708,romanized_pair_708,romanized,positive,drop_exact_duplicate,Dheraii dheraii maya didi
+unified,romanized_dev_708,romanized_pair_708,devanagari,positive,drop_exact_duplicate,धेरै माया दिदी
+unified,romanized_787,romanized_pair_787,romanized,neutral,drop_exact_duplicate,ATM paunu vayo ki naii nishha
+unified,romanized_dev_787,romanized_pair_787,devanagari,neutral,drop_exact_duplicate,एटिएम पाउनु भए कि नै निशा
 unified,romanized_789,romanized_pair_789,romanized,neutral,drop_exact_duplicate,ATM niskyo dde?
+unified,romanized_dev_789,romanized_pair_789,devanagari,neutral,drop_exact_duplicate,एटिएम निस्क्यो द्दे
+unified,romanized_790,romanized_pair_790,romanized,neutral,drop_exact_duplicate,Tapaiko Mamy Kun country basera aaunu vako ho
+unified,romanized_dev_790,romanized_pair_790,devanagari,neutral,drop_exact_duplicate,तपाईको ममी कुन कन्ट्री बसेर आउनु भको हो
+unified,romanized_791,romanized_pair_791,romanized,neutral,drop_exact_duplicate,Kun country dekhi aunu bhako
+unified,romanized_dev_791,romanized_pair_791,devanagari,neutral,drop_exact_duplicate,कुन कन्ट्री देखि आउनु भाको
+unified,romanized_859,romanized_pair_859,romanized,neutral,drop_exact_duplicate,Rabi ko nasa risi lai Pani lagechha
+unified,romanized_dev_859,romanized_pair_859,devanagari,neutral,drop_exact_duplicate,रबी को नसा रिसी लाई पनि लागेछ
+unified,romanized_860,romanized_pair_860,romanized,neutral,drop_exact_duplicate,Garo xa hoo yo tau kata parxa Nepal ho Aru nai tau hooo
+unified,romanized_dev_860,romanized_pair_860,devanagari,neutral,drop_exact_duplicate,गरो छ हो आ यो ताउ कता पर्छ नेपाल हो अरु नै होउ
+unified,romanized_861,romanized_pair_861,romanized,neutral,drop_exact_duplicate,Garo xa Damala g lai
+unified,romanized_dev_861,romanized_pair_861,devanagari,neutral,drop_exact_duplicate,गरो छ दमला ग लाई
+unified,romanized_908,romanized_pair_908,romanized,negative,drop_exact_duplicate,Vaisi aru ko video ma kukur hape jasari hasxas
+unified,romanized_dev_908,romanized_pair_908,devanagari,negative,drop_exact_duplicate,भैसी अरु को भिडियो मा कुकुर हेप जसरी हास्छस्
+unified,romanized_909,romanized_pair_909,romanized,negative,drop_exact_duplicate,Xikne chaine vanda dher ta na hasnu ni jabarjasti haseko ch haseko ch Randi ko ban haserai kama paisa
+unified,romanized_dev_909,romanized_pair_909,devanagari,negative,drop_exact_duplicate,छिक्ने चाइने भन्दा धेर ता न हास्नु नि जबर्जस्ती हासेको च राँदी को बन हासेरै कामा पैसा
+unified,romanized_1373,romanized_pair_1373,romanized,negative,drop_exact_duplicate,Panauti lagaisakey ko thiyo tw bihanai
+unified,romanized_dev_1373,romanized_pair_1373,devanagari,negative,drop_exact_duplicate,पनौती लगाइसके को थियो त्व बिहानै
+unified,romanized_1447,romanized_pair_1447,romanized,positive,drop_exact_duplicate,yo har nai hoina ho jeet nai ho
+unified,romanized_dev_1447,romanized_pair_1447,devanagari,positive,drop_exact_duplicate,यो हार नै होइन हो जीत
