@@ -18,15 +18,15 @@
     ]
   },
   "selection_metric": "validation macro-F1 (ties -> smaller C)",
-  "n_train": 12385,
-  "n_val": 1571,
-  "n_test": 1563,
+  "n_train": 13092,
+  "n_val": 1630,
+  "n_test": 1641,
   "data_sha256": {
-    "train": "6ee0bbba532cc60196a65bb03af69b0c080b91c5d53d1d5a200501eab85e6dec",
-    "val": "666e2b67d2eeba3fc565f3c0d57a1faf769d04fcd5f6c0361b0a53f3a43456a6",
-    "test": "9604fe2439b42fbb3da864aa0229750524912e494fef7d97a4b653d15bdc6327"
+    "train": "387a01ee60eb7d0f618b7a793f1f3e83f795b766d9413e423eb7deb7820e0431",
+    "val": "637c1bb7c0f95f274f0aecaa557131818d5339ba61ff0713a0f6503b4bf11896",
+    "test": "32d53dbd2c59ec28464e33da441005a5adbe698a78520ce6b2eaa69b6e1193ed"
   },
   "sklearn": "1.9.1",
   "python": "3.13.3",
-  "run_utc": "2026-12-12T12:15:24+00:00"
+  "run_utc": "2026-12-14T09:47:40+00:00"
 }

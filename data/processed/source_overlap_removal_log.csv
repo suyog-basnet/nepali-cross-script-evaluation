@@ -1,0 +1,4 @@
+split,id,group_id,script,sentiment,why,text
+train,nepsee_1633282120776032256:0,merged_nepsee_1633282120776032256:0,devanagari,neutral,near_duplicate;,आज मार्च ८ अन्तर्राष्ट्रिय महिला दिवस ।
+train,romanized_78,merged_romanized_pair_78,romanized,positive,near_duplicate;,aaba 1 lakh ko cake katnuuuuuuuuuuuuuuuuuuu
+train,romanized_dev_78,merged_romanized_pair_78,devanagari,positive,group_partner,आबा आ लाख को केक कट्नुउउउउउउउउउउउ

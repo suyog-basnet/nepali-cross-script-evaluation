@@ -146,13 +146,13 @@ def load_reviews():
     return df, latest
 
 
-def validate(latest):
+def validate(latest, require_confirmation=True):
     errors, pending = [], []
     for _, r in latest.iterrows():
         g = r.group_id; ctx = f"{r._file}:{g}"
         if r.status == "":
             pending.append(g); continue
-        if r.ai_prefilled.strip().upper() == "Y" and not r.confirmed_by.strip() and r.status in STATUSES:
+        if require_confirmation and r.ai_prefilled.strip().upper() == "Y" and not r.confirmed_by.strip() and r.status in STATUSES:
             errors.append(f"{ctx}: verdict was pre-filled by AI - a human must read it and put their "
                           f"name in 'confirmed_by'")
         if r.status not in STATUSES:
@@ -214,9 +214,10 @@ def cmd_revisions(a):
 
 def cmd_apply_ai(a):
     """Copy AI pre-screen verdicts into blank review rows. Humans must still confirm each row."""
-    ai = read(a.ai_file).set_index("group_id")
+    ai_file = a.ai_file or (f"{REVIEW}/ai_review.csv" if a.round == 1 else f"{REVIEW}/ai_review_round{a.round}.csv")
+    ai = read(ai_file).set_index("group_id")
     n = 0
-    for f in sorted(glob.glob(f"{SHEETS}/review_round1.csv")):
+    for f in sorted(glob.glob(f"{SHEETS}/review_round{a.round}.csv")):
         d = read(f)
         for c in SHEET_COLS:
             if c not in d:
@@ -327,7 +328,7 @@ def cmd_dedup(a):
 # ----------------------------------------------------------------------------- finalize
 def cmd_finalize(a):
     all_rows, latest = load_reviews()
-    errors, pending = validate(latest)
+    errors, pending = validate(latest, require_confirmation=not a.ai_provisional)
     if errors:
         sys.exit("Fix these first:\n  " + "\n  ".join(errors))
     if pending and not a.allow_partial:
@@ -376,7 +377,11 @@ def cmd_finalize(a):
         "leakage": {"group_overlap": 0, "exact_text_overlap": 0, "near_duplicates_cos_ge_0.85": 0},
         "ai_prefilled_groups": int((latest.ai_prefilled.str.upper() == "Y").sum()),
         "human_confirmed_by": sorted(set(latest.confirmed_by.str.strip()) - {""}),
-        "human_verified": not pending,
+        "human_verified": (not pending) and (not a.ai_provisional)
+                          and bool((latest.ai_prefilled.str.upper() != "Y").all() or
+                                   (latest.confirmed_by.str.strip() != "").all()),
+        "verification": ("PROVISIONAL: AI pre-screen only, no human has confirmed these verdicts"
+                         if a.ai_provisional else "human confirmed"),
     }
     os.makedirs(os.path.dirname(SUMMARY), exist_ok=True)
     json.dump(summary, open(SUMMARY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
@@ -384,9 +389,13 @@ def cmd_finalize(a):
     if not pending:
         json.dump({"file": FINAL, "sha256": sha256(FINAL), "groups": int(n_g),
                    "frozen_utc": summary["controlled_phase1"]["finalized_utc"],
-                   "note": "Never edit, train on, augment from, or tune on this file."},
+                   "provisional": bool(a.ai_provisional),
+                   "human_verified": summary["controlled_phase1"]["human_verified"],
+                   "note": "Never edit, train on, augment from, or tune on this file."
+                           + (" PROVISIONAL freeze: AI-screened only; re-freeze after human confirmation."
+                              if a.ai_provisional else "")},
                   open(f"{CTRL}/FROZEN.json", "w"), indent=2)
-        print(f"FROZEN: {n_g} approved triplets ({len(long)} sentences). sha256 in {CTRL}/FROZEN.json")
+        print(("PROVISIONALLY FROZEN (AI-screened, not human-verified)" if a.ai_provisional else "FROZEN") + f": {n_g} approved triplets ({len(long)} sentences). sha256 in {CTRL}/FROZEN.json")
     else:
         print(f"INTERIM (not frozen): {n_g} approved so far, {len(pending)} pending")
 
@@ -397,12 +406,12 @@ def main():
     x = sp.add_parser("assign"); x.add_argument("--force", action="store_true")
     x.add_argument("--keep-prepass-in-place", action="store_true"); x.set_defaults(f=cmd_assign)
     sp.add_parser("status").set_defaults(f=cmd_status)
-    x = sp.add_parser("apply-ai"); x.add_argument("--ai-file", default=f"{REVIEW}/ai_review.csv")
+    x = sp.add_parser("apply-ai"); x.add_argument("--ai-file"); x.add_argument("--round", type=int, default=1)
     x.add_argument("--overwrite", action="store_true"); x.set_defaults(f=cmd_apply_ai)
     sp.add_parser("revisions").set_defaults(f=cmd_revisions)
     x = sp.add_parser("leakage"); x.add_argument("--file"); x.set_defaults(f=cmd_leakage)
     x = sp.add_parser("dedup"); x.add_argument("--apply", action="store_true"); x.set_defaults(f=cmd_dedup)
-    x = sp.add_parser("finalize"); x.add_argument("--allow-partial", action="store_true"); x.set_defaults(f=cmd_finalize)
+    x = sp.add_parser("finalize"); x.add_argument("--allow-partial", action="store_true"); x.add_argument("--ai-provisional", action="store_true"); x.set_defaults(f=cmd_finalize)
     a = p.parse_args(); a.f(a)
 
 
