@@ -1,0 +1,12 @@
+{
+  "model": "XLM-R",
+  "hf_name": "xlm-roberta-base",
+  "seed": 42,
+  "epochs_max": 5,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "max_len": 128,
+  "device": "cuda",
+  "amp": true,
+  "train_seconds": 1047.39
+}

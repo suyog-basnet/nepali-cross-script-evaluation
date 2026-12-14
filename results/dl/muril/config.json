@@ -1,0 +1,12 @@
+{
+  "model": "MuRIL",
+  "hf_name": "google/muril-base-cased",
+  "seed": 42,
+  "epochs_max": 5,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "max_len": 128,
+  "device": "cuda",
+  "amp": true,
+  "train_seconds": 843.45
+}

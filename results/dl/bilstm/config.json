@@ -1,0 +1,13 @@
+{
+  "model": "BiLSTM",
+  "seed": 42,
+  "epochs_max": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "max_len": 128,
+  "embed_dim": 128,
+  "hidden_dim": 128,
+  "vocab_size": 8970,
+  "device": "cuda",
+  "train_seconds": 93.05
+}

@@ -1,12 +1,15 @@
-# Virtual environment
+# Virtual environments
 .venv/
 venv/
 env/
 
-# Python cache
+# Python cache & packaging
 __pycache__/
 *.py[cod]
 *$py.class
+build/
+dist/
+*.egg-info/
 
 # Jupyter
 .ipynb_checkpoints/
@@ -16,13 +19,13 @@ __pycache__/
 .env.*
 !.env.example
 
-# macOS
+# OS & IDEs
 .DS_Store
-
-# VS Code
+Thumbs.db
 .vscode/
+.idea/
 
-# Model checkpoints
+# Model checkpoints & weights
 checkpoints/
 models/
 *.pt
@@ -33,7 +36,18 @@ models/
 *.pkl
 *.joblib
 
-# Generated experiment results
+# Deep learning logs & caches
+wandb/
+runs/
+lightning_logs/
+.cache/
+hf_cache/
+
+# Generated intermediate/draft data (keep data/raw/, data/splits/, and data/controlled/ shared)
+data/processed/
+data/controlled/drafts/
+
+# Regenerable experiment outputs (keep results/baselines/ and results/figures/ shared)
 results/metrics/
 results/predictions/
 results/confusion_matrices/
@@ -42,35 +56,3 @@ results/confusion_matrices/
 *.log
 tmp/
 temp/
-
-# Generated datasets
-# data/processed/
-# data/splits/
-data/cross_script_triplets_final.csv
-data/cross_script_triplets_working_backup.csv
-
-# Python packaging
-build/
-dist/
-*.egg-info/
-
-# Generated intermediate datasets
-data/processed/
-data/splits/
-
-# Draft triplets
-data/controlled/drafts/
-
-# Model outputs
-models/
-checkpoints/
-
-# Results that can be regenerated
-results/predictions/
-results/confusion_matrices/
-results/metrics/
-
-# Python
-__pycache__/
-*.pyc
-.ipynb_checkpoints/

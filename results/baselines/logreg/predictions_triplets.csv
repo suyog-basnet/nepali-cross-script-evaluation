@@ -9,7 +9,7 @@ logreg,merged_code_mixed_12018,devanagari,मलाई त लेखन भन�
 logreg,merged_code_mixed_12018,romanized,malai tw writing bhanda boli aajha manpryo 😍💓,positive,positive
 logreg,merged_code_mixed_12018,code_mixed,Malai ta writing bhanda boli ajha best lagyo 😍💓,positive,positive
 logreg,merged_code_mixed_12072,devanagari,डा. लाई कहाँ भेट्न सकिन्छ त,neutral,neutral
-logreg,merged_code_mixed_12072,romanized,dr lai kaha vetn kasinx t,neutral,neutral
+logreg,merged_code_mixed_12072,romanized,dr lai kaha bhetna sakinchha ta,neutral,neutral
 logreg,merged_code_mixed_12072,code_mixed,Dr. lai kaha meet garna sakinchha ta?,neutral,neutral
 logreg,merged_code_mixed_12652,devanagari,एउटा काम पनि भ्रष्टाचार बिना हुँदैन यो देशमा। अचम्म लाग्छ,negative,negative
 logreg,merged_code_mixed_12652,romanized,euta kaam pani bhrastachar bina hudaina yo desh ma. achamma lagchha,negative,negative
@@ -21,7 +21,7 @@ logreg,merged_code_mixed_12842,devanagari,"हाकिम दाइ एकद�
 logreg,merged_code_mixed_12842,romanized,"hakim dai ekdamai ramrari bolne ra ekdam sabhya hununchha, sammaan 🫡",positive,positive
 logreg,merged_code_mixed_12842,code_mixed,hakim dai ekdamai well spoken ra ekdam decent hununcha respect 🫡,positive,positive
 logreg,merged_code_mixed_13002,devanagari,"यति राम्रो अन्तर्वार्ता आजसम्म हेरेको थिएन, कति मीठो बोली",positive,positive
-logreg,merged_code_mixed_13002,romanized,yati ramro intervew aaja samma hereko thiyana kati mitho boli,positive,positive
+logreg,merged_code_mixed_13002,romanized,yati ramro antarbarta aaja samma hereko thiyena kati mitho boli,positive,positive
 logreg,merged_code_mixed_13002,code_mixed,"Yati good interview aaja samma hereko thiyena, kati sweet boli",positive,positive
 logreg,merged_code_mixed_13060,devanagari,हरेक अन्तर्वार्तामा उस्तै कुरा।,negative,neutral
 logreg,merged_code_mixed_13060,romanized,harek antarbartama ustai kura.,negative,neutral
@@ -30,17 +30,17 @@ logreg,merged_code_mixed_13257,devanagari,कति राम्रो जोड
 logreg,merged_code_mixed_13257,romanized,kati ramro jodi 😍 bhagawan le tapai haru dui jana lai ashirbad deun ❤,positive,positive
 logreg,merged_code_mixed_13257,code_mixed,kati ramro jodi 😍 god bless you both ❤,positive,positive
 logreg,merged_code_mixed_13292,devanagari,सर म पनि ह्यान्डराइटिङ सिक्न चाहन्छु,neutral,positive
-logreg,merged_code_mixed_13292,romanized,sir ma pani handwriting sickana chahanxu,neutral,neutral
+logreg,merged_code_mixed_13292,romanized,sir ma pani handwriting sikna chahanxu,neutral,neutral
 logreg,merged_code_mixed_13292,code_mixed,Sir ma pani handwriting learn garna chahanchhu.,neutral,neutral
 logreg,merged_code_mixed_14664,devanagari,"भाग २ एकदमै राम्रो छ, भाग ३ को लागि",positive,positive
 logreg,merged_code_mixed_14664,romanized,"bhag 2 ekdam ramro chha, bhag 3 ko lagi",positive,positive
-logreg,merged_code_mixed_14664,code_mixed,part 2 ek dam ramro cha for part 3,positive,positive
+logreg,merged_code_mixed_14664,code_mixed,"part 2 ekdam ramro chha, part 3 ko lagi",positive,positive
 logreg,merged_code_mixed_15099,devanagari,हामीले धमाललाई बहिष्कार गर्नुपर्छ!!!,negative,positive
 logreg,merged_code_mixed_15099,romanized,hami dhamalalai bahishkar garnu parchha!!!,negative,neutral
-logreg,merged_code_mixed_15099,code_mixed,we should boycott dhamalaaa!!!,negative,negative
+logreg,merged_code_mixed_15099,code_mixed,hamile dhamala lai boycott garnu parchha!!!,negative,negative
 logreg,merged_code_mixed_19264,devanagari,सुशान्त गौतमको पनि अन्तर्वार्ता लिनुस्।,neutral,neutral
 logreg,merged_code_mixed_19264,romanized,Sushant Gautam ko pani antarbarta linus.,neutral,neutral
-logreg,merged_code_mixed_19264,code_mixed,also take interview of sushant gautam,neutral,positive
+logreg,merged_code_mixed_19264,code_mixed,Sushant Gautam ko pani interview linus.,neutral,neutral
 logreg,merged_code_mixed_19673,devanagari,"स्टारलाई निकालेर डान्सरहरू मात्रै राख्ने भए यो शोको नाम डान्सिङ मात्रै राख, स्टार नराख।",negative,negative
 logreg,merged_code_mixed_19673,romanized,"star lai nikalera nachne haru matrai rakhne bhaye yo show ko naam dancing matrai rakh, star narakh.",negative,negative
 logreg,merged_code_mixed_19673,code_mixed,star lai nikalera dancers matrai rakhne vaye yo show ko name dancing matrai rakh star narakh.,negative,negative
@@ -54,22 +54,22 @@ logreg,merged_code_mixed_22574,devanagari,यो देशमा कानुन
 logreg,merged_code_mixed_22574,romanized,yo desh ma kanun pani chha ra garib ko lagi...? bhedbhav dherai thulo chha....,negative,neutral
 logreg,merged_code_mixed_22574,code_mixed,yo desh ma kanun pani xa ra garib ko laghi...? discrimination is huge ....,negative,neutral
 logreg,merged_code_mixed_23312,devanagari,"मन छ बुलेट चढ्ने, पैसा भने साइकल किन्न पनि छैन मेरो खप्पर।",negative,neutral
-logreg,merged_code_mixed_23312,romanized,man x bullet chadni paisa vani saikel kinna pani xaina mero khappar,negative,negative
+logreg,merged_code_mixed_23312,romanized,"man chha bullet chadne, paisa bhane cycle kinna pani chhaina mero khappar.",negative,neutral
 logreg,merged_code_mixed_23312,code_mixed,"man chha Bullet chadne, paisa chai cycle kinna pani chhaina mero luck.",negative,neutral
 logreg,merged_code_mixed_23436,devanagari,माता जी को घर कुन ठाउँ हो काठमाडौंमा,neutral,neutral
 logreg,merged_code_mixed_23436,romanized,mata g ko ghar kun thau ho ktm ma,neutral,neutral
 logreg,merged_code_mixed_23436,code_mixed,Mata ji ko house kun place ho KTM ma?,neutral,neutral
 logreg,merged_code_mixed_23753,devanagari,त्यसको पूरै परिवारको फोटो हालिदिनुस् न दाइ,neutral,positive
-logreg,merged_code_mixed_23753,romanized,tesko purai family ko photo halnunadai,neutral,neutral
+logreg,merged_code_mixed_23753,romanized,tesko purai paribar ko tasbir halidinus na dai,neutral,neutral
 logreg,merged_code_mixed_23753,code_mixed,Tesko whole family ko photo post garnu na dai,neutral,negative
 logreg,merged_code_mixed_23781,devanagari,अस्बिना र दिपेन्द्रको पहिलो अन्तर्वार्ता किन हटाइयो ?,neutral,neutral
 logreg,merged_code_mixed_23781,romanized,Asbina ra Dipendra ko pahilo antarbarta hataieko chha kina ?,neutral,neutral
 logreg,merged_code_mixed_23781,code_mixed,asbina and dipendra first interview is deleted why ?,neutral,neutral
 logreg,merged_code_mixed_24802,devanagari,"नाटक हो, मनिष भाइ यसको कुरा विश्वास नगर्नू।",negative,negative
-logreg,merged_code_mixed_24802,romanized,"natak,manish vai yesko kura biswas nagarnu,",negative,negative
+logreg,merged_code_mixed_24802,romanized,"natak ho, manish bhai yesko kura biswas nagarnu.",negative,negative
 logreg,merged_code_mixed_24802,code_mixed,"It's all natak, Manish bhai yesko kura biswas nagarnu.",negative,negative
 logreg,merged_code_mixed_24936,devanagari,खुशी लाग्यो यो अन्तर्वार्ता हेरेर 😊❤,positive,neutral
-logreg,merged_code_mixed_24936,romanized,khusi lageyo yo interview herera 😊❤,positive,positive
+logreg,merged_code_mixed_24936,romanized,khusi lagyo yo antarbarta herera 😊❤,positive,positive
 logreg,merged_code_mixed_24936,code_mixed,So happy lageyo yo interview herera 😊❤,positive,positive
 logreg,merged_code_mixed_24969,devanagari,सुदिप दाइले गर्दा डान्सिङ स्टारमा छुट्टै आनन्द आउँछ,positive,neutral
 logreg,merged_code_mixed_24969,romanized,sudip dai le garda dancing star ma xuttai aananda aauxa,positive,neutral
@@ -88,15 +88,15 @@ logreg,merged_code_mixed_27573,romanized,swasthya sambandhi sujhab sarai ramro,p
 logreg,merged_code_mixed_27573,code_mixed,health tips saraee ramro,positive,positive
 logreg,merged_code_mixed_27615,devanagari,उता पुगेपछि अन्तिम निर्णय के भयो.. कृपया जानकारी दिनुहोला है,neutral,neutral
 logreg,merged_code_mixed_27615,romanized,uta pugepachi antim nirnaya k bhayo.. kripaya jankari dinuhola hai,neutral,neutral
-logreg,merged_code_mixed_27615,code_mixed,uta pugesi final decesion k vayo..pls update garnu hola hai,neutral,neutral
+logreg,merged_code_mixed_27615,code_mixed,uta pugesi final decision k vayo..pls update garnu hola hai,neutral,neutral
 logreg,merged_code_mixed_31019,devanagari,सायद बादल लागेर प्लेन अन्धाधुन्द उड्न बाध्य भयो र यो घटना भयो। किन यस्ता पुराना प्लेन आजसम्म पनि चलाइएका छन्!!!,negative,negative
 logreg,merged_code_mixed_31019,romanized,sayad badal laagera plane andhadhundh udna badhya bhayo ra yo ghatana bhayo. kina yastaa purana plane aaja pani chalaieka chhan!!!,negative,negative
-logreg,merged_code_mixed_31019,code_mixed,sayad badal laayera plane blindly uudna baadhyee bhaayo and this happened . why are this old planes still operated!!!,negative,negative
+logreg,merged_code_mixed_31019,code_mixed,sayad badal lagera plane blindly udna badhya bhayo ani yo incident bhayo. kina yasta old planes ajha pani operate garinchha!!!,negative,negative
 logreg,merged_nepsee_1480503466258698242:1,devanagari,अनुभव विश्वसनीयता र शैलीको यो समिश्रण म जस्ता सिकारु संचारकर्मीका लागि त विश्व विद्यालय नै हो।,positive,positive
 logreg,merged_nepsee_1480503466258698242:1,romanized,Anubhav biswasaniyata ra shailiko yo samishran ma jasta sikaru sanchar karmika lagi ta bishwabidyalaya nai ho.,positive,negative
 logreg,merged_nepsee_1480503466258698242:1,code_mixed,"Experience, credibility ra style ko yo mixture ma jasta learner journalist haru ko lagi ta university nai ho.",positive,negative
 logreg,merged_nepsee_1542058496199659521:2,devanagari,कृषिप्रधान मुलुक कुर्सीप्रधान भइदिँदा हामी सधैं परनिर्भर भयौं ।,negative,positive
-logreg,merged_nepsee_1542058496199659521:2,romanized,Krishipradhan mulukh kursipradhan bhaidida hami sadhai parnirbhar bhayau.,negative,negative
+logreg,merged_nepsee_1542058496199659521:2,romanized,Krishipradhan muluk kursipradhan bhaidida hami sadhai parnirbhar bhayau.,negative,negative
 logreg,merged_nepsee_1542058496199659521:2,code_mixed,Krishipradhan country kursipradhan bhaidida hami always dependent bhayau.,negative,positive
 logreg,merged_nepsee_1570582295572283393:0,devanagari,डेङ्गु संक्रमितहरुका लागि २४ घण्टे हटलाइन सुरु ।,neutral,positive
 logreg,merged_nepsee_1570582295572283393:0,romanized,Dengu sankramitharuka lagi 24 ghante hotline suru.,neutral,negative
@@ -123,8 +123,8 @@ logreg,merged_nepsee_1676981139624562688:1,devanagari,दिल्लीको �
 logreg,merged_nepsee_1676981139624562688:1,romanized,Dillyko adesh manne sansadko bahumat rahechha sarkarma.,negative,neutral
 logreg,merged_nepsee_1676981139624562688:1,code_mixed,Delhi ko order manne MP haruko majority rahechha government ma.,negative,neutral
 logreg,merged_nepsee_1678795612278644738:0,devanagari,आज सोलुखुम्बुमा भएको मनाङ एयरको हेलिकप्टर दुर्घटनाले अत्यन्त स्तब्ध बनाएको छ।दुर्घटनामा दिवङ्गत हुनु भएका क्याप्टेन शिवि गुरुङ र विदेशी पाहुनाहरूप्रति हार्दिक श्रद्धाञ्जली व्यक्त गर्दै शोक सन्तप्त परिवारजनप्रति समवेदना प्रकट गर्दछु।,negative,negative
-logreg,merged_nepsee_1678795612278644738:0,romanized,Aaja Solukhumbuma bhayeko Manang Airko helicopter durghatanale atyanta stabdha banayeko chha. Durghatanama diwangat hunubhayeka captain Shivi Gurung ra bideshi paahunaharuprati hardik shraddhanjali byakta garda shok santapta pariwarjanprati samabedana prakat garchhu.,negative,negative
-logreg,merged_nepsee_1678795612278644738:0,code_mixed,Aaja Solukhumbu ma bhayeko Manang Air ko helicopter accident le atyanta shocked banayeko chha. Accident ma diwangat hunubhayeka Captain Shivi Gurung ra foreign guests haruprati hardik tribute byakta garda shok santapta family prati condolence prakat garchhu.,negative,neutral
+logreg,merged_nepsee_1678795612278644738:0,romanized,Aaja Solukhumbuma bhayeko Manang Airko helicopter durghatanale atyanta stabdha banayeko chha. Durghatanama diwangat hunubhayeka captain Shivi Gurung ra bideshi paahunaharuprati hardik shraddhanjali byakta gardai shok santapta pariwarjanprati samabedana prakat garchhu.,negative,negative
+logreg,merged_nepsee_1678795612278644738:0,code_mixed,Aaja Solukhumbu ma bhayeko Manang Air ko helicopter accident le atyanta shocked banayeko chha. Accident ma diwangat hunubhayeka Captain Shivi Gurung ra foreign guests haruprati hardik tribute byakta gardai shok santapta family prati condolence prakat garchhu.,negative,neutral
 logreg,merged_nepsee_1736344721679884723:0,devanagari,सफ्टवेयर डिभलपमेन्ट तालिम सुरु ३४ विधामा १५ हजार व्यक्तिलाई सिपमूलक तालिम दिने लक्ष्य,neutral,neutral
 logreg,merged_nepsee_1736344721679884723:0,romanized,"Software development talim suru, 34 bidhama 15 hajar byaktilai sipmulak talim dine lakshya.",neutral,neutral
 logreg,merged_nepsee_1736344721679884723:0,code_mixed,"Software development training start, 34 fields ma 15 thousand people lai skill-based training dine target.",neutral,neutral
@@ -154,8 +154,8 @@ logreg,merged_nepsee_1894021990140248130:0,romanized,Pyuthanko biswas ra sathle 
 logreg,merged_nepsee_1894021990140248130:0,code_mixed,Pyuthan ko trust ra sath le ajhai responsibility ko mahasus garaeko chha.,positive,neutral
 logreg,merged_nepsee_1898195529768878427:0,devanagari,मार्च ८ अन्तर्राष्ट्रिय महिला दिवस।,neutral,neutral
 logreg,merged_nepsee_1898195529768878427:0,romanized,March 8 antarrastriya mahila diwas.,neutral,negative
-logreg,merged_nepsee_1898195529768878427:0,code_mixed,March 8 International Women's Day.,neutral,neutral
-logreg,merged_nepsee_1944367632049737815:0,devanagari,थाइल्याण्डको को नेतृत्वसँगको अन्तरक्रिया फलदायी रह्यो।,positive,neutral
+logreg,merged_nepsee_1898195529768878427:0,code_mixed,March 8 Antarrastriya Women's Day.,neutral,neutral
+logreg,merged_nepsee_1944367632049737815:0,devanagari,थाइल्याण्डको नेतृत्वसँगको अन्तरक्रिया फलदायी रह्यो।,positive,neutral
 logreg,merged_nepsee_1944367632049737815:0,romanized,Thailand ko netritwasangako antarkriya phaladayi rahyo.,positive,neutral
 logreg,merged_nepsee_1944367632049737815:0,code_mixed,Thailand ko leadership sangako interaction fruitful rahyo.,positive,neutral
 logreg,merged_nepsee_1958014581076295912:0,devanagari,श्रद्धेय प्रदीप गिरि दाइ एउटा त्यस्तो पुस्तक हुनुहुन्थ्यो जसलाई कहिल्यै पढेर सकिँदैन।,positive,neutral
@@ -183,8 +183,8 @@ logreg,merged_nepsee_2025855692792639713:0,devanagari,नयाँ र पुर
 logreg,merged_nepsee_2025855692792639713:0,romanized,Naya ra purana partybare k bhanchhan Janakpurka yuwa man ra mat 2082.,neutral,neutral
 logreg,merged_nepsee_2025855692792639713:0,code_mixed,New ra old party bare k bhanchhan Janakpur ka youth ko man ra mat 2082.,neutral,neutral
 logreg,merged_nepsee_2028284963439955986:0,devanagari,संघीय राजधानी जलिरहँदा काठमाडौं महानगरपालिका मातहतका दमकल कोठाभित्र माथिको आदेश कुरेर बसिरहेका थिए।,negative,neutral
-logreg,merged_nepsee_2028284963439955986:0,romanized,Sanghiya rajdhani jaliraheda Kathmandu Mahanagarpalika matahatka damkal kothabhitra mathiko adesh kurera basiraheka thie.,negative,negative
-logreg,merged_nepsee_2028284963439955986:0,code_mixed,Federal capital jaliraheda Kathmandu Metropolitan City matahatka fire brigade station bhitra mathiko order kurera basiraheka thie.,negative,negative
+logreg,merged_nepsee_2028284963439955986:0,romanized,Sanghiya rajdhani jalirahada Kathmandu Mahanagarpalika matahatka damkal kothabhitra mathiko adesh kurera basiraheka thie.,negative,negative
+logreg,merged_nepsee_2028284963439955986:0,code_mixed,Federal capital jalirahada Kathmandu Metropolitan City matahatka fire brigade station bhitra mathiko order kurera basiraheka thie.,negative,negative
 logreg,merged_nepsee_2033388510363984061:0,devanagari,कालीगण्डकी करीडोर हुदै पर्वत मालढुंगा निस्कन सकिन्छ।,neutral,negative
 logreg,merged_nepsee_2033388510363984061:0,romanized,Kaligandaki corridor hudai Parbat Maldhunga niskana sakinchha.,neutral,neutral
 logreg,merged_nepsee_2033388510363984061:0,code_mixed,Kaligandaki corridor hudai Parbat Maldhunga exit garna sakinchha.,neutral,neutral
