@@ -140,7 +140,6 @@ def get_label_column(df, filename):
 # ==================================================
 # NEPSEE DATASET
 # ==================================================
-
 def prepare_nepsee():
 
     print("\nProcessing NEPSEE dataset...")
@@ -149,29 +148,35 @@ def prepare_nepsee():
 
     validate_columns(
         df,
-        ["id", "text", "sentiment"],
+        ["item_id", "tweet_id", "sentence_text", "label3"],
         NEPSEE_FILE.name
     )
 
     result = pd.DataFrame()
 
-    original_ids = df["id"].astype(str).str.strip()
+    # Each sentence has its own unique item_id.
+    item_ids = df["item_id"].apply(clean_text)
 
-    result["id"] = "nepsee_" + original_ids
-    result["group_id"] = "nepsee_" + original_ids
+    # Sentences from the same tweet share a group_id.
+    tweet_ids = df["tweet_id"].apply(clean_text)
 
-    result["text"] = df["text"].apply(clean_text)
+    result["id"] = "nepsee_" + item_ids
 
-    result["sentiment"] = df["sentiment"].apply(
+    result["group_id"] = [
+        f"nepsee_tweet_{tweet_id}" if tweet_id
+        else f"nepsee_item_{item_id}"
+        for tweet_id, item_id in zip(tweet_ids, item_ids)
+    ]
+
+    result["text"] = df["sentence_text"].apply(clean_text)
+
+    result["sentiment"] = df["label3"].apply(
         normalize_label
     )
 
-    result["script"] = result["text"].apply(
-        detect_script
-    )
+    result["script"] = result["text"].apply(detect_script)
 
     return result
-
 
 # ==================================================
 # ROMANIZED SENTIMENT DATASET
