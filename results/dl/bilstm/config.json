@@ -8,6 +8,6 @@
   "embed_dim": 128,
   "hidden_dim": 128,
   "vocab_size": 8970,
-  "device": "cuda",
-  "train_seconds": 93.05
+  "device": "cpu",
+  "train_seconds": 353.12
 }

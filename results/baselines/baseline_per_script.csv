@@ -1,5 +1,5 @@
 Model,Script,n,Accuracy,Macro-F1
 TF-IDF + Linear SVM,devanagari,458,0.7336,0.7225
 TF-IDF + Linear SVM,romanized,1179,0.715,0.7158
-TF-IDF + Logistic Regression,devanagari,458,0.7424,0.7353
-TF-IDF + Logistic Regression,romanized,1179,0.715,0.7165
+TF-IDF + Logistic Regression,devanagari,458,0.7402,0.7326
+TF-IDF + Logistic Regression,romanized,1179,0.7133,0.7148
