@@ -61,10 +61,10 @@ def write(df, path, bom=False):
 
 
 def sha256(path):
-    h = hashlib.sha256()
+    """SHA-256 of a file with line endings normalised to LF (same digest on Windows, macOS, Linux)."""
     with open(path, "rb") as f:
-        h.update(f.read())
-    return h.hexdigest()
+        data = f.read().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def reviewer_name(i):

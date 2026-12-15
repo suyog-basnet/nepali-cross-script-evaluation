@@ -1,0 +1,7 @@
+﻿group_id,round,reviewer,status,issue_tags,reason
+merged_code_mixed_13039,1,Person 2,rejected,AMBIGUOUS,"Complaint ('will not watch the next episode without Team Sebi') is paired with a thumbs-up emoji, so polarity and label are unclear."
+merged_code_mixed_19673,1,Person 1,needs_revision,OTHER,Devanagari typo: 'सोको' should be 'शोको' (of the show).
+merged_code_mixed_22273,1,Person 2,rejected,AMBIGUOUS;WRONG_LABEL,'I also want a cycle like that' expresses liking or a wish; the neutral label is not clearly justified.
+merged_code_mixed_26471,1,Person 1,needs_revision,MISTRANSLATION,"'annoying' became 'jhanjhatilo' (troublesome), which is weaker/different; 'ris uthaune' (irritating) matches."
+merged_code_mixed_27240,1,Person 3,needs_revision,UNNATURAL,'sidha prastuti' is too formal for a social-media comment; 'live gayan' is more natural.
+merged_nepsee_2019782452151996836:0,1,Person 3,needs_revision,OTHER,Romanized text contains a non-ASCII 'ā' in 'kshetrakā'.

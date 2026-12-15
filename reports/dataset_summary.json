@@ -75,5 +75,40 @@
     "TOXIC_LONG": 1,
     "NO_NATURAL_NEPALI": 1,
     "DUPLICATE": 1
+  },
+  "controlled_phase1": {
+    "finalized_utc": "2026-12-15T07:43:03+00:00",
+    "frozen": true,
+    "draft_groups": 70,
+    "approved_groups": 68,
+    "rejected_groups": 2,
+    "pending_groups": 0,
+    "approved_sentences": 204,
+    "approved_sentiment_distribution": {
+      "positive": 23,
+      "neutral": 23,
+      "negative": 22
+    },
+    "review_issue_tags": {
+      "OTHER": 2,
+      "AMBIGUOUS": 2,
+      "MISTRANSLATION": 1,
+      "WRONG_LABEL": 1,
+      "UNNATURAL": 1
+    },
+    "leakage": {
+      "group_overlap": 0,
+      "exact_text_overlap": 0,
+      "near_duplicates_cos_ge_0.85": 0
+    },
+    "ai_prefilled_groups": 70,
+    "human_confirmed_by": [
+      "Person 1",
+      "Person 2",
+      "Person 3",
+      "Person 4"
+    ],
+    "human_verified": true,
+    "verification": "human confirmed"
   }
 }

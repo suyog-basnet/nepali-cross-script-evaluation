@@ -2,8 +2,8 @@
   "file": "data/controlled/cross_script_triplets_final.csv",
   "sha256": "90ce57f1cbc4c9802d17e3399931c28bb080abc3f7c98d65ba004f9d2f6d8ab8",
   "groups": 68,
-  "frozen_utc": "2026-12-14T15:29:59.788889+00:00",
+  "frozen_utc": "2026-12-15T07:43:03+00:00",
   "provisional": false,
   "human_verified": true,
-  "note": "Never edit, train on, augment from, or tune on this file. Human-verified and frozen."
+  "note": "Never edit, train on, augment from, or tune on this file."
 }

@@ -28,12 +28,11 @@ TRIPLET_SCRIPTS = ["devanagari", "romanized", "code_mixed"]
 
 
 def sha256_file(path: Path) -> str:
-    """Return the hex SHA-256 digest of a file."""
-    h = hashlib.sha256()
+    """Return the hex SHA-256 digest of a file, with line endings normalised to LF
+    (so the digest is identical on Windows, macOS and Linux)."""
     with open(path, "rb") as f:
-        for chunk in iter(lambda: f.read(65536), b""):
-            h.update(chunk)
-    return h.hexdigest()
+        data = f.read().replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def load_splits_and_triplets(

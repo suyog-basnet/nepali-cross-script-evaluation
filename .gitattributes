@@ -1,0 +1,3 @@
+# Keep line endings identical on every OS so the FROZEN.json hash always matches
+*.csv  text eol=lf
+*.json text eol=lf

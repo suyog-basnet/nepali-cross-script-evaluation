@@ -3,7 +3,7 @@
   "fit_on": "train",
   "features": "char_2-5",
   "C": 3.0,
-  "train_seconds": 5.2,
+  "train_seconds": 5.1,
   "validation": {
     "n": 1630,
     "accuracy": 0.7226993865030675,
