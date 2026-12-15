@@ -29,6 +29,7 @@ models/
 *.pth
 *.ckpt
 *.safetensors
+!trained/*/42.safetensors
 *.onnx
 *.pkl
 *.joblib
@@ -44,8 +45,6 @@ tmp/
 temp/
 
 # Generated datasets
-# data/processed/
-# data/splits/
 data/cross_script_triplets_final.csv
 data/cross_script_triplets_working_backup.csv
 
@@ -54,23 +53,12 @@ build/
 dist/
 *.egg-info/
 
-# Generated intermediate datasets
+# Ignore additional intermediate datasets. Keep the three experiment splits versioned.
 data/processed/
-data/splits/
+data/splits/*
+!data/splits/train.csv
+!data/splits/validation.csv
+!data/splits/test.csv
 
 # Draft triplets
 data/controlled/drafts/
-
-# Model outputs
-models/
-checkpoints/
-
-# Results that can be regenerated
-results/predictions/
-results/confusion_matrices/
-results/metrics/
-
-# Python
-__pycache__/
-*.pyc
-.ipynb_checkpoints/

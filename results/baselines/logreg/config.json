@@ -1,9 +1,9 @@
 {
-  "seed": 42,
   "model": "TF-IDF + Logistic Regression",
-  "fit_on": "train",
+  "seed": 42,
   "selected_features": "char_2-5",
   "selected_C": 3.0,
+  "sklearn": "1.10.0",
   "search_grid": {
     "features": [
       "char_2-5",
@@ -17,16 +17,20 @@
       10.0
     ]
   },
-  "selection_metric": "validation macro-F1 (ties -> smaller C)",
-  "n_train": 13060,
-  "n_val": 1630,
-  "n_test": 1637,
+  "python": "3.14.10",
   "data_sha256": {
-    "train": "602dd34e6688801073ec695affe6344314fc4b8480a6f1bbaacd56352e40477c",
-    "val": "d5d09108887128a29d2315c9b68cdb6ab459128d21a92e9c949d56c2fa4d199c",
-    "test": "485cfde5d6afe5c382a1f4223cd2e2f389a7dae040bf0a40a656f3f705ef1c57"
+    "train": "dbf2d9683af0814fe5724c61f16427c145cf790c32547297c269a76b312a71f6",
+    "validation": "58cca98f96d9019e52685d75d9cb38262b9c710b3bbe12f149ffce933f5ed8e2",
+    "test": "29922df0ad8866232b7a093cdda9b3d4f30d05b6d0ba42dfa4f59026d9e5e01b",
+    "triplets": "71b3c8776da82566b1dc2b4c5e597ca38a3073868cac3d974c5b93d8e8df8153"
   },
-  "sklearn": "1.9.1",
-  "python": "3.13.3",
-  "run_utc": "2026-12-14T09:56:22+00:00"
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "human_verified": false,
+  "provisional": true,
+  "selection_metric": "validation macro-F1",
+  "fit_on": "train"
 }

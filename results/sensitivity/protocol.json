@@ -1,0 +1,30 @@
+{
+  "comparison_revision": "10a9af3112b7d2a48033bebf2e7ab47b577bae6a",
+  "local_data": {
+    "train": "dbf2d9683af0814fe5724c61f16427c145cf790c32547297c269a76b312a71f6",
+    "validation": "58cca98f96d9019e52685d75d9cb38262b9c710b3bbe12f149ffce933f5ed8e2",
+    "test": "29922df0ad8866232b7a093cdda9b3d4f30d05b6d0ba42dfa4f59026d9e5e01b",
+    "triplets": "71b3c8776da82566b1dc2b4c5e597ca38a3073868cac3d974c5b93d8e8df8153"
+  },
+  "local_predictions": {
+    "baselines/logreg": "18457c3664c18eaea6cc678e9f5c9ad00062af71d5bfcc3e461691bc22fc62b4",
+    "baselines/logreg/seed_43": "2eeaaee553e3a7d855cd7dcb3eeb786afba8633c00829285d60b13c462985951",
+    "baselines/logreg/seed_44": "3f9faa3397898027881e5d5d508f2afeee90275be186c0d2644f8d857073dd7e",
+    "baselines/svm": "c129cca680ed504529ca71a8526ce89867c5637742a55cd588239eca73c12adb",
+    "baselines/svm/seed_43": "972eb4bb1ff94347c9243154bb04d3d305440fbc97798975471951c6d475f69a",
+    "baselines/svm/seed_44": "8f3292f75c6e33e8a3fa9e6c6b5d09abfbde5b812985d8e3d135a30c78354f03",
+    "bilstm/seed_42": "fd4175e43d7827e4dd3fecec9c27e33ae18ef45d6e823b38346ca973659e4d91",
+    "bilstm/seed_43": "5064ad9a20e068958a9b7d65ae41fc5ff43dba69a114f128197e609387a3074f",
+    "bilstm/seed_44": "ecfb6c799df73ff26b5d3f4b1bab41b847c7e0261016d06824992caf0b6240a6",
+    "muril/seed_42": "b50c5bc784df655481018b6d6a363481b15b24a5dfbc0922f3c9fa309fb2645e",
+    "muril/seed_43": "7ca107822b9a9ddef381f1818a9169b1100994ac9618966c859da73d52668f8e",
+    "muril/seed_44": "15ac34b0463ec3abccee1459e4a723bcfbbc00cb78e1e3bbbab47a2e2d4082de",
+    "muril_augmented/seed_42": "ac98b2e4a83a1548dbed73217b3542c492c3b2f6c4d774e89b389beb40f911eb",
+    "muril_augmented/seed_43": "efea38ca17955f08ac57c0beeb9074291ccc84de657947b71e64b8ad1d3bfc03",
+    "muril_augmented/seed_44": "41141fd85536ceea6a0e7ed8509c5be670822193aeae7e837d9ebe72c22b78d0",
+    "xlmr/seed_42": "84e06fa5a666e80be5173f8ed84dbcb242644ea5f27dc82232422ce84ff5e917",
+    "xlmr/seed_43": "e3c121cfcad5a1446e18832accb8f5eba4c3532e19387c6603ad5f3b3ba7bc84",
+    "xlmr/seed_44": "b94bb34a75b272839239c37175c853ced8643941ef6d31e7291471fc2050f7f4"
+  },
+  "interpretation": "Same local models and gold labels. Only the wording differs. Secondary exploratory check."
+}

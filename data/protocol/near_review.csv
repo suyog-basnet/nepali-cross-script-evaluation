@@ -1,0 +1,20 @@
+first,second,exclude,reason
+romanized_1114,romanized_1167,,Short praise versus a conversational reply
+romanized_dev_1114,romanized_dev_1167,,Same distinction in the paired transliterations
+code_mixed_14424,code_mixed_24497,both,Repeated slogan with conflicting sentiment labels
+code_mixed_15557,code_mixed_18807,,Repeated RIP but different targets
+nepsee_1681523178189864960:0,nepsee_1681514510409175040:0,first,Truncated variant
+nepsee_1709523672946688034:0,nepsee_1695410531849347111:0,first,Near-verbatim statement template
+nepsee_1713446748881072292:3,nepsee_1716624548110475489:0,first,Same blessing with minor wording changes
+nepsee_1874295938669531471:0,nepsee_1874274392483783093:0,first,Same new year greeting
+romanized_626,romanized_635,first,Near-identical short name mention
+romanized_dev_626,romanized_dev_635,first,Paired variant of the same name mention
+code_mixed_26807,romanized_1093,first,Near-identical compliment
+code_mixed_14263,code_mixed_13574,first,Near-identical complaint
+code_mixed_18432,code_mixed_24463,first,Spelling variant
+nepsee_1788942754921472464:0,nepsee_1788931884480688380:0,first,Truncated statement
+nepsee_1585111803331506177:1,nepsee_1980803214053376100:1,first,Same greeting template with a different year
+nepsee_2022864982745174292:0,nepsee_2022689507817242847:0,first,Truncated statement
+code_mixed_18268,code_mixed_11210,first,Reordered equivalent comment
+code_mixed_15203,code_mixed_31278,first,Same complaint with an extra insult
+nepsee_1998913987434655935:0,nepsee_1997868867037913211:0,first,Truncated news post

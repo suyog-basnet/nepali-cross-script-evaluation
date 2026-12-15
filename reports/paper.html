@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cross-script consistency in Nepali sentiment classification</title>
+<style>
+@page {size:A4; margin:0}
+* {box-sizing:border-box}
+body {margin:0; color:#1a303c; background:#e5e9e9; font:11pt/1.46 Georgia,serif; font-variant-numeric:tabular-nums}
+article {background:white; max-width:210mm; min-height:296mm; padding:15mm 18mm 12mm; margin:20px auto; break-after:page; display:flex; flex-direction:column}
+article:last-child {break-after:auto}
+header,footer {display:flex; justify-content:space-between; gap:2em; font:600 8pt/1.45 Arial,sans-serif; letter-spacing:.09em; text-transform:uppercase}
+header {border-top:3px solid #183b4c; padding-top:8px; margin-bottom:18px; color:#0c635d}
+header span {color:#914219}
+footer {padding-top:10px; margin-top:auto; border-top:1px solid #b6c9ca; color:#445c65; font-size:7.5pt}
+h1,h2,h3,p,figure {margin:0}
+h1,h2 {font-weight:400; letter-spacing:-.035em; line-height:1.09; color:#113446; text-wrap:balance}
+h1 {font-size:27pt; margin:4px 0 18px}
+h2 {font-size:21pt; margin:3px 0 13px}
+h3 {font:700 11pt/1.3 Arial,sans-serif; color:#0b6059; margin:9px 0 5px}
+p {margin-bottom:10px; orphans:2; widows:2}
+.abstract {background:#ecf4f1; padding:14px 18px; border-left:3px solid #14776d; margin:0 0 13px}
+strong,b {color:#0d6058}
+em {color:#8d3d14}
+figure {margin:4px 0 12px}
+.table {overflow-x:auto}
+table {border-collapse:collapse; width:100%; white-space:nowrap; font:9.5pt/1.3 Arial,sans-serif; border-bottom:1px solid #7b989b}
+td,th {padding:6px 7px; text-align:right}
+td:first-child,th:first-child {text-align:left; padding-left:4px}
+thead {background:#eaf1f2; color:#163f4d; border-top:1px solid #7b989b}
+tbody tr+tr {border-top:1px solid #dce5e5}
+.sample :nth-child(2) {text-align:left}
+[lang=ne] {font:11pt 'Nirmala UI','Noto Sans Devanagari',sans-serif}
+figcaption,.small {color:#465f68; font:9pt/1.4 Arial,sans-serif; margin:7px 0 3px}
+.chart {display:block; width:100%; font:13px Arial,sans-serif; fill:#263f4a}
+.chart text {dominant-baseline:middle}
+.refs {padding-left:22px; margin:2px 0 12px; font:9.3pt/1.35 Arial,sans-serif}
+.refs li {padding:0 0 5px 4px}
+a {color:#0c635d; text-decoration:underline; text-underline-offset:2px}
+@media screen and (max-width:780px) {article{padding:5vw; margin:10px auto; min-height:auto} h1{font-size:23pt} header,footer{letter-spacing:.04em} footer{margin-top:20px}}
+@media print {body {background:white; print-color-adjust:exact; -webkit-print-color-adjust:exact} article {margin:0} .table{overflow:visible}}
+</style>
+</head>
+<body>
+<main>
+<article>
+<header>Natural language processing · 15 December 2026<span>Provisional study</span></header>
+<h1>Cross-script consistency in Nepali sentiment classification</h1>
+<p class="abstract"><strong>Abstract.</strong> How often does a sentiment classifier get the same opinion right in Devanagari, Romanized Nepali and a Nepali–English mix? We compared six model configurations over three training seeds on 1,624 held-out sentences and 68 matched opinions. Linear SVM achieved the highest ordinary test macro-F1 (72.02%). MuRIL classified all three versions correctly for 65.20% of opinions, compared with 41.18% for SVM. Adding spelling variants and code switches raised MuRIL’s observed rate to 66.67%. The paired interval for that gain included zero, and the gain disappeared under revised wording. The matched texts and labels await human confirmation.</p>
+
+<h3>1 &nbsp; What changes when a writer switches form?</h3>
+<p>Nepali speakers can express the same preference in different scripts and choose an English word in the middle of a Nepali sentence. A reader may still hear the same praise. A classifier may lose the signal it used to recognize that praise. Table 1 shows an example from our evaluation.</p>
+<figure>
+<div class="table"><table class="sample">
+<thead><tr><th>Form</th><th>Text</th><th>Linear SVM</th><th>MuRIL</th></tr></thead>
+<tbody>
+<tr><td>Devanagari</td><td lang="ne">हजुरको त्यो गाना मेरो फेभरेट हो</td><td>Positive</td><td>Positive</td></tr>
+<tr><td>Romanized</td><td>hajur ko tyo geet mero manparne ho</td><td><em>Neutral</em></td><td>Positive</td></tr>
+<tr><td>Code-mixed</td><td>hajur ko tyo gaana mero favourite ho</td><td>Positive</td><td>Positive</td></tr>
+</tbody></table></div>
+<figcaption><b>Table 1.</b> “That song of yours is my favourite.” The source label is positive. Predictions use seed 42 for the opinion identified by <code>merged_romanized_pair_1177</code>.</figcaption>
+</figure>
+<p>The choice between <i>geet</i> and <i>gaana</i> varies alongside <i>manparne</i> and <i>favourite</i>. This example motivates two questions. Do the models that score highest on individual sentences also get every version right? Can a small set of training edits improve that ability?</p>
+
+<h3>2 &nbsp; Related work</h3>
+<p>Pahari and Shimada [1] observed that the balance of Nepali and English in social media comments varies with sentiment. Patel et al. [2] found that converting Romanized Nepali to Devanagari improved several classifiers. Baral et al. [3] showed that handling of Devanagari marks can affect performance even within one script.</p>
+<p>We compare XLM-R, which learned from text in 100 languages [4], with MuRIL, whose pretraining included transliterated and translated pairs [5]. Their differences in vocabulary, training data and architecture prevent us from attributing a result to any one pretraining choice.</p>
+<footer>Cross-script consistency in Nepali sentiment classification<span>1 / 4</span></footer>
+</article>
+
+<article>
+<header>Data and methods<span>Human review pending</span></header>
+<h2>3 &nbsp; Keeping each source together</h2>
+<p>We combined NEPSEE tweet sentences [3], Romanized comments with machine-generated Devanagari counterparts [2], and Nepali–English YouTube comments [1]. We retained the labels negative, neutral and positive. The YouTube collection contains a range of English use. We treat its name as a source identifier, since a Latin alphabet alone cannot establish code mixing.</p>
+<figure>
+<div class="table"><table>
+<thead><tr><th>Source</th><th>Train</th><th>Validation</th><th>Test</th><th>Matched opinions</th></tr></thead>
+<tbody>
+<tr><td>NEPSEE</td><td>2,373</td><td>298</td><td>297</td><td>33</td></tr>
+<tr><td>Romanized and transliterated</td><td>2,312</td><td>284</td><td>296</td><td>4</td></tr>
+<tr><td>Nepali–English comments</td><td>8,293</td><td>1,041</td><td>1,031</td><td>31</td></tr>
+<tr><th>Total</th><th>12,978</th><th>1,623</th><th>1,624</th><th>68</th></tr>
+</tbody></table></div>
+<figcaption><b>Table 2.</b> The first three columns count sentences. Each opinion in the last column contributes three additional evaluation sentences. The test set also contains 148 complete transliteration pairs.</figcaption>
+</figure>
+<p>The earlier merged split placed different sentences from 103 tweets in both training and test. Training also shared tweets with 17 matched opinions. We traced sentences to original tweet IDs, kept each sentence’s label, and assigned whole tweets to ten stratified folds. One fold went to validation and another to test. The other sources kept their earlier assignments, with each transliteration pair together.</p>
+<p>We excluded 80 rows from reserved source clusters and another 22 rows for duplication or data quality. The audit found no shared IDs, source groups, tweets, pairs or normalized texts across partitions. Three cross-partition matches at character TF-IDF cosine similarity ≥ 0.85 were retained for distinct meanings or targets.</p>
+
+<h3>3.1 &nbsp; Matched writing forms</h3>
+<p>We reserved 500 source groups before fitting. Of 70 drafted opinions, AI screening provisionally accepted 22 negative, 23 neutral and 23 positive opinions. Each has one version per form and one inherited label. All 70 decisions, including two proposed rejections, require human confirmation. The additional 90 drafts are outside this evaluation.</p>
+
+<h3>3.2 &nbsp; Model fitting and selection</h3>
+<p>We used seeds 42, 43 and 44 on the same split. At seed 42, validation macro-F1 selected character TF-IDF features with 2–5 character sequences for both linear models. We fixed the selected regularization values (<i>C</i> = 3 for logistic regression and 0.3 for SVM) across seeds.</p>
+<p>The BiLSTM used 8,000 training-only subword tokens, 128-dimensional embeddings and 96 units per direction. We combined mean and maximum pooling. For both transformers we froze embeddings and the first 11 blocks, cached token states in half precision and trained the last block and mean-pooled head. AdamW learning rates were 0.00005 and 0.001 respectively. Validation macro-F1 selected each neural checkpoint. Neural inputs were limited to 128 tokens.</p>
+<footer>Cross-script consistency in Nepali sentiment classification<span>2 / 4</span></footer>
+</article>
+
+<article>
+<header>Findings<span>Provisional triplets</span></header>
+<h2>4 &nbsp; Model rankings depend on the evaluation</h2>
+<p>Ordinary macro-F1 gives equal weight to the three sentiment classes. For each matched opinion, we count whether all predictions agree (CCR), whether any prediction changes (PFR), and whether all three are correct (CCCR). PFR equals 100% minus CCR. A consistently wrong prediction increases CCR without increasing CCCR.</p>
+<figure>
+<div class="table"><table>
+<thead><tr><th>Model</th><th>Accuracy</th><th>Macro-F1 ± SD</th><th>CCR</th><th>PFR</th><th>CCCR</th></tr></thead>
+<tbody>
+<tr><td>Logistic regression</td><td>72.04</td><td>71.94 ± 0.00</td><td>47.06</td><td>52.94</td><td>39.71</td></tr>
+<tr><td>Linear SVM</td><td>72.17</td><td><b>72.02 ± 0.00</b></td><td>45.59</td><td>54.41</td><td>41.18</td></tr>
+<tr><td>BiLSTM</td><td>67.71</td><td>67.66 ± 0.97</td><td>37.25</td><td>62.75</td><td>31.37</td></tr>
+<tr><td>XLM-R</td><td>68.66</td><td>68.23 ± 1.84</td><td>50.49</td><td>49.51</td><td>49.51</td></tr>
+<tr><td>MuRIL</td><td>68.99</td><td>68.71 ± 0.83</td><td>70.59</td><td>29.41</td><td>65.20</td></tr>
+<tr><td>MuRIL + augmentation</td><td>70.18</td><td>69.67 ± 1.24</td><td>71.57</td><td>28.43</td><td><b>66.67</b></td></tr>
+</tbody></table></div>
+<figcaption><b>Table 3.</b> Percentages averaged over three fits. Accuracy and macro-F1 cover 1,624 test rows. The last three columns use the same 68 opinions in each run. SD measures variation across seeds.</figcaption>
+</figure>
+<figure>
+<svg class="chart" viewBox="0 0 650 188" role="img" aria-labelledby="chart-title chart-desc">
+<title id="chart-title">All three versions correct, by model</title>
+<desc id="chart-desc">Opinion bootstrap intervals range from 22.55 to 40.20 percent for BiLSTM and from 55.88 to 76.96 percent for augmented MuRIL. See the labelled intervals at right.</desc>
+<g stroke="#d4e1e0"><path d="M170 24V182 M258 24V182 M346 24V182 M434 24V182 M522 24V182"/></g>
+<g text-anchor="middle" fill="#536e78"><text x="170" y="11">0%</text><text x="258" y="11">20%</text><text x="346" y="11">40%</text><text x="434" y="11">60%</text><text x="522" y="11">80%</text><text x="598" y="11">95% interval</text></g>
+<g><text x="4" y="37">Logistic regression</text><text x="4" y="63">Linear SVM</text><text x="4" y="89">BiLSTM</text><text x="4" y="115">XLM-R</text><text x="4" y="141">MuRIL</text><text x="4" y="167">MuRIL + augmentation</text></g>
+<g stroke="#418d86" stroke-width="3" stroke-linecap="round"><path d="M292.94 37H396.47 M299.40 63H402.94 M269.22 89H346.88 M340.41 115H435.28 M411.56 141H500 M415.87 167H508.62"/></g>
+<g fill="#0c5b57" stroke="white" stroke-width="1.5"><circle cx="344.72" cy="37" r="6"/><circle cx="351.19" cy="63" r="6"/><circle cx="308.03" cy="89" r="6"/><circle cx="387.84" cy="115" r="6"/><circle cx="456.88" cy="141" r="6"/><circle cx="463.35" cy="167" r="6"/></g>
+<g text-anchor="middle"><text x="598" y="37">27.94–51.47</text><text x="598" y="63">29.41–52.94</text><text x="598" y="89">22.55–40.20</text><text x="598" y="115">38.73–60.29</text><text x="598" y="141">54.90–75.00</text><text x="598" y="167">55.88–76.96</text></g>
+</svg>
+<figcaption><b>Figure 1.</b> Each point marks a model’s mean all-correct rate. Lines show pointwise 95% bootstrap intervals from resampling opinions. Paired differences below use the same draws for both models.</figcaption>
+</figure>
+<p>MuRIL trailed SVM by 3.31 points in test macro-F1. On matched opinions, MuRIL got 44, 46 and 43 of 68 entirely correct across the three runs, versus 28 in every SVM run. This yields a paired advantage of <strong>24.02 percentage points</strong> (95% interval 12.25 to 36.27, Holm-adjusted <i>p</i> = 0.011).</p>
+
+<h3>4.1 &nbsp; The largest loss for XLM-R was on Romanized text</h3>
+<p>XLM-R accuracy fell from 91.67% in Devanagari to 61.27% in Romanized Nepali. Across 204 opinion–seed observations, it lost 73 correct predictions and gained 11. MuRIL fell from 89.71% to 72.06%, losing 43 and gaining seven. These counts describe the same opinions across repeated fits.</p>
+<p>On the 148 machine-transliterated test pairs, logistic regression got both versions right most often (47.97%), ahead of MuRIL (44.59%). The small share of that source in the triplets and possible transliteration errors limit how far the matched results generalize.</p>
+<footer>Cross-script consistency in Nepali sentiment classification<span>3 / 4</span></footer>
+</article>
+
+<article>
+<header>Interpretation and references<span>Provisional triplets</span></header>
+<h2>5 &nbsp; Does augmentation help?</h2>
+<p>MuRIL had the higher mean validation macro-F1 of the two transformers (68.76% versus 65.99%). We added 2,796 spelling changes such as <i>chha</i> to <i>cha</i> and 900 code switches such as <i>geet</i> to <i>song</i>. These edits came from 3,239 training rows and inherited their labels. We kept the same optimizer and maximum epochs. Increasing training size to 16,674 rows also increased the number of updates per epoch.</p>
+<figure>
+<div class="table"><table>
+<thead><tr><th>Augmented minus original MuRIL</th><th>Change</th><th>Paired 95% interval</th><th>Raw <i>p</i></th></tr></thead>
+<tbody>
+<tr><td>Test macro-F1</td><td>+0.96</td><td>−0.23 to +2.16</td><td>0.107</td></tr>
+<tr><td>All agree (CCR)</td><td>+0.98</td><td>−4.90 to +6.86</td><td>0.871</td></tr>
+<tr><td>All correct (CCCR)</td><td>+1.47</td><td>−3.92 to +6.86</td><td>0.729</td></tr>
+</tbody></table></div>
+<figcaption><b>Table 4.</b> Changes in percentage points. Each interval includes zero. The three adjusted <i>p</i> values are 1.000 after correction for all 45 model-pair and outcome comparisons.</figcaption>
+</figure>
+<p>We resampled 1,403 test clusters or 68 opinions 10,000 times, keeping each unit’s seeds together. Intervals use the 2.5th and 97.5th percentiles. We swapped models within units for two-sided tests, using exact probabilities for CCR and CCCR, and 10,000 random draws with a plus-one correction for test macro-F1.</p>
+
+<h3>5.1 &nbsp; A wording change removed the observed advantage</h3>
+<p>We rescored 19 revised sentences from 17 opinions in project revision <a href="https://github.com/suyog-basnet/nepali-cross-script-evaluation/commit/10a9af3112b7d2a48033bebf2e7ab47b577bae6a">10a9af3</a>, holding the models, labels and split fixed. Across 18 fits, 51 of 342 predictions on edited sentences changed. For instance, replacing <i>khusi lageyo yo interview herera</i> with <i>khusi lagyo yo antarbarta herera</i> while preserving both emojis changed augmented MuRIL’s seed-42 prediction from positive to neutral. Both MuRIL configurations scored 65.20% all correct on the revised text.</p>
+
+<h3>6 &nbsp; Conclusions and limits</h3>
+<p>MuRIL more often preserved a correct sentiment across these three forms than either linear baseline. Evidence for an additional gain from augmentation remains weak. The sample is small and selected, the two wordings share opinions, and the intervals omit reviewer uncertainty. Changes in vocabulary, emphasis and script can coincide. Independent Nepali-language review, a broader matched sample and an equal-update training comparison would help distinguish these effects.</p>
+
+<h3>References</h3>
+<ol class="refs">
+<li>Pahari, N. and Shimada, K. (2023). <a href="https://aclanthology.org/2023.calcs-1.3/">Language Preference for Expression of Sentiment for Nepali-English Bilingual Speakers on Social Media.</a> CALCS, 23–32.</li>
+<li>Patel, S., Dhami, K. K., Sherpa, N. and Khadka, S. (2026). <a href="https://aclanthology.org/2026.chipsal-1.12/">From Romanized to Devanagari: Enhancing Nepali Sentiment Analysis with NepaliXlit.</a> CHiPSAL, 115–126.</li>
+<li>Baral, G., Nepal, M. and Basnet, G. (2026). <a href="https://arxiv.org/abs/2610.19190">NEPSEE: A Double-Annotated Benchmark for Nepali Sentiment Analysis.</a> arXiv:2610.19190.</li>
+<li>Conneau, A. et al. (2020). <a href="https://aclanthology.org/2020.acl-main.747/">Unsupervised Cross-lingual Representation Learning at Scale.</a> ACL, 8440–8451.</li>
+<li>Khanuja, S. et al. (2021). <a href="https://arxiv.org/abs/2103.10730">MuRIL: Multilingual Representations for Indian Languages.</a> arXiv:2103.10730.</li>
+</ol>
+<footer><a href="https://github.com/suyog-basnet/nepali-cross-script-evaluation/tree/bigya">Data, code and per-run predictions · bigya</a><span>4 / 4</span></footer>
+</article>
+</main>
+</body>
+</html>

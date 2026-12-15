@@ -1,0 +1,38 @@
+{
+  "data_sha256": {
+    "train": "dbf2d9683af0814fe5724c61f16427c145cf790c32547297c269a76b312a71f6",
+    "validation": "58cca98f96d9019e52685d75d9cb38262b9c710b3bbe12f149ffce933f5ed8e2",
+    "test": "29922df0ad8866232b7a093cdda9b3d4f30d05b6d0ba42dfa4f59026d9e5e01b",
+    "triplets": "71b3c8776da82566b1dc2b4c5e597ca38a3073868cac3d974c5b93d8e8df8153"
+  },
+  "freeze": {
+    "file": "data/controlled/cross_script_triplets_final.csv",
+    "sha256": "71b3c8776da82566b1dc2b4c5e597ca38a3073868cac3d974c5b93d8e8df8153",
+    "groups": 68,
+    "frozen_utc": "2026-12-14T04:58:19+00:00",
+    "provisional": true,
+    "human_verified": false,
+    "note": "Never edit, train on, augment from, or tune on this file. PROVISIONAL freeze: AI-screened only; re-freeze after human confirmation."
+  },
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "variant_sha256": "ef8ac9b7f8d8f26b577720132ed84e88cf2bee3971143872cb9d9eb8158678a9",
+  "selection": {
+    "validation_macro_f1": {
+      "muril": 0.6875769581385852,
+      "xlmr": 0.6598862594364162
+    },
+    "selected": "muril"
+  },
+  "interval": "Paired percentile bootstrap. Resample full test clusters or controlled opinions, then average seed scores.",
+  "test_clusters": 1403,
+  "tests": 45,
+  "correction": "Holm across all model pairs and three endpoints",
+  "inference": "Two-sided model swaps on complete clusters across all seeds. Exact for CCR and CCCR. Monte Carlo for test Macro-F1.",
+  "draws": 10000,
+  "bootstrap_seed": 2026,
+  "confidence": 0.95
+}

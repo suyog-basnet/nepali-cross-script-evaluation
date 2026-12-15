@@ -1,0 +1,103 @@
+id,reason
+nepsee_2044974129049489875:1,reserved source cluster
+nepsee_2044974129049489875:2,reserved source cluster
+nepsee_1777221030697967806:1,reserved source cluster
+nepsee_1737454613178335429:1,reserved source cluster
+nepsee_1676981139624562688:0,reserved source cluster
+nepsee_1676981139624562688:2,reserved source cluster
+nepsee_1669339613633351681:1,reserved source cluster
+nepsee_1669339613633351681:2,reserved source cluster
+nepsee_1657246619669270528:0,reserved source cluster
+nepsee_1644530625599410176:0,reserved source cluster
+nepsee_1570582295572283393:1,reserved source cluster
+nepsee_1570582295572283393:2,reserved source cluster
+nepsee_2090279914897658098:1,reserved source cluster
+nepsee_2086320584020095028:0,reserved source cluster
+nepsee_2028144294381621412:0,reserved source cluster
+nepsee_2005972971324870717:2,reserved source cluster
+nepsee_1987752326489366613:0,reserved source cluster
+nepsee_1963574765656113401:1,reserved source cluster
+nepsee_1958014581076295912:1,reserved source cluster
+nepsee_1955988133285331299:0,reserved source cluster
+nepsee_1921776136880603284:0,reserved source cluster
+nepsee_1898925842425647251:0,reserved source cluster
+nepsee_1898925842425647251:2,reserved source cluster
+nepsee_1894021990140248130:1,reserved source cluster
+nepsee_1893313850235121681:0,reserved source cluster
+nepsee_1893313850235121681:1,reserved source cluster
+nepsee_1888620356812095543:0,reserved source cluster
+nepsee_1888620356812095543:1,reserved source cluster
+nepsee_1844952124498772096:0,reserved source cluster
+nepsee_1777708402363289869:0,reserved source cluster
+nepsee_1790930692328886516:2,reserved source cluster
+nepsee_1752716171038843256:0,reserved source cluster
+nepsee_1735241718268678471:0,reserved source cluster
+nepsee_1714312114150760723:0,reserved source cluster
+nepsee_1709540034796515629:1,reserved source cluster
+nepsee_1542058496199659521:4,reserved source cluster
+nepsee_1503059126162980865:0,reserved source cluster
+nepsee_1480503466258698242:0,reserved source cluster
+nepsee_1480503466258698242:2,reserved source cluster
+nepsee_1421300041487028225:0,reserved source cluster
+nepsee_2057130838102544594:0,reserved source cluster
+nepsee_1969036230483423560:0,reserved source cluster
+nepsee_1912738771713609884:1,reserved source cluster
+nepsee_1885583695844958662:2,reserved source cluster
+nepsee_2033388510363984061:2,reserved source cluster
+nepsee_1915273204194574544:0,reserved source cluster
+nepsee_1915273204194574544:4,reserved source cluster
+nepsee_1805514383961080215:0,reserved source cluster
+nepsee_1661209858832764929:1,reserved source cluster
+nepsee_1649945108337532930:4,reserved source cluster
+nepsee_1634027861144387585:0,reserved source cluster
+nepsee_1621707463711154176:0,reserved source cluster
+nepsee_1621707463711154176:1,reserved source cluster
+nepsee_2029369418434986213:1,reserved source cluster
+nepsee_2026275710805905422:1,reserved source cluster
+nepsee_1912768301266014308:2,reserved source cluster
+nepsee_1878013169152704639:2,reserved source cluster
+nepsee_1839126925518024815:2,reserved source cluster
+nepsee_1829788160387399758:0,reserved source cluster
+nepsee_2007295141284049237:0,reserved source cluster
+nepsee_2004181360676950359:0,reserved source cluster
+nepsee_2004181360676950359:3,reserved source cluster
+nepsee_1953079163218477287:0,reserved source cluster
+nepsee_2005972971324870717:1,reserved source cluster
+nepsee_1879889780831404531:1,reserved source cluster
+nepsee_1847979641518051665:0,reserved source cluster
+nepsee_1709540034796515629:3,reserved source cluster
+nepsee_1622099336107630592:0,reserved source cluster
+nepsee_2067812068795859286:1,reserved source cluster
+nepsee_1880611909621411886:1,reserved source cluster
+nepsee_2028144294381621412:1,reserved source cluster
+nepsee_1944367632049737815:1,reserved source cluster
+nepsee_1790930692328886516:0,reserved source cluster
+nepsee_2033388510363984061:1,reserved source cluster
+nepsee_1991343219624538389:2,reserved source cluster
+nepsee_2085748709833445855:0,reserved source cluster
+nepsee_2026275710805905422:2,reserved source cluster
+nepsee_1878013169152704639:1,reserved source cluster
+nepsee_2090813813096673304:1,reserved source cluster
+nepsee_2004181360676950359:1,reserved source cluster
+romanized_605,corrupted transliteration
+romanized_dev_605,corrupted transliteration
+romanized_626,Paired variant of the same name mention
+romanized_dev_626,Paired variant of the same name mention
+romanized_1112,raw and processed mismatch
+romanized_dev_1112,raw and processed mismatch
+code_mixed_18432,Spelling variant
+code_mixed_14424,Repeated slogan with conflicting sentiment labels
+code_mixed_14263,Near-identical complaint
+code_mixed_26807,Near-identical compliment
+nepsee_1874295938669531471:0,Same new year greeting
+nepsee_1681523178189864960:0,Truncated variant
+nepsee_1709523672946688034:0,Near-verbatim statement template
+nepsee_1585111803331506177:1,Same greeting template with a different year
+nepsee_2022864982745174292:0,Truncated statement
+nepsee_1788942754921472464:0,Truncated statement
+nepsee_1713446748881072292:2,Same blessing with minor wording changes
+nepsee_1713446748881072292:3,Same blessing with minor wording changes
+code_mixed_24497,Repeated slogan with conflicting sentiment labels
+code_mixed_18268,Reordered equivalent comment
+code_mixed_15203,Same complaint with an extra insult
+nepsee_1998913987434655935:0,Truncated news post

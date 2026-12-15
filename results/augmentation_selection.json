@@ -1,0 +1,7 @@
+{
+  "validation_macro_f1": {
+    "muril": 0.6875769581385852,
+    "xlmr": 0.6598862594364162
+  },
+  "selected": "muril"
+}

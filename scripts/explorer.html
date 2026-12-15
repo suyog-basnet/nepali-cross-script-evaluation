@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nepali sentiment · Cross-script study</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f7f3;color:#172e39;font:16px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(94%,1040px);margin:auto;padding:30px 0 60px}header{border-top:5px solid #173844;padding:16px 0 24px}
+header div,.controls,.title{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+small,label,th{font-size:12px;font-weight:650;letter-spacing:.035em;color:#455e68}small{text-transform:uppercase;letter-spacing:.11em}
+#status{color:#904422}h1,h2,p{margin:0}h1,h2{font-family:Georgia,serif;font-weight:500;letter-spacing:-.025em;line-height:1.12}
+h1{font-size:clamp(35px,5vw,54px);max-width:790px;margin:22px 0 12px}h2{font-size:29px}p{max-width:83ch;color:#425966}
+section{border-top:1px solid #a7b9be;padding:21px 0 26px}.controls{justify-content:flex-start;margin:18px 0;align-items:end}
+select,button{font:15px system-ui;color:#143641;border:1px solid #a2b5b7;padding:8px 11px;border-radius:5px;background:#fff;cursor:pointer;min-height:40px}
+select{display:block;max-width:100%;width:100%;margin-top:4px}label{min-width:0}label.opinion{flex:1;min-width:min(250px,100%)}
+button:hover{background:#e6f1eb}.scroll{overflow:auto;margin:12px 0}table{width:100%;border-collapse:collapse;text-align:left;background:white;font-size:14px}
+tr{border-bottom:1px solid #d7dfe0}td,th{padding:10px 12px;white-space:nowrap}td:first-child{font-weight:600}thead{background:#edf0ed}
+td b{font-weight:650}td.score{min-width:140px;background-image:linear-gradient(to right,#d0e8df var(--value),transparent var(--value))}
+.match{color:#07634e}.miss{color:#a03b14;font-weight:600}#sentences{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+article{border-left:3px solid #427e7a;background:#edf2ef;padding:12px 16px;overflow-wrap:anywhere}article div{margin-top:6px;font-size:17px}
+[lang=ne]{font-family:'Nirmala UI','Noto Sans Devanagari',sans-serif;font-size:20px}#gold{font-weight:600}#meta,footer,.hint{color:#516873;font-size:14px}
+footer{border-top:1px solid #a7b9be;padding-top:14px}#choice{max-width:240px}#count{margin-left:auto}
+@media(max-width:760px){#sentences{grid-template-columns:1fr}article div{font-size:16px}td,th{padding:9px}#choice{max-width:100%}#count{margin-left:0}}
+@media print{body{background:white}main{width:100%;padding:0}.scroll{overflow:visible}td,th{padding:5px;font-size:10px}button{display:none}section{break-inside:avoid}}
+</style>
+<main>
+<header>
+  <div><small>Nepali sentiment analysis</small><small id="status"></small></div>
+  <h1>One opinion, three ways to write it</h1>
+  <p id="summary"></p>
+</header>
+<section>
+  <div class="title"><h2>Model comparison</h2><span id="meta"></span></div>
+  <div class="scroll"><table aria-label="Model results">
+    <thead><tr><th>Model</th><th>Test accuracy</th><th>Test Macro-F1</th><th>All agree</th><th>Any flip</th><th>All correct</th><th>95% interval</th></tr></thead>
+    <tbody id="scores"></tbody>
+  </table></div>
+  <p class="hint">The final four columns use matched opinions. Agreement includes consistent errors. The interval estimates uncertainty in the all-correct rate by resampling opinions. All scores average three seeds.</p>
+</section>
+<section>
+  <div class="title"><h2>Explore individual predictions</h2><span id="gold"></span></div>
+  <div class="controls">
+    <label>Training seed<select id="seed"></select></label>
+    <label>Gold label<select id="label"><option value="">All labels</option><option>negative</option><option>neutral</option><option>positive</option></select></label>
+    <label>Show opinions with<select id="choice"><option value="">Any outcome</option><option value="flip">A flip in at least one model</option><option value="wrong">A consistent error</option><option value="correct">Every prediction correct</option><option value="gained">A gain from augmentation</option><option value="lost">A loss from augmentation</option></select></label>
+    <span id="count" aria-live="polite"></span>
+  </div>
+  <div class="controls"><label class="opinion">Opinion<select id="item"></select></label><button id="prev">Previous</button><button id="next">Next</button></div>
+  <div id="details">
+    <div id="sentences"></div>
+    <div class="scroll"><table aria-label="Predictions on this opinion">
+      <thead><tr><th>Model</th><th>Devanagari</th><th>Romanized</th><th>Code-mixed</th><th>Outcome</th></tr></thead>
+      <tbody id="predictions"></tbody>
+    </table></div>
+    <p class="hint">✓ matches the gold label. × differs from it. Change the seed to compare individual training runs.</p>
+  </div>
+</section>
+<footer id="foot"></footer>
+</main>
+<script id="payload" type="application/json">__EXPERIMENT_DATA__</script>
+<script>
+const get = id => document.getElementById(id);
+const {models, groups, seeds, provisional, testRows, summary, effect} = JSON.parse(get('payload').textContent);
+const pct = n => (100*n).toFixed(2)+'%';
+const forms = ['Devanagari','Romanized','Code-mixed'];
+function node(parent, type, text, style) {
+  const el=document.createElement(type);
+  el.textContent=text;
+  if (style) el.className=style;
+  parent.append(el);
+  return el;
+}
+get('status').textContent=provisional ? 'Provisional · Human review pending' : 'Human-verified triplets';
+get('summary').textContent=summary;
+get('meta').textContent=`${testRows.toLocaleString('en-US')} test rows · ${groups.length} opinions`;
+get('foot').textContent=effect;
+for(const m of models){
+  const row=get('scores').insertRow();
+  node(row,'td',m.name);
+  for(const key of ['test_accuracy','test_macro_f1','CCR','PFR']) node(row,'td',pct(m[key]));
+  node(row,'td',pct(m.CCCR),'score').style.setProperty('--value',pct(m.CCCR));
+  node(row,'td',pct(m.CCCR_low)+' – '+pct(m.CCCR_high));
+}
+const item=get('item'), seed=get('seed');
+for(const s of seeds) seed.add(new Option(s,s));
+function predictions(g){return g.runs.map(r=>r[seed.selectedIndex] || r[0])}
+function outcome(p, gold){return new Set(p).size>1 ? 'flip' : p[0]===gold ? 'correct' : 'wrong'}
+function render(){
+  const g=groups.find(g=>g.id===item.value);
+  get('details').hidden=!g;
+  get('gold').textContent=g ? 'Gold label · '+g.gold : '';
+  if(!g) return;
+  get('sentences').replaceChildren();
+  g.text.forEach((sentence,i)=>{
+    const article=node(get('sentences'),'article','');
+    node(article,'small',forms[i]);
+    node(article,'div',sentence).lang=i===0 ? 'ne' : 'ne-Latn';
+  });
+  get('predictions').replaceChildren();
+  predictions(g).forEach((pred,i)=>{
+    const row=get('predictions').insertRow();
+    node(row,'td',models[i].name);
+    for(const p of pred) node(row,'td',(p===g.gold?'✓ ':'× ')+p,p===g.gold?'match':'miss');
+    node(row,'td',({flip:'Prediction flip',correct:'All correct',wrong:'Consistent error'})[outcome(pred,g.gold)]);
+  });
+}
+function filter(preferred){
+  const kind=get('choice').value, label=get('label').value;
+  item.replaceChildren();
+  for(const g of groups){
+    if(label && g.gold!==label) continue;
+    const states=predictions(g).map(p=>outcome(p,g.gold));
+    if(kind==='gained' || kind==='lost'){
+      const before=states[models.findIndex(m=>m.model===models.at(-1).model.replace('_augmented',''))]==='correct';
+      const after=states.at(-1)==='correct';
+      if(before===after || (kind==='gained')!==after) continue;
+    }else if(kind && (kind==='correct' ? !states.every(s=>s==='correct') : !states.includes(kind))) continue;
+    item.add(new Option(g.text[1].slice(0,58)+' · '+g.id,g.id));
+  }
+  if([...item.options].some(o=>o.value===preferred)) item.value=preferred;
+  get('count').textContent=item.length ? `${item.length} of ${groups.length} opinions` : 'No matching opinions';
+  get('prev').disabled=get('next').disabled=item.length<2;
+  item.disabled=!item.length;
+  render();
+}
+for(const el of [seed,get('label'),get('choice')]) el.onchange=()=>filter(item.value);
+item.onchange=render;
+function move(step){item.selectedIndex=(item.selectedIndex+step+item.length)%item.length;render()}
+get('next').onclick=()=>move(1);
+get('prev').onclick=()=>move(-1);
+filter('merged_romanized_pair_1177');
+</script>
+</html>

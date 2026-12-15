@@ -11,8 +11,9 @@ Nothing produced by this pipeline is human verified. Automatic checks only test
 structure (3 rows, scripts, labels, duplicates, overlap). Semantic equivalence of the
 LLM-generated text must still be confirmed by a human annotator.
 """
-import argparse, json, os, re, unicodedata, difflib
+import argparse, json, os, re, difflib
 import pandas as pd
+from dataset import norm
 
 DEV = re.compile(r'[\u0900-\u097F]')
 LAT = re.compile(r'[A-Za-z]')
@@ -38,10 +39,6 @@ def classify_romanized_row(t):
     if n == 0 and e >= max(2, len(ts) * 0.6): return 'english_only_like'
     if e >= 1 and n >= 1: return 'code_mixed_like'
     return 'romanized_nepali_like'
-
-def norm(t):
-    t = unicodedata.normalize('NFC', str(t)).lower()
-    return re.sub(r'[\W_]+', '', t)       # drop punctuation, emoji, whitespace
 
 def load_source(path):
     df = pd.read_csv(path, dtype=str, keep_default_na=False, encoding='utf-8-sig')

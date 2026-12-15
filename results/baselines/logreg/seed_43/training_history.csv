@@ -1,0 +1,2 @@
+model,features,C,val_accuracy,val_macro_f1,seconds
+logreg,char_2-5,3.0,0.7221195317313617,0.7207803365910749,11.01

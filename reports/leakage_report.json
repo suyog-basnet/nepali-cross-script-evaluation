@@ -1,0 +1,138 @@
+{
+  "overlap_counts": {
+    "train/validation": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "train/test": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "train/reserved": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "train/triplets": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "validation/test": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "validation/reserved": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "validation/triplets": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "test/reserved": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    },
+    "test/triplets": {
+      "id": 0,
+      "group_id": 0,
+      "tweet": 0,
+      "pair": 0,
+      "text": 0
+    }
+  },
+  "freeze": {
+    "file": "data/controlled/cross_script_triplets_final.csv",
+    "sha256": "71b3c8776da82566b1dc2b4c5e597ca38a3073868cac3d974c5b93d8e8df8153",
+    "groups": 68,
+    "frozen_utc": "2026-12-14T04:58:19+00:00",
+    "provisional": true,
+    "human_verified": false,
+    "note": "Never edit, train on, augment from, or tune on this file. PROVISIONAL freeze: AI-screened only; re-freeze after human confirmation."
+  },
+  "rows": {
+    "train": 12978,
+    "validation": 1623,
+    "test": 1624
+  },
+  "split_sha256": {
+    "train": "dbf2d9683af0814fe5724c61f16427c145cf790c32547297c269a76b312a71f6",
+    "validation": "58cca98f96d9019e52685d75d9cb38262b9c710b3bbe12f149ffce933f5ed8e2",
+    "test": "29922df0ad8866232b7a093cdda9b3d4f30d05b6d0ba42dfa4f59026d9e5e01b"
+  },
+  "original_f3958be_shared_tweets": {
+    "train/validation": 114,
+    "train/test": 103,
+    "train/triplets": 17,
+    "validation/test": 15,
+    "validation/triplets": 2,
+    "test/triplets": 4
+  },
+  "augmented": {
+    "spelling": 2796,
+    "code_switch": 900
+  },
+  "variant_sha256": "ef8ac9b7f8d8f26b577720132ed84e88cf2bee3971143872cb9d9eb8158678a9",
+  "reserved_sha256": "2187fe8dae9a315d8d2df9f63ae40482bce8ca1b6f3ee77253259126e9d073b0",
+  "near_matches_cosine_ge_0.85": [
+    {
+      "partitions": [
+        "train",
+        "validation"
+      ],
+      "ids": [
+        "romanized_1114",
+        "romanized_1167"
+      ],
+      "cosine": 0.89025,
+      "retained_reason": "Short praise versus a conversational reply"
+    },
+    {
+      "partitions": [
+        "train",
+        "validation"
+      ],
+      "ids": [
+        "romanized_dev_1114",
+        "romanized_dev_1167"
+      ],
+      "cosine": 0.87398,
+      "retained_reason": "Same distinction in the paired transliterations"
+    },
+    {
+      "partitions": [
+        "train",
+        "validation"
+      ],
+      "ids": [
+        "code_mixed_15557",
+        "code_mixed_18807"
+      ],
+      "cosine": 0.85972,
+      "retained_reason": "Repeated RIP but different targets"
+    }
+  ]
+}

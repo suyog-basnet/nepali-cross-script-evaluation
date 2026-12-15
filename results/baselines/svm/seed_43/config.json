@@ -1,0 +1,24 @@
+{
+  "model": "TF-IDF + Linear SVM",
+  "seed": 43,
+  "selected_features": "char_2-5",
+  "selected_C": 0.3,
+  "sklearn": "1.10.0",
+  "selection_run": "baselines/svm",
+  "python": "3.14.10",
+  "data_sha256": {
+    "train": "dbf2d9683af0814fe5724c61f16427c145cf790c32547297c269a76b312a71f6",
+    "validation": "58cca98f96d9019e52685d75d9cb38262b9c710b3bbe12f149ffce933f5ed8e2",
+    "test": "29922df0ad8866232b7a093cdda9b3d4f30d05b6d0ba42dfa4f59026d9e5e01b",
+    "triplets": "71b3c8776da82566b1dc2b4c5e597ca38a3073868cac3d974c5b93d8e8df8153"
+  },
+  "labels": [
+    "negative",
+    "neutral",
+    "positive"
+  ],
+  "human_verified": false,
+  "provisional": true,
+  "selection_metric": "validation macro-F1",
+  "fit_on": "train"
+}

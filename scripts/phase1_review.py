@@ -3,9 +3,9 @@ Phase 1 - controlled dataset verification, cleaning and freeze.
 
 Run from the repository root.  Sub-commands (in the order you will use them):
 
-  assign      Archive the LLM draft + pre-pass logs, split the 68 draft triplets into
-              four balanced review sheets (17 each).          -> data/controlled/review/sheets/
+  assign      Assign the draft triplets across four reviewers in a shared sheet.
   status      Show review progress and validation errors (read-only).
+  index       List current assignments, source text and the exact sheet row to edit.
   revisions   Turn 'needs_revision' rows (with revised_* text filled in) into a round-2
               sheet that a DIFFERENT reviewer must re-check.
   leakage     Check controlled groups against train/validation/test (read-only).
@@ -15,12 +15,15 @@ Run from the repository root.  Sub-commands (in the order you will use them):
               cross_script_triplets_final.csv (APPROVED ONLY), update the summary JSON
               and write the freeze record.
 
-Nothing here marks anything as verified by itself: only rows a human set to
-status=approved reach cross_script_triplets_final.csv.
+The existing freeze is provisional. A verified freeze requires a named confirmation
+for every latest decision, including rejected rows.
 """
-import argparse, glob, hashlib, json, os, re, shutil, sys, unicodedata
+import argparse, glob, json, os, re, shutil, sys, unicodedata
 from datetime import datetime, timezone
+from itertools import pairwise
 import pandas as pd
+from dataset import (DATA, SOURCE, check_controlled_rows, digest, norm, read_csv, save_json)
+from pathlib import Path
 
 CTRL = "data/controlled"
 REVIEW = f"{CTRL}/review"
@@ -46,11 +49,6 @@ SHEET_COLS = ["group_id", "round", "reviewer", "gold_sentiment", "devanagari", "
 
 
 # ----------------------------------------------------------------------------- helpers
-def norm(t):
-    t = unicodedata.normalize("NFKC", str(t)).lower()
-    return re.sub(r"[\W_]+", "", t)
-
-
 def read(path):
     return pd.read_csv(path, dtype=str, keep_default_na=False, encoding="utf-8-sig")
 
@@ -61,10 +59,7 @@ def write(df, path, bom=False):
 
 
 def sha256(path):
-    h = hashlib.sha256()
-    with open(path, "rb") as f:
-        h.update(f.read())
-    return h.hexdigest()
+    return digest(Path(path))
 
 
 def reviewer_name(i):
@@ -132,16 +127,25 @@ def cmd_assign(a):
 
 # ----------------------------------------------------------------------------- merge/validate
 def load_reviews():
-    files = sorted(glob.glob(f"{SHEETS}/*.csv"))
+    files = sorted(glob.glob(f"{SHEETS}/review_round*.csv"))
     if not files:
         sys.exit(f"No review sheets in {SHEETS}. Run 'assign' first.")
-    df = pd.concat([read(f).assign(_file=os.path.basename(f)) for f in files], ignore_index=True)
+    df = pd.concat([read(f).assign(_file=os.path.basename(f), _row=lambda d: d.index + 2)
+                    for f in files], ignore_index=True)
     for c in SHEET_COLS:
         if c not in df:
             df[c] = ""          # older sheets without the AI/confirmation columns
     for c in CHECKS + ["status"]:
         df[c] = df[c].str.strip().str.lower()
-    df["round"] = pd.to_numeric(df["round"], errors="coerce").fillna(1).astype(int)
+    df["round"] = pd.to_numeric(df["round"], errors="raise").astype(int)
+    if df.duplicated(['group_id', 'round']).any():
+        raise ValueError('Duplicate decisions for the same group and review round')
+    for group, history in df.sort_values('round').groupby('group_id'):
+        if list(history['round']) != list(range(1, len(history)+1)):
+            raise ValueError(f'Missing round for {group}')
+        for prev, cur in pairwise(history.itertuples()):
+            if prev.status != 'needs_revision' or prev.reviewer == cur.reviewer:
+                raise ValueError(f'Invalid revision history for {group}')
     latest = df.sort_values("round").groupby("group_id").tail(1).reset_index(drop=True)
     return df, latest
 
@@ -152,9 +156,8 @@ def validate(latest, require_confirmation=True):
         g = r.group_id; ctx = f"{r._file}:{g}"
         if r.status == "":
             pending.append(g); continue
-        if require_confirmation and r.ai_prefilled.strip().upper() == "Y" and not r.confirmed_by.strip() and r.status in STATUSES:
-            errors.append(f"{ctx}: verdict was pre-filled by AI - a human must read it and put their "
-                          f"name in 'confirmed_by'")
+        if require_confirmation and not r.confirmed_by.strip() and r.status in STATUSES:
+            errors.append(f"{ctx}: missing human confirmation in 'confirmed_by'")
         if r.status not in STATUSES:
             errors.append(f"{ctx}: status '{r.status}' not in {sorted(STATUSES)}"); continue
         bad = [c for c in CHECKS if r[c] not in ("y", "n")]
@@ -181,9 +184,27 @@ def cmd_status(a):
     _, latest = load_reviews()
     errors, pending = validate(latest)
     print(latest.groupby(["reviewer", latest.status.replace("", "(blank)")]).size().unstack(fill_value=0))
-    print(f"\n{len(latest)} groups | pending/needs_revision: {len(pending)} | errors: {len(errors)}")
-    for e in errors:
+    outstanding = [e for e in errors if 'missing human confirmation' in e]
+    print(f"\n{len(latest)} groups | pending/needs_revision: {len(pending)} | "
+          f"missing confirmations: {len(outstanding)} | other errors: {len(errors)-len(outstanding)}")
+    if outstanding or pending:
+        print(latest.loc[latest.confirmed_by.str.strip() == ''].groupby(['_file', 'reviewer']).size().unstack(fill_value=0))
+    for e in (e for e in errors if e not in outstanding):
         print("  ERROR", e)
+
+
+def cmd_index(a):
+    _, latest = load_reviews()
+    source = read(str(SOURCE)).groupby('group_id')['text'].agg(' | '.join)
+    queue = latest.sort_values(['reviewer', '_file', '_row']).copy()
+    queue['source_text'] = queue.group_id.map(source)
+    if queue.source_text.isna().any():
+        sys.exit('Reviews reference groups outside the reserved pool')
+    queue['confirmed'] = queue.confirmed_by.str.strip().ne('')
+    columns = ['reviewer', '_file', '_row', 'group_id', 'source_text', 'gold_sentiment', *SCRIPTS, 'confirmed']
+    path = f'{REVIEW}/current_assignments.csv'
+    write(queue[columns].rename(columns={'_file': 'sheet', '_row': 'row'}), path, bom=True)
+    print(f'{len(queue)} current assignments indexed in {path}. Record decisions in the indicated sheets.')
 
 
 def cmd_revisions(a):
@@ -206,10 +227,12 @@ def cmd_revisions(a):
     if not new:
         return
     out = pd.DataFrame(new)
-    n = int(out["round"].iloc[0])
-    path = f"{SHEETS}/review_round{n}.csv"
-    write(out[SHEET_COLS], path, bom=True)
-    print(f"{path}: {len(out)} revised triplets for re-review (reviewer column = someone other than the original)")
+    for n, batch in out.groupby('round'):
+        path = f"{SHEETS}/review_round{n}.csv"
+        if os.path.exists(path):
+            batch = pd.concat([read(path), batch], ignore_index=True)
+        write(batch[SHEET_COLS], path, bom=True)
+        print(f"{path} now contains {len(batch)} triplets for re-review")
 
 
 def cmd_apply_ai(a):
@@ -270,12 +293,11 @@ def leakage_report(ctrl_long, splits, near_thr=0.85):
 
 def leakage_clean(rep):
     return (not any(rep["group_overlap"].values()) and not any(rep["exact_text_overlap"].values())
-            and (rep["near_duplicates"] == "skipped (scikit-learn not installed)"
-                 or not rep["near_duplicates"]))
+            and not rep["near_duplicates"] and len(rep["group_overlap"]) == len(SPLITS))
 
 
 def cmd_leakage(a):
-    path = a.file or (DRAFT if os.path.exists(DRAFT) else FINAL)
+    path = a.file or (FINAL if os.path.exists(FINAL) else DRAFT)
     rep = leakage_report(read(path), load_splits())
     print(f"checked {path}")
     for k in ("group_overlap", "exact_text_overlap"):
@@ -327,6 +349,8 @@ def cmd_dedup(a):
 
 # ----------------------------------------------------------------------------- finalize
 def cmd_finalize(a):
+    from check_splits import audit
+    audit()
     all_rows, latest = load_reviews()
     errors, pending = validate(latest, require_confirmation=not a.ai_provisional)
     if errors:
@@ -339,20 +363,39 @@ def cmd_finalize(a):
 
     # integrity: every triplet in the sheets must come from the draft set
     draft = read(DRAFT)
-    assert set(latest.group_id) == set(draft.group_id), "sheet groups differ from draft groups"
+    if Path(f'{SHEETS}/review_round1_expansion.csv').exists():
+        from expansion import drafts
+        draft = pd.concat([draft, pd.DataFrame(drafts())], ignore_index=True)
+    if set(latest.group_id) != set(draft.group_id):
+        sys.exit('Sheet groups differ from draft groups')
 
     long = appr.melt(id_vars=["group_id", "gold_sentiment"], value_vars=SCRIPTS,
                      var_name="script", value_name="text").rename(columns={"gold_sentiment": "sentiment"})
     long["_o"] = long.script.map({s: i for i, s in enumerate(SCRIPTS)})
     long = long.sort_values(["group_id", "_o"])[["group_id", "text", "script", "sentiment"]]
     long["text"] = long.text.str.strip()
-
-    rep = leakage_report(long, load_splits())
+    if long.empty or long.text.map(norm).duplicated().any():
+        sys.exit("Need nonempty, unique controlled sentences")
+    original = read(f"{CTRL}/cross_script_source.csv").groupby('group_id').sentiment.first()
+    if not appr.group_id.map(original).eq(appr.gold_sentiment).all():
+        sys.exit("Approved sentiments differ from source labels")
+    check_controlled_rows(long.to_dict('records'), read_csv(SOURCE))
+    if not pending and set(long.sentiment) != {'negative', 'neutral', 'positive'}:
+        sys.exit('Need all three classes in the controlled set')
+    splits = load_splits()
+    variants = DATA / 'augmented/train_variants.csv'
+    if variants.exists():
+        splits['train'] = pd.concat([splits['train'], read(str(variants))], ignore_index=True)
+    rep = leakage_report(long, splits)
     if not leakage_clean(rep):
         sys.exit("Controlled set overlaps train/val/test - fix before freezing:\n" +
                  json.dumps(rep, ensure_ascii=False, indent=1)[:3000])
 
     # deliverables
+    if pending:
+        write(long, f"{REVIEW}/interim_triplets.csv")
+        print(f"Interim review only. {len(pending)} groups pending.")
+        return
     review = latest[["group_id", "gold_sentiment", "status", "reviewer", "round"] + CHECKS +
                     ["issue_tags", "reason", "ai_prefilled", "confirmed_by"]].rename(columns={"gold_sentiment": "sentiment"})
     write(review.sort_values("group_id"), f"{REVIEW}/triplet_review.csv", bom=True)
@@ -362,7 +405,12 @@ def cmd_finalize(a):
     write(long, FINAL)
 
     n_g = long.group_id.nunique()
-    summary = json.load(open(SUMMARY, encoding="utf-8")) if os.path.exists(SUMMARY) else {}
+    summary = json.loads(Path(SUMMARY).read_text(encoding='utf-8')) if os.path.exists(SUMMARY) else {}
+    summary["controlled"] = {"rows": len(long), "unique_groups": int(n_g),
+                             "sentiment": long.sentiment.value_counts().to_dict(),
+                             "script": long.script.value_counts().to_dict()}
+    summary["controlled_labels_by_group"] = appr.gold_sentiment.value_counts().to_dict()
+    summary.setdefault("sha256", {})["triplets"] = sha256(FINAL)
     summary["controlled_phase1"] = {
         "finalized_utc": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "frozen": not pending,
@@ -377,27 +425,20 @@ def cmd_finalize(a):
         "leakage": {"group_overlap": 0, "exact_text_overlap": 0, "near_duplicates_cos_ge_0.85": 0},
         "ai_prefilled_groups": int((latest.ai_prefilled.str.upper() == "Y").sum()),
         "human_confirmed_by": sorted(set(latest.confirmed_by.str.strip()) - {""}),
-        "human_verified": (not pending) and (not a.ai_provisional)
-                          and bool((latest.ai_prefilled.str.upper() != "Y").all() or
-                                   (latest.confirmed_by.str.strip() != "").all()),
-        "verification": ("PROVISIONAL: AI pre-screen only, no human has confirmed these verdicts"
+        "human_verified": not a.ai_provisional and bool(latest.confirmed_by.str.strip().ne('').all()),
+        "verification": ("Provisional evaluation pending human confirmation"
                          if a.ai_provisional else "human confirmed"),
     }
-    os.makedirs(os.path.dirname(SUMMARY), exist_ok=True)
-    json.dump(summary, open(SUMMARY, "w", encoding="utf-8"), ensure_ascii=False, indent=2)
-
-    if not pending:
-        json.dump({"file": FINAL, "sha256": sha256(FINAL), "groups": int(n_g),
-                   "frozen_utc": summary["controlled_phase1"]["finalized_utc"],
-                   "provisional": bool(a.ai_provisional),
-                   "human_verified": summary["controlled_phase1"]["human_verified"],
-                   "note": "Never edit, train on, augment from, or tune on this file."
-                           + (" PROVISIONAL freeze: AI-screened only; re-freeze after human confirmation."
-                              if a.ai_provisional else "")},
-                  open(f"{CTRL}/FROZEN.json", "w"), indent=2)
-        print(("PROVISIONALLY FROZEN (AI-screened, not human-verified)" if a.ai_provisional else "FROZEN") + f": {n_g} approved triplets ({len(long)} sentences). sha256 in {CTRL}/FROZEN.json")
-    else:
-        print(f"INTERIM (not frozen): {n_g} approved so far, {len(pending)} pending")
+    summary['human_verified'] = summary['controlled_phase1']['human_verified']
+    summary['provisional'] = bool(a.ai_provisional)
+    save_json(Path(SUMMARY), summary)
+    save_json(Path(CTRL) / 'FROZEN.json', {
+        'file': FINAL, 'sha256': sha256(FINAL), 'groups': int(n_g),
+        'frozen_utc': summary['controlled_phase1']['finalized_utc'],
+        'provisional': bool(a.ai_provisional), 'human_verified': summary['human_verified'],
+        'review_sha256': sha256(f'{REVIEW}/triplet_review.csv'),
+        'note': 'Evaluation only. Exclude from training, augmentation and tuning.'})
+    print(f"{'PROVISIONAL' if a.ai_provisional else 'FROZEN'} | {n_g} approved groups ({len(long)} sentences)")
 
 
 def main():
@@ -406,6 +447,7 @@ def main():
     x = sp.add_parser("assign"); x.add_argument("--force", action="store_true")
     x.add_argument("--keep-prepass-in-place", action="store_true"); x.set_defaults(f=cmd_assign)
     sp.add_parser("status").set_defaults(f=cmd_status)
+    sp.add_parser("index").set_defaults(f=cmd_index)
     x = sp.add_parser("apply-ai"); x.add_argument("--ai-file"); x.add_argument("--round", type=int, default=1)
     x.add_argument("--overwrite", action="store_true"); x.set_defaults(f=cmd_apply_ai)
     sp.add_parser("revisions").set_defaults(f=cmd_revisions)

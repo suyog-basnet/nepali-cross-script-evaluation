@@ -1,0 +1,2 @@
+model,features,C,val_accuracy,val_macro_f1,seconds
+svm,char_2-5,0.3,0.7190388170055453,0.7173539032691699,0.88

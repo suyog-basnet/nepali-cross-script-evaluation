@@ -1,0 +1,16 @@
+# Python 3.14.10 on Windows x64. Use the CPU wheel in scripts/install_cpu.py for lower RAM use.
+numpy==2.5.5
+pandas==3.1.2
+scikit-learn==1.10.0
+matplotlib==3.11.2
+scipy==1.18.1
+torch==2.15.0
+transformers==5.27.1
+tokenizers==0.23.3
+safetensors==0.8.0
+sentencepiece==0.2.3
+psutil==7.2.2
+threadpoolctl==3.8.0
+joblib==1.6.0
+jupyter==1.1.1
+ipykernel==7.4.0

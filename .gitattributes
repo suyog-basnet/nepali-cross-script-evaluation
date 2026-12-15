@@ -1,0 +1,10 @@
+*.csv text eol=lf
+*.json text eol=lf
+*.ipynb text eol=lf
+*.py text eol=lf
+*.md text eol=lf
+*.html text eol=lf
+*.txt text eol=lf
+*.npz binary
+*.safetensors binary
+*.pdf binary

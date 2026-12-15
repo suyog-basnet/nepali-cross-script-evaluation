@@ -1,0 +1,199 @@
+{
+  "validation": {
+    "n": 1623,
+    "accuracy": 0.6759088108441158,
+    "macro_precision": 0.6761395574479687,
+    "macro_recall": 0.6760773673479341,
+    "macro_f1": 0.6748293589894222,
+    "per_script": {
+      "devanagari": {
+        "n": 440,
+        "accuracy": 0.7522727272727273,
+        "macro_precision": 0.7479856596419273,
+        "macro_recall": 0.7468257539889563,
+        "macro_f1": 0.7453929517441695
+      },
+      "romanized": {
+        "n": 1183,
+        "accuracy": 0.6475063398140322,
+        "macro_precision": 0.6504082400013412,
+        "macro_recall": 0.6493332703222715,
+        "macro_f1": 0.647482411233815
+      }
+    },
+    "per_source": {
+      "merged_code_mixed": {
+        "n": 1041,
+        "accuracy": 0.6570605187319885,
+        "macro_precision": 0.6578900058197122,
+        "macro_recall": 0.6601399346679679,
+        "macro_f1": 0.6570232226018922
+      },
+      "nepsee": {
+        "n": 298,
+        "accuracy": 0.8288590604026845,
+        "macro_precision": 0.8114929514929514,
+        "macro_recall": 0.7981589497799483,
+        "macro_f1": 0.8033682947571191
+      },
+      "romanized_sentiment": {
+        "n": 284,
+        "accuracy": 0.5845070422535211,
+        "macro_precision": 0.5916483059616888,
+        "macro_recall": 0.5804649330181245,
+        "macro_f1": 0.572142109597502
+      }
+    },
+    "per_class": {
+      "negative": {
+        "precision": 0.6333333333333333,
+        "recall": 0.7162698412698413,
+        "f1-score": 0.6722532588454376,
+        "support": 504.0
+      },
+      "neutral": {
+        "precision": 0.61003861003861,
+        "recall": 0.5776965265082267,
+        "f1-score": 0.5934272300469483,
+        "support": 547.0
+      },
+      "positive": {
+        "precision": 0.7850467289719626,
+        "recall": 0.7342657342657343,
+        "f1-score": 0.7588075880758808,
+        "support": 572.0
+      }
+    }
+  },
+  "test": {
+    "n": 1624,
+    "accuracy": 0.7007389162561576,
+    "macro_precision": 0.7012427223318665,
+    "macro_recall": 0.6996133442252094,
+    "macro_f1": 0.6999843568572498,
+    "per_script": {
+      "devanagari": {
+        "n": 445,
+        "accuracy": 0.7730337078651686,
+        "macro_precision": 0.7638239729558434,
+        "macro_recall": 0.7633561416769438,
+        "macro_f1": 0.7606072141131995
+      },
+      "romanized": {
+        "n": 1179,
+        "accuracy": 0.6734520780322307,
+        "macro_precision": 0.6756607517220724,
+        "macro_recall": 0.674987158201852,
+        "macro_f1": 0.6748211996062278
+      }
+    },
+    "per_source": {
+      "merged_code_mixed": {
+        "n": 1031,
+        "accuracy": 0.6944713870029098,
+        "macro_precision": 0.694100484274628,
+        "macro_recall": 0.6964006944748399,
+        "macro_f1": 0.695046789441906
+      },
+      "nepsee": {
+        "n": 297,
+        "accuracy": 0.8686868686868687,
+        "macro_precision": 0.8423623092236231,
+        "macro_recall": 0.8353432282003711,
+        "macro_f1": 0.8369790586771719
+      },
+      "romanized_sentiment": {
+        "n": 296,
+        "accuracy": 0.5540540540540541,
+        "macro_precision": 0.5707209711796868,
+        "macro_recall": 0.5487087633744169,
+        "macro_f1": 0.5444221701634174
+      }
+    },
+    "per_class": {
+      "negative": {
+        "precision": 0.6509433962264151,
+        "recall": 0.688622754491018,
+        "f1-score": 0.6692531522793405,
+        "support": 501.0
+      },
+      "neutral": {
+        "precision": 0.6427289048473968,
+        "recall": 0.6497277676950998,
+        "f1-score": 0.6462093862815884,
+        "support": 551.0
+      },
+      "positive": {
+        "precision": 0.8100558659217877,
+        "recall": 0.7604895104895105,
+        "f1-score": 0.7844905320108205,
+        "support": 572.0
+      }
+    }
+  },
+  "triplets": {
+    "n": 204,
+    "accuracy": 0.7794117647058824,
+    "macro_precision": 0.7833333333333333,
+    "macro_recall": 0.7799736495388668,
+    "macro_f1": 0.7797546056264298,
+    "per_script": {
+      "code_mixed": {
+        "n": 68,
+        "accuracy": 0.75,
+        "macro_precision": 0.7547966907234641,
+        "macro_recall": 0.7490118577075099,
+        "macro_f1": 0.749669963425455
+      },
+      "devanagari": {
+        "n": 68,
+        "accuracy": 0.9411764705882353,
+        "macro_precision": 0.9506172839506174,
+        "macro_recall": 0.9400527009222662,
+        "macro_f1": 0.9415356820234869
+      },
+      "romanized": {
+        "n": 68,
+        "accuracy": 0.6470588235294118,
+        "macro_precision": 0.66859305125559,
+        "macro_recall": 0.6508563899868247,
+        "macro_f1": 0.6374269005847953
+      }
+    },
+    "per_class": {
+      "negative": {
+        "precision": 0.75,
+        "recall": 0.8181818181818182,
+        "f1-score": 0.782608695652174,
+        "support": 66.0
+      },
+      "neutral": {
+        "precision": 0.75,
+        "recall": 0.782608695652174,
+        "f1-score": 0.7659574468085106,
+        "support": 69.0
+      },
+      "positive": {
+        "precision": 0.85,
+        "recall": 0.7391304347826086,
+        "f1-score": 0.7906976744186046,
+        "support": 69.0
+      }
+    }
+  },
+  "consistency": {
+    "groups": 68,
+    "consistent": 37,
+    "all_correct": 37,
+    "consistent_wrong": 0,
+    "CCR": 0.5441176470588235,
+    "PFR": 0.45588235294117646,
+    "CCCR": 0.5441176470588235,
+    "pairwise_flips": {
+      "devanagari/romanized": 0.39705882352941174,
+      "devanagari/code_mixed": 0.19117647058823528,
+      "romanized/code_mixed": 0.35294117647058826
+    }
+  },
+  "provisional": true
+}
