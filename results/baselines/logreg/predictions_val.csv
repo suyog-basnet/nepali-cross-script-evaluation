@@ -480,7 +480,7 @@ romanized_dev_836,merged_romanized_pair_836,devanagari,neutral,neutral
 romanized_838,merged_romanized_pair_838,romanized,neutral,neutral
 romanized_dev_838,merged_romanized_pair_838,devanagari,neutral,neutral
 romanized_840,merged_romanized_pair_840,romanized,neutral,negative
-romanized_dev_840,merged_romanized_pair_840,devanagari,neutral,neutral
+romanized_dev_840,merged_romanized_pair_840,devanagari,neutral,negative
 romanized_851,merged_romanized_pair_851,romanized,neutral,negative
 romanized_dev_851,merged_romanized_pair_851,devanagari,neutral,neutral
 romanized_862,merged_romanized_pair_862,romanized,neutral,negative
@@ -491,7 +491,7 @@ romanized_898,merged_romanized_pair_898,romanized,negative,negative
 romanized_dev_898,merged_romanized_pair_898,devanagari,negative,negative
 romanized_900,merged_romanized_pair_900,romanized,negative,negative
 romanized_dev_900,merged_romanized_pair_900,devanagari,negative,negative
-romanized_911,merged_romanized_pair_911,romanized,negative,negative
+romanized_911,merged_romanized_pair_911,romanized,negative,neutral
 romanized_dev_911,merged_romanized_pair_911,devanagari,negative,neutral
 romanized_919,merged_romanized_pair_919,romanized,negative,neutral
 romanized_dev_919,merged_romanized_pair_919,devanagari,negative,negative
@@ -728,7 +728,7 @@ code_mixed_20048,merged_code_mixed_20048,romanized,positive,positive
 code_mixed_22694,merged_code_mixed_22694,romanized,neutral,neutral
 code_mixed_12672,merged_code_mixed_12672,romanized,negative,negative
 code_mixed_14005,merged_code_mixed_14005,romanized,neutral,positive
-code_mixed_13198,merged_code_mixed_13198,romanized,positive,neutral
+code_mixed_13198,merged_code_mixed_13198,romanized,positive,positive
 code_mixed_17283,merged_code_mixed_17283,romanized,negative,negative
 code_mixed_14641,merged_code_mixed_14641,romanized,positive,positive
 code_mixed_16598,merged_code_mixed_16598,romanized,neutral,negative
@@ -1210,7 +1210,7 @@ code_mixed_10076,merged_code_mixed_10076,romanized,negative,negative
 code_mixed_10465,merged_code_mixed_10465,romanized,neutral,neutral
 code_mixed_11305,merged_code_mixed_11305,romanized,positive,positive
 code_mixed_15252,merged_code_mixed_15252,romanized,negative,negative
-code_mixed_16259,merged_code_mixed_16259,romanized,neutral,negative
+code_mixed_16259,merged_code_mixed_16259,romanized,neutral,neutral
 code_mixed_23780,merged_code_mixed_23780,romanized,negative,neutral
 code_mixed_26702,merged_code_mixed_26702,romanized,positive,neutral
 code_mixed_24520,merged_code_mixed_24520,romanized,positive,positive
@@ -1513,7 +1513,7 @@ code_mixed_15199,merged_code_mixed_15199,romanized,negative,neutral
 code_mixed_14946,merged_code_mixed_14946,romanized,positive,positive
 code_mixed_23273,merged_code_mixed_23273,romanized,neutral,neutral
 code_mixed_24590,merged_code_mixed_24590,romanized,positive,positive
-code_mixed_14695,merged_code_mixed_14695,romanized,neutral,neutral
+code_mixed_14695,merged_code_mixed_14695,romanized,neutral,negative
 code_mixed_24407,merged_code_mixed_24407,romanized,negative,negative
 code_mixed_14994,merged_code_mixed_14994,romanized,neutral,neutral
 code_mixed_22327,merged_code_mixed_22327,romanized,positive,positive
