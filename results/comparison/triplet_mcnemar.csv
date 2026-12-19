@@ -1,0 +1,21 @@
+model_a,model_b,metric,only_a,only_b,p_value
+TF-IDF + LogReg,TF-IDF + SVM,consistent,2,1,1.0
+TF-IDF + LogReg,TF-IDF + SVM,consistent_correct,0,0,1.0
+TF-IDF + LogReg,BiLSTM,consistent,24,7,0.003326892852783203
+TF-IDF + LogReg,BiLSTM,consistent_correct,18,5,0.010622024536132812
+TF-IDF + LogReg,XLM-R,consistent,14,15,1.0
+TF-IDF + LogReg,XLM-R,consistent_correct,9,15,0.30745625495910645
+TF-IDF + LogReg,MuRIL,consistent,5,17,0.01690053939819336
+TF-IDF + LogReg,MuRIL,consistent_correct,4,20,0.001543879508972168
+TF-IDF + SVM,BiLSTM,consistent,22,6,0.0037191659212112427
+TF-IDF + SVM,BiLSTM,consistent_correct,18,5,0.010622024536132812
+TF-IDF + SVM,XLM-R,consistent,13,15,0.8505540192127228
+TF-IDF + SVM,XLM-R,consistent_correct,9,15,0.30745625495910645
+TF-IDF + SVM,MuRIL,consistent,5,18,0.010622024536132812
+TF-IDF + SVM,MuRIL,consistent_correct,4,20,0.001543879508972168
+BiLSTM,XLM-R,consistent,7,25,0.0021024015732109547
+BiLSTM,XLM-R,consistent_correct,4,23,0.000310748815536499
+BiLSTM,MuRIL,consistent,6,35,4.873598300036974e-06
+BiLSTM,MuRIL,consistent_correct,4,33,1.0843941709026694e-06
+XLM-R,MuRIL,consistent,10,21,0.07075554598122835
+XLM-R,MuRIL,consistent_correct,9,19,0.08715855330228806
