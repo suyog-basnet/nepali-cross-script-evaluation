@@ -62,3 +62,10 @@ def test_mcnemar_known_values():
 def test_mcnemar_length_mismatch():
     with pytest.raises(ValueError):
         mcnemar_exact([1, 0], [1])
+
+
+def test_holm_known_values():
+    from src.stats import holm_adjust
+    got = holm_adjust([0.01, 0.04, 0.03, 0.005])
+    assert [round(x, 4) for x in got] == [0.03, 0.06, 0.06, 0.02]
+    assert holm_adjust([0.9, 0.5]) == [1.0, 1.0]

@@ -77,3 +77,15 @@ def mcnemar_exact(flags_a, flags_b) -> dict:
     k = min(only_a, only_b)
     p = 2.0 * sum(comb(n, i) for i in range(k + 1)) / 2**n
     return {"only_a": only_a, "only_b": only_b, "p_value": float(min(1.0, p))}
+
+
+def holm_adjust(p_values) -> list[float]:
+    """Holm-Bonferroni adjusted p-values (controls the family-wise error rate)."""
+    p = np.asarray(p_values, dtype=float)
+    m = p.size
+    adjusted = np.empty(m)
+    running = 0.0
+    for rank, i in enumerate(np.argsort(p)):
+        running = max(running, (m - rank) * p[i])
+        adjusted[i] = min(1.0, running)
+    return adjusted.tolist()
