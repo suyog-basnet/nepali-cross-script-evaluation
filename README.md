@@ -6,11 +6,11 @@ Do sentiment models give the same prediction when the same Nepali sentence is wr
 
 | Split | Rows |
 |---|---|
-| Train | 13,060 |
-| Validation | 1,630 |
-| Test | 1,637 |
+| Train | 13,009 |
+| Validation | 1,614 |
+| Test | 1,623 |
 
-The splits are in `data/splits/`. Code-mixed rows are stored with the `romanized` script label.
+The splits are in `data/splits/` and are rebuilt deterministically by `scripts/rebuild_splits.py` (seed 42). The split unit is the canonical source cluster: one cluster per original NepSee tweet (all of its sentences), one per Romanized/Devanagari pair, one per code-mixed row, and exact-text merged groups are kept together. All clusters touching the 500-group reserved controlled-evaluation source pool are excluded, as are near-duplicates (char 3-5-gram TF-IDF cosine >= 0.85) of that pool or the frozen triplets; the remaining clusters are split 80/10/10 stratified on majority sentiment. Code-mixed rows are stored with the `romanized` script label. The earlier leaky baseline is preserved at tag `old-splits-baseline` (see `reports/old_splits_baseline.md`).
 
 The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`) has 68 triplets (204 sentences): the same sentence in Devanagari, Romanized and code-mixed form, with one sentiment label. The triplets were drafted with an LLM and then reviewed and edited by the four team members; the 19 post-review wording edits are listed in `data/controlled/review/post_review_edits.csv`. The set is frozen with a SHA-256 hash in `data/controlled/FROZEN.json`, which `src/cross_script_eval.py` checks before every evaluation. It is never used for training or tuning.
 
@@ -20,10 +20,10 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 |---|---|
 | `data/` | Raw, processed and split data; controlled triplets, freeze record and review records |
 | `notebooks/` | `01` data preparation and `02` earlier SVM baseline (archived: do not re-run on the current splits), `03` TF-IDF baselines (Logistic Regression, SVM) and `04` model comparison and error analysis (current pipeline) |
-| `scripts/` | Model training, triplet statistics, data preparation and data checks |
-| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics) and `stats.py` (bootstrap intervals, McNemar tests) |
+| `scripts/` | Model training, triplet statistics, split rebuilding (`rebuild_splits.py`), data preparation and strict data checks (`check_splits.py`) |
+| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), and `stats.py` (bootstrap intervals, McNemar tests) |
 | `results/` | `baselines/`, `dl/`, `comparison/`, `figures/` |
-| `tests/` | Unit tests for `src/stats.py` |
+| `tests/` | Unit tests for `src/stats.py`, `src/cross_script_eval.py` and `src/split_utils.py` |
 
 ## Setup
 
@@ -34,6 +34,8 @@ pip install -r requirements.txt
 ## Running
 
 ```bash
+# Rebuild leak-free grouped splits (dry run by default; --apply writes them)
+python scripts/rebuild_splits.py --apply
 # TF-IDF baselines: run notebooks/03_baselines_logreg_svm.ipynb
 python scripts/train_bilstm.py
 python scripts/train_transformer.py --model xlmr      # GPU recommended
@@ -61,6 +63,8 @@ All runs use seed 42.
 
 ## Results
 
+> **Stage 1 note:** the split files were rebuilt to fix tweet-level leakage. The table and artifacts in `results/` are still the frozen pre-rebuild baseline from tag `old-splits-baseline` and have **not** yet been regenerated on the corrected splits (Stage 2). Do not compare them directly with corrected-split experiments.
+
 Percentages. Triplet metrics are over the 68 triplets.
 
 | Model | Test accuracy | Test macro-F1 | 3-way agreement | Flip rate | All-3-correct |
@@ -77,4 +81,4 @@ Per-script results are in `results/comparison/model_comparison_per_script.csv`. 
 
 - There are only 68 triplets, so the intervals are wide (MuRIL 3-way agreement: 75.0%, 95% CI 64.7–85.3).
 - Each model was trained once.
-- Some NepSee tweets contribute sentences to more than one split: 114 tweet ids occur in both train and validation, 103 in train and test, and 15 in validation and test. Exact-text and group-id checks pass; `scripts/check_splits.py` reports these tweet-id overlaps as a known-limitation warning (not a failure).
+- The reported model numbers are still from the pre-rebuild splits (tag `old-splits-baseline`); they will be regenerated after Stage 2. The split files themselves now pass strict tweet/pair/group/text and controlled near-duplicate checks via `scripts/check_splits.py`.

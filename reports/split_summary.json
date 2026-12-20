@@ -1,0 +1,79 @@
+{
+  "seed": 42,
+  "method": "Canonical source clusters (NepSee tweet_id, Romanized pairing, code-mixed source row, and merged exact-text group) split 80/10/10, stratified by cluster majority sentiment.",
+  "inputs": {
+    "rows": 16876,
+    "clusters": 14572,
+    "group_ids": 15380
+  },
+  "controlled": {
+    "source_rows": 548,
+    "source_groups": 500,
+    "source_identities": 500,
+    "triplet_rows": 204,
+    "triplet_groups": 68,
+    "triplet_source_identities": 68,
+    "near_duplicate_threshold": 0.85,
+    "freeze_sha256": "90ce57f1cbc4c9802d17e3399931c28bb080abc3f7c98d65ba004f9d2f6d8ab8",
+    "human_verified": true
+  },
+  "exclusions": {
+    "reserved_source_cluster_rows": 626,
+    "reserved_source_cluster_ids": 499,
+    "near_duplicate_rows": 4,
+    "near_duplicate_clusters": 2,
+    "triplet_source_clusters_excluded": 68
+  },
+  "remaining": {
+    "rows": 16246,
+    "clusters": 14071,
+    "group_ids": 14797
+  },
+  "splits": {
+    "train": {
+      "rows": 13009,
+      "unique_group_ids": 11825,
+      "sentiment": {
+        "positive": 4600,
+        "neutral": 4390,
+        "negative": 4019
+      },
+      "script": {
+        "romanized": 9454,
+        "devanagari": 3555
+      },
+      "clusters": 11256,
+      "sha256": "c908ba30288ca0ec4cbe88307e8593e9766261c702f591e9e1aa5e159cfbb3e0"
+    },
+    "validation": {
+      "rows": 1614,
+      "unique_group_ids": 1489,
+      "sentiment": {
+        "positive": 571,
+        "neutral": 546,
+        "negative": 497
+      },
+      "script": {
+        "romanized": 1168,
+        "devanagari": 446
+      },
+      "clusters": 1407,
+      "sha256": "3616b52c5efdab12522ed74d08e0741897ddfb1915b6009522a89647d23f5561"
+    },
+    "test": {
+      "rows": 1623,
+      "unique_group_ids": 1483,
+      "sentiment": {
+        "positive": 580,
+        "neutral": 547,
+        "negative": 496
+      },
+      "script": {
+        "romanized": 1199,
+        "devanagari": 424
+      },
+      "clusters": 1408,
+      "sha256": "83857d20da1d468a63d032f56b573d781c77537ae0ce7eb985f9da32494c9e7f"
+    }
+  }
+}
