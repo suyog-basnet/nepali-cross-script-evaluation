@@ -5,6 +5,7 @@ env/
 
 # Python cache & packaging
 __pycache__/
+.pytest_cache/
 *.py[cod]
 *$py.class
 build/
