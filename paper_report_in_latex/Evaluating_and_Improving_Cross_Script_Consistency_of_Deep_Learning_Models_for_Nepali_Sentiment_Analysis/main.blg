@@ -1,0 +1,54 @@
+This is BibTeX, Version 0.99e
+Capacity: max_strings=200000, hash_size=200000, hash_prime=170003
+The top-level auxiliary file: main.aux
+Reallocating 'name_of_file' (item size: 1) to 11 items.
+The style file: acl_natbib.bst
+Reallocating 'name_of_file' (item size: 1) to 5 items.
+Reallocating 'glb_str_end' (item size: 4) to 20 items.
+Reallocating 'glb_str_ptr' (item size: 4) to 20 items.
+Reallocating 'global_strs' (item size: 1) to 4000000 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'singl_function' (item size: 4) to 100 items.
+Reallocating 'wiz_functions' (item size: 4) to 6000 items.
+Database file #1: refs.bib
+You've used 21 entries,
+            3782 wiz_defined-function locations,
+            858 strings with 11368 characters,
+and the built_in function-call counts, 15902 in all, are:
+= -- 1358
+> -- 860
+< -- 9
++ -- 338
+- -- 253
+* -- 1108
+:= -- 2419
+add.period$ -- 86
+call.type$ -- 21
+change.case$ -- 208
+chr.to.int$ -- 22
+cite$ -- 21
+duplicate$ -- 900
+empty$ -- 1117
+format.name$ -- 322
+if$ -- 3486
+int.to.chr$ -- 1
+int.to.str$ -- 1
+missing$ -- 197
+newline$ -- 111
+num.names$ -- 84
+pop$ -- 544
+preamble$ -- 1
+purify$ -- 168
+quote$ -- 0
+skip$ -- 831
+stack$ -- 0
+substring$ -- 411
+swap$ -- 485
+text.length$ -- 3
+text.prefix$ -- 0
+top$ -- 0
+type$ -- 189
+warning$ -- 0
+while$ -- 76
+width$ -- 0
+write$ -- 272
