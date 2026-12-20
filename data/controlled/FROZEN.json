@@ -2,7 +2,7 @@
   "file": "data/controlled/cross_script_triplets_final.csv",
   "sha256": "90ce57f1cbc4c9802d17e3399931c28bb080abc3f7c98d65ba004f9d2f6d8ab8",
   "groups": 68,
-  "frozen_utc": "2026-12-20T03:17:28+00:00",
+  "frozen_utc": "2026-12-20T03:50:33+00:00",
   "provisional": false,
   "human_verified": true,
   "note": "Never edit, train on, augment from, or tune on this file."

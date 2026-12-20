@@ -32,5 +32,17 @@ if os.path.exists(ctrl):
         gi, ti = len(cg & grp[k]), len(ct & txt[k])
         print(f"controlled/{k}: shared groups = {gi} | shared texts = {ti}")
         bad += gi + ti
+
+# Known limitation: sentences from the same NepSee tweet can land in different splits
+# even though their text and group_id are distinct. Report it as a warning, not a failure.
+def nepsee_tweet(group_ids):
+    return {m.group(1) for g in group_ids
+            if (m := re.match(r"^merged_nepsee_(\d+):", str(g)))}
+
+tweets = {k: nepsee_tweet(v.group_id) for k, v in s.items()}
+print("known limitation - shared NepSee source tweet ids (not counted as errors):")
+for a, b in [("train", "validation"), ("train", "test"), ("validation", "test")]:
+    print(f"  {a}/{b}: shared tweet ids = {len(tweets[a] & tweets[b])}")
+
 print("RESULT:", "CLEAN" if bad == 0 else f"PROBLEMS FOUND ({bad})")
 sys.exit(0 if bad == 0 else 1)

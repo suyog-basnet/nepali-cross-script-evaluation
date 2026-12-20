@@ -19,7 +19,7 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 | Path | Contents |
 |---|---|
 | `data/` | Raw, processed and split data; controlled triplets, freeze record and review records |
-| `notebooks/` | `01` data preparation, `02` earlier SVM baseline, `03` TF-IDF baselines (Logistic Regression, SVM), `04` model comparison and error analysis |
+| `notebooks/` | `01` data preparation and `02` earlier SVM baseline (archived: do not re-run on the current splits), `03` TF-IDF baselines (Logistic Regression, SVM) and `04` model comparison and error analysis (current pipeline) |
 | `scripts/` | Model training, triplet statistics, data preparation and data checks |
 | `src/` | `cross_script_eval.py` (data loading, freeze check, metrics) and `stats.py` (bootstrap intervals, McNemar tests) |
 | `results/` | `baselines/`, `dl/`, `comparison/`, `figures/` |
@@ -77,4 +77,4 @@ Per-script results are in `results/comparison/model_comparison_per_script.csv`. 
 
 - There are only 68 triplets, so the intervals are wide (MuRIL 3-way agreement: 75.0%, 95% CI 64.7–85.3).
 - Each model was trained once.
-- Some NepSee tweets contribute sentences to more than one split: 114 tweet ids occur in both train and validation, 103 in train and test, and 15 in validation and test. Group ids do not detect this.
+- Some NepSee tweets contribute sentences to more than one split: 114 tweet ids occur in both train and validation, 103 in train and test, and 15 in validation and test. Exact-text and group-id checks pass; `scripts/check_splits.py` reports these tweet-id overlaps as a known-limitation warning (not a failure).

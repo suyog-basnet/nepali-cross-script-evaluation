@@ -77,7 +77,7 @@
     "DUPLICATE": 1
   },
   "controlled_phase1": {
-    "finalized_utc": "2026-12-20T03:17:28+00:00",
+    "finalized_utc": "2026-12-20T03:50:33+00:00",
     "frozen": true,
     "draft_groups": 70,
     "approved_groups": 68,
@@ -103,7 +103,10 @@
     },
     "ai_prefilled_groups": 70,
     "human_confirmed_by": [
-      "First Last"
+      "Aashutosh Sapkota Upadhyaya",
+      "Bigya Poudel",
+      "Keshav Raj Sharma",
+      "Sanik Karmacharya"
     ],
     "human_verified": true,
     "verification": "human confirmed"
