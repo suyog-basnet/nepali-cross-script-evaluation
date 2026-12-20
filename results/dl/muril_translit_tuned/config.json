@@ -1,0 +1,22 @@
+{
+  "model": "MuRIL",
+  "hf_name": "google/muril-base-cased",
+  "run_key": "muril_translit_tuned",
+  "seed": 42,
+  "epochs_max": 6,
+  "batch_size": 16,
+  "lr": 3e-05,
+  "max_len": 128,
+  "label_smoothing": 0.05,
+  "scheduler": "cosine",
+  "warmup_ratio": 0.1,
+  "normalize": true,
+  "translit_aug": true,
+  "translit_variants": 1,
+  "consistency_lambda": 0.0,
+  "train_examples": 15505,
+  "clean_nepsee_pairs": 2445,
+  "device": "cuda",
+  "amp": true,
+  "train_seconds": 898.92
+}

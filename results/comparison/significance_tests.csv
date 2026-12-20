@@ -1,0 +1,65 @@
+Model,Run Key,Baseline,Baseline Key,Metric,Model Score,Baseline Score,Diff (Model - Base),Bootstrap 95% CI Low,Bootstrap 95% CI High,Bootstrap p,Bootstrap Sig (95%),McNemar n10,McNemar n01,McNemar chi2,McNemar p (asymptotic),McNemar p (exact)
+XLM-R + Translit,xlmr_translit,MuRIL,muril,test_accuracy,0.7447,0.752,-0.0073,-0.0299,0.0141,0.5457,False,160.0,172.0,0.3645,0.546,0.5461
+XLM-R + Translit,xlmr_translit,MuRIL,muril,test_macro_f1,0.7442,0.7518,-0.0075,-0.03,0.0139,0.5267,False,,,,,
+XLM-R + Translit,xlmr_translit,MuRIL,muril,triplet_accuracy,0.8333,0.848,-0.0147,-0.0637,0.0343,0.6347,False,12.0,15.0,0.1481,0.7003,0.7011
+XLM-R + Translit,xlmr_translit,MuRIL,muril,triplet_all_3_correct,0.6618,0.7059,-0.0441,-0.1618,0.0735,0.5407,False,7.0,10.0,0.2353,0.6276,0.6291
+XLM-R + Consistency (L1),xlmr_consistency_l1,MuRIL,muril,test_accuracy,0.7447,0.752,-0.0073,-0.0287,0.0147,0.5607,False,160.0,172.0,0.3645,0.546,0.5461
+XLM-R + Consistency (L1),xlmr_consistency_l1,MuRIL,muril,test_macro_f1,0.7461,0.7518,-0.0056,-0.0272,0.016,0.6327,False,,,,,
+XLM-R + Consistency (L1),xlmr_consistency_l1,MuRIL,muril,triplet_accuracy,0.8039,0.848,-0.0441,-0.1078,0.0196,0.2099,False,12.0,21.0,1.9394,0.1637,0.1628
+XLM-R + Consistency (L1),xlmr_consistency_l1,MuRIL,muril,triplet_all_3_correct,0.6324,0.7059,-0.0735,-0.2059,0.0588,0.3278,False,8.0,13.0,0.7619,0.3827,0.3833
+MuRIL + Translit,muril_translit,MuRIL,muril,test_accuracy,0.7666,0.752,0.0147,-0.0018,0.0318,0.086,False,110.0,86.0,2.699,0.1004,0.1002
+MuRIL + Translit,muril_translit,MuRIL,muril,test_macro_f1,0.7665,0.7518,0.0147,-0.0021,0.0317,0.079,False,,,,,
+MuRIL + Translit,muril_translit,MuRIL,muril,triplet_accuracy,0.8775,0.848,0.0294,-0.0245,0.0784,0.3038,False,14.0,8.0,1.1364,0.2864,0.2863
+MuRIL + Translit,muril_translit,MuRIL,muril,triplet_all_3_correct,0.7941,0.7059,0.0882,-0.0294,0.2059,0.1649,False,11.0,5.0,1.5625,0.2113,0.2101
+MuRIL + Consistency (L1),muril_consistency_l1,MuRIL,muril,test_accuracy,0.7532,0.752,0.0012,-0.0159,0.0183,0.9015,False,105.0,103.0,0.0048,0.9447,0.9447
+MuRIL + Consistency (L1),muril_consistency_l1,MuRIL,muril,test_macro_f1,0.7531,0.7518,0.0014,-0.0153,0.0187,0.8616,False,,,,,
+MuRIL + Consistency (L1),muril_consistency_l1,MuRIL,muril,triplet_accuracy,0.8676,0.848,0.0196,-0.0344,0.0735,0.5017,False,13.0,9.0,0.4091,0.5224,0.5235
+MuRIL + Consistency (L1),muril_consistency_l1,MuRIL,muril,triplet_all_3_correct,0.7794,0.7059,0.0735,-0.0294,0.1765,0.2089,False,9.0,4.0,1.2308,0.2673,0.2668
+BiLSTM-BPE,bilstm_bpe,MuRIL,muril,test_accuracy,0.6775,0.752,-0.0745,-0.0978,-0.0501,0.001,True,155.0,277.0,33.8912,0.0,0.0
+BiLSTM-BPE,bilstm_bpe,MuRIL,muril,test_macro_f1,0.6754,0.7518,-0.0763,-0.1,-0.052,0.001,True,,,,,
+BiLSTM-BPE,bilstm_bpe,MuRIL,muril,triplet_accuracy,0.6569,0.848,-0.1912,-0.2598,-0.1225,0.001,True,10.0,49.0,24.4746,0.0,0.0
+BiLSTM-BPE,bilstm_bpe,MuRIL,muril,triplet_all_3_correct,0.3382,0.7059,-0.3676,-0.5,-0.2206,0.001,True,4.0,29.0,17.4545,0.0,0.0
+MuRIL + Translit (Tuned),muril_translit_tuned,MuRIL,muril,test_accuracy,0.7428,0.752,-0.0092,-0.0269,0.0092,0.3438,False,102.0,117.0,0.895,0.3441,0.3442
+MuRIL + Translit (Tuned),muril_translit_tuned,MuRIL,muril,test_macro_f1,0.7411,0.7518,-0.0106,-0.029,0.0077,0.2519,False,,,,,
+MuRIL + Translit (Tuned),muril_translit_tuned,MuRIL,muril,triplet_accuracy,0.8627,0.848,0.0147,-0.0343,0.0637,0.6207,False,10.0,7.0,0.2353,0.6276,0.6291
+MuRIL + Translit (Tuned),muril_translit_tuned,MuRIL,muril,triplet_all_3_correct,0.7794,0.7059,0.0735,-0.0294,0.1765,0.2129,False,9.0,4.0,1.2308,0.2673,0.2668
+Ensemble (Neural),ensemble_neural,MuRIL,muril,test_accuracy,0.7746,0.752,0.0226,0.0067,0.0391,0.01,True,107.0,70.0,7.322,0.0068,0.0066
+Ensemble (Neural),ensemble_neural,MuRIL,muril,test_macro_f1,0.7743,0.7518,0.0225,0.0063,0.0386,0.009,True,,,,,
+Ensemble (Neural),ensemble_neural,MuRIL,muril,triplet_accuracy,0.8873,0.848,0.0392,-0.0098,0.0833,0.1189,False,14.0,6.0,2.45,0.1175,0.1153
+Ensemble (Neural),ensemble_neural,MuRIL,muril,triplet_all_3_correct,0.8088,0.7059,0.1029,0.0,0.2059,0.084,False,11.0,4.0,2.4,0.1213,0.1185
+Ensemble (Tier 2 All),ensemble_tier2_all,MuRIL,muril,test_accuracy,0.7807,0.752,0.0287,0.0122,0.0452,0.002,True,116.0,69.0,11.4378,0.0007,0.0007
+Ensemble (Tier 2 All),ensemble_tier2_all,MuRIL,muril,test_macro_f1,0.7808,0.7518,0.029,0.0125,0.0456,0.002,True,,,,,
+Ensemble (Tier 2 All),ensemble_tier2_all,MuRIL,muril,triplet_accuracy,0.8775,0.848,0.0294,-0.0196,0.0735,0.2609,False,13.0,7.0,1.25,0.2636,0.2632
+Ensemble (Tier 2 All),ensemble_tier2_all,MuRIL,muril,triplet_all_3_correct,0.7941,0.7059,0.0882,-0.0294,0.2059,0.1809,False,11.0,5.0,1.5625,0.2113,0.2101
+XLM-R + Translit,xlmr_translit,XLM-R,xlmr,test_accuracy,0.7447,0.7361,0.0086,-0.0098,0.0275,0.3578,False,115.0,101.0,0.7824,0.3764,0.3764
+XLM-R + Translit,xlmr_translit,XLM-R,xlmr,test_macro_f1,0.7442,0.7368,0.0074,-0.0105,0.026,0.4088,False,,,,,
+XLM-R + Translit,xlmr_translit,XLM-R,xlmr,triplet_accuracy,0.8333,0.7892,0.0441,0.0,0.0931,0.081,False,17.0,8.0,2.56,0.1096,0.1078
+XLM-R + Translit,xlmr_translit,XLM-R,xlmr,triplet_all_3_correct,0.6618,0.5588,0.1029,-0.0147,0.2206,0.092,False,11.0,4.0,2.4,0.1213,0.1185
+XLM-R + Consistency (L1),xlmr_consistency_l1,XLM-R,xlmr,test_accuracy,0.7447,0.7361,0.0086,-0.0079,0.0257,0.3378,False,108.0,94.0,0.8366,0.3604,0.3604
+XLM-R + Consistency (L1),xlmr_consistency_l1,XLM-R,xlmr,test_macro_f1,0.7461,0.7368,0.0093,-0.007,0.0265,0.2729,False,,,,,
+XLM-R + Consistency (L1),xlmr_consistency_l1,XLM-R,xlmr,triplet_accuracy,0.8039,0.7892,0.0147,-0.0441,0.0784,0.6437,False,17.0,14.0,0.129,0.7194,0.7201
+XLM-R + Consistency (L1),xlmr_consistency_l1,XLM-R,xlmr,triplet_all_3_correct,0.6324,0.5588,0.0735,-0.0588,0.2059,0.3138,False,13.0,8.0,0.7619,0.3827,0.3833
+MuRIL + Translit,muril_translit,XLM-R,xlmr,test_accuracy,0.7666,0.7361,0.0305,0.0098,0.0519,0.004,True,184.0,134.0,7.5503,0.006,0.0059
+MuRIL + Translit,muril_translit,XLM-R,xlmr,test_macro_f1,0.7665,0.7368,0.0297,0.0085,0.0509,0.004,True,,,,,
+MuRIL + Translit,muril_translit,XLM-R,xlmr,triplet_accuracy,0.8775,0.7892,0.0882,0.0343,0.1422,0.004,True,25.0,7.0,9.0312,0.0027,0.0021
+MuRIL + Translit,muril_translit,XLM-R,xlmr,triplet_all_3_correct,0.7941,0.5588,0.2353,0.1176,0.3676,0.003,True,19.0,3.0,10.2273,0.0014,0.0009
+MuRIL + Consistency (L1),muril_consistency_l1,XLM-R,xlmr,test_accuracy,0.7532,0.7361,0.0171,-0.0043,0.0397,0.1159,False,182.0,154.0,2.1696,0.1408,0.1406
+MuRIL + Consistency (L1),muril_consistency_l1,XLM-R,xlmr,test_macro_f1,0.7531,0.7368,0.0163,-0.0047,0.0388,0.1289,False,,,,,
+MuRIL + Consistency (L1),muril_consistency_l1,XLM-R,xlmr,triplet_accuracy,0.8676,0.7892,0.0784,0.0294,0.1324,0.007,True,24.0,8.0,7.0312,0.008,0.007
+MuRIL + Consistency (L1),muril_consistency_l1,XLM-R,xlmr,triplet_all_3_correct,0.7794,0.5588,0.2206,0.0882,0.3529,0.001,True,19.0,4.0,8.5217,0.0035,0.0026
+BiLSTM-BPE,bilstm_bpe,XLM-R,xlmr,test_accuracy,0.6775,0.7361,-0.0586,-0.0831,-0.0348,0.001,True,169.0,265.0,20.7949,0.0,0.0
+BiLSTM-BPE,bilstm_bpe,XLM-R,xlmr,test_macro_f1,0.6754,0.7368,-0.0614,-0.0858,-0.0373,0.001,True,,,,,
+BiLSTM-BPE,bilstm_bpe,XLM-R,xlmr,triplet_accuracy,0.6569,0.7892,-0.1324,-0.1961,-0.0686,0.001,True,13.0,40.0,12.7547,0.0004,0.0003
+BiLSTM-BPE,bilstm_bpe,XLM-R,xlmr,triplet_all_3_correct,0.3382,0.5588,-0.2206,-0.3529,-0.0882,0.003,True,5.0,20.0,7.84,0.0051,0.0041
+MuRIL + Translit (Tuned),muril_translit_tuned,XLM-R,xlmr,test_accuracy,0.7428,0.7361,0.0067,-0.0141,0.0281,0.5477,False,158.0,147.0,0.3279,0.5669,0.567
+MuRIL + Translit (Tuned),muril_translit_tuned,XLM-R,xlmr,test_macro_f1,0.7411,0.7368,0.0043,-0.0168,0.0263,0.6947,False,,,,,
+MuRIL + Translit (Tuned),muril_translit_tuned,XLM-R,xlmr,triplet_accuracy,0.8627,0.7892,0.0735,0.0196,0.1275,0.009,True,22.0,7.0,6.7586,0.0093,0.0081
+MuRIL + Translit (Tuned),muril_translit_tuned,XLM-R,xlmr,triplet_all_3_correct,0.7794,0.5588,0.2206,0.1029,0.3529,0.002,True,18.0,3.0,9.3333,0.0023,0.0015
+Ensemble (Neural),ensemble_neural,XLM-R,xlmr,test_accuracy,0.7746,0.7361,0.0385,0.0201,0.0574,0.001,True,164.0,101.0,14.5057,0.0001,0.0001
+Ensemble (Neural),ensemble_neural,XLM-R,xlmr,test_macro_f1,0.7743,0.7368,0.0375,0.0192,0.0569,0.001,True,,,,,
+Ensemble (Neural),ensemble_neural,XLM-R,xlmr,triplet_accuracy,0.8873,0.7892,0.098,0.0539,0.1471,0.001,True,24.0,4.0,12.8929,0.0003,0.0002
+Ensemble (Neural),ensemble_neural,XLM-R,xlmr,triplet_all_3_correct,0.8088,0.5588,0.25,0.1471,0.3676,0.001,True,18.0,1.0,13.4737,0.0002,0.0001
+Ensemble (Tier 2 All),ensemble_tier2_all,XLM-R,xlmr,test_accuracy,0.7807,0.7361,0.0446,0.0269,0.0623,0.001,True,149.0,76.0,23.04,0.0,0.0
+Ensemble (Tier 2 All),ensemble_tier2_all,XLM-R,xlmr,test_macro_f1,0.7808,0.7368,0.044,0.0262,0.0616,0.001,True,,,,,
+Ensemble (Tier 2 All),ensemble_tier2_all,XLM-R,xlmr,triplet_accuracy,0.8775,0.7892,0.0882,0.0441,0.1373,0.001,True,22.0,4.0,11.1154,0.0009,0.0005
+Ensemble (Tier 2 All),ensemble_tier2_all,XLM-R,xlmr,triplet_all_3_correct,0.7941,0.5588,0.2353,0.1324,0.3529,0.001,True,17.0,1.0,12.5,0.0004,0.0001

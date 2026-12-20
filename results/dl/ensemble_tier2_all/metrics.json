@@ -1,0 +1,112 @@
+{
+  "model": "NeuralEnsemble (val_f1)",
+  "validation": {
+    "n": 1630,
+    "accuracy": 0.7570552147239263,
+    "macro_precision": 0.7584667137594642,
+    "macro_recall": 0.7558603368924154,
+    "macro_f1": 0.7569059397533247,
+    "per_class": {
+      "negative": {
+        "precision": 0.7766393442622951,
+        "recall": 0.7504950495049505,
+        "f1": 0.7633434038267876,
+        "support": 505
+      },
+      "neutral": {
+        "precision": 0.6701388888888888,
+        "recall": 0.7056672760511883,
+        "f1": 0.6874443455031166,
+        "support": 547
+      },
+      "positive": {
+        "precision": 0.8286219081272085,
+        "recall": 0.8114186851211073,
+        "f1": 0.8199300699300699,
+        "support": 578
+      }
+    },
+    "per_script": {
+      "devanagari": {
+        "n": 444,
+        "accuracy": 0.8175675675675675,
+        "macro_f1": 0.8106936921195178
+      },
+      "romanized": {
+        "n": 1186,
+        "accuracy": 0.7344013490725126,
+        "macro_f1": 0.7365078975834511
+      }
+    }
+  },
+  "test": {
+    "n": 1637,
+    "accuracy": 0.7806963958460599,
+    "macro_precision": 0.7832512026610962,
+    "macro_recall": 0.7793564161552448,
+    "macro_f1": 0.7807933072612533,
+    "per_class": {
+      "negative": {
+        "precision": 0.8092243186582809,
+        "recall": 0.7628458498023716,
+        "f1": 0.785350966429298,
+        "support": 506
+      },
+      "neutral": {
+        "precision": 0.6949152542372882,
+        "recall": 0.7427536231884058,
+        "f1": 0.7180385288966725,
+        "support": 552
+      },
+      "positive": {
+        "precision": 0.8456140350877193,
+        "recall": 0.8324697754749568,
+        "f1": 0.8389904264577894,
+        "support": 579
+      }
+    },
+    "per_script": {
+      "devanagari": {
+        "n": 458,
+        "accuracy": 0.8165938864628821,
+        "macro_f1": 0.8109593286802914
+      },
+      "romanized": {
+        "n": 1179,
+        "accuracy": 0.7667514843087362,
+        "macro_f1": 0.768626339846341
+      }
+    }
+  },
+  "triplets": {
+    "num_groups": 68,
+    "num_utterances": 204,
+    "overall_accuracy": 0.8774509803921569,
+    "overall_macro_f1": 0.8758317450491688,
+    "per_script": {
+      "code_mixed": {
+        "n": 68,
+        "accuracy": 0.8823529411764706,
+        "macro_f1": 0.878419026081044
+      },
+      "devanagari": {
+        "n": 68,
+        "accuracy": 0.9117647058823529,
+        "macro_f1": 0.9100924650796772
+      },
+      "romanized": {
+        "n": 68,
+        "accuracy": 0.8382352941176471,
+        "macro_f1": 0.8381126211314891
+      }
+    },
+    "three_way_agreement_rate": 0.8676470588235294,
+    "three_way_flip_rate": 0.13235294117647056,
+    "all_three_correct_consistency": 0.7941176470588235,
+    "pairwise_flip_rates": {
+      "devanagari_vs_romanized_flip_rate": 0.10294117647058823,
+      "devanagari_vs_code_mixed_flip_rate": 0.029411764705882353,
+      "romanized_vs_code_mixed_flip_rate": 0.1323529411764706
+    }
+  }
+}

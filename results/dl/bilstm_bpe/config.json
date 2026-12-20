@@ -1,0 +1,21 @@
+{
+  "model": "BiLSTM-BPE",
+  "run_key": "bilstm_bpe",
+  "seed": 42,
+  "epochs_max": 15,
+  "batch_size": 64,
+  "lr": 0.001,
+  "max_len": 160,
+  "embed_dim": 128,
+  "hidden_dim": 128,
+  "tokenizer": "bpe",
+  "ngram_n": null,
+  "normalize": true,
+  "label_smoothing": 0.0,
+  "scheduler": "cosine",
+  "vocab_size": 8000,
+  "val_devanagari_oov_rate": 0.0,
+  "val_romanized_oov_rate": 0.001186,
+  "device": "cuda",
+  "train_seconds": 71.4
+}
