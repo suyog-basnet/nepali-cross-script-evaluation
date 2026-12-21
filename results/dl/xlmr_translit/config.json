@@ -1,0 +1,18 @@
+{
+  "model": "XLM-R",
+  "hf_name": "xlm-roberta-base",
+  "run_key": "xlmr_translit",
+  "seed": 42,
+  "epochs_max": 5,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "max_len": 128,
+  "translit_aug": true,
+  "translit_variants": 1,
+  "consistency_lambda": 0.0,
+  "train_examples": 15505,
+  "clean_nepsee_pairs": 2445,
+  "device": "cuda",
+  "amp": true,
+  "train_seconds": 1008.94
+}

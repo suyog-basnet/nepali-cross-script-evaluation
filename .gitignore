@@ -57,3 +57,4 @@ results/confusion_matrices/
 *.log
 tmp/
 temp/
+# paper_report_in_latex/

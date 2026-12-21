@@ -24,6 +24,7 @@ from sklearn.metrics import (
 LABELS = ["negative", "neutral", "positive"]
 LABEL2ID = {label: idx for idx, label in enumerate(LABELS)}
 ID2LABEL = {idx: label for idx, label in enumerate(LABELS)}
+PROB_COLS = [f"prob_{label}" for label in LABELS]
 TRIPLET_SCRIPTS = ["devanagari", "romanized", "code_mixed"]
 
 
@@ -158,8 +159,11 @@ def save_model_outputs(
     test_pred: list[str] | np.ndarray,
     triplets_df: pd.DataFrame,
     triplets_pred: list[str] | np.ndarray,
+    val_probs: np.ndarray | None = None,
+    test_probs: np.ndarray | None = None,
+    triplets_probs: np.ndarray | None = None,
 ) -> dict[str, Any]:
-    """Save predictions, metrics, confusion matrix, and classification report."""
+    """Save predictions, metrics, confusion matrix, classification report, and optional probabilities."""
     out_dir = Path(out_dir)
     out_dir.mkdir(parents=True, exist_ok=True)
 
@@ -192,20 +196,40 @@ def save_model_outputs(
         encoding="utf-8",
     )
 
-    for split_name, df_split, preds in [
-        ("val", val_df, val_pred),
-        ("test", test_df, test_pred),
+    for split_name, df_split, preds, probs in [
+        ("val", val_df, val_pred, val_probs),
+        ("test", test_df, test_pred, test_probs),
     ]:
         out_df = df_split[["id", "group_id", "script", "text", "sentiment"]].copy()
         out_df = out_df.rename(columns={"sentiment": "true_sentiment"})
         out_df["predicted_sentiment"] = [str(p) for p in preds]
         out_df.insert(0, "model", model_name)
         out_df.to_csv(out_dir / f"predictions_{split_name}.csv", index=False)
+        if probs is not None:
+            probs_arr = np.asarray(probs, dtype=np.float64)
+            if probs_arr.shape != (len(df_split), len(LABELS)):
+                raise ValueError(
+                    f"Expected {split_name} probs shape {(len(df_split), len(LABELS))}, got {probs_arr.shape}"
+                )
+            prob_df = out_df.drop(columns=["text"]).copy()
+            for col_idx, col_name in enumerate(PROB_COLS):
+                prob_df[col_name] = probs_arr[:, col_idx]
+            prob_df.to_csv(out_dir / f"probs_{split_name}.csv", index=False)
 
     trip_out = triplets_df[["group_id", "script", "text", "sentiment"]].copy()
     trip_out = trip_out.rename(columns={"sentiment": "true_sentiment"})
     trip_out["predicted_sentiment"] = [str(p) for p in triplets_pred]
     trip_out.insert(0, "model", model_name)
     trip_out.to_csv(out_dir / "predictions_triplets.csv", index=False)
+    if triplets_probs is not None:
+        trip_probs_arr = np.asarray(triplets_probs, dtype=np.float64)
+        if trip_probs_arr.shape != (len(triplets_df), len(LABELS)):
+            raise ValueError(
+                f"Expected triplets probs shape {(len(triplets_df), len(LABELS))}, got {trip_probs_arr.shape}"
+            )
+        trip_prob_df = trip_out.drop(columns=["text"]).copy()
+        for col_idx, col_name in enumerate(PROB_COLS):
+            trip_prob_df[col_name] = trip_probs_arr[:, col_idx]
+        trip_prob_df.to_csv(out_dir / "probs_triplets.csv", index=False)
 
     return metrics
