@@ -57,4 +57,20 @@ results/confusion_matrices/
 *.log
 tmp/
 temp/
+
+# LaTeX build artifacts
+*.aux
+*.log
+*.out
+*.blg
+*.bbl
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.toc
+*.lof
+*.lot
+*.bcf
+*.run.xml
+
 # paper_report_in_latex/
