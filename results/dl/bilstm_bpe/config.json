@@ -15,7 +15,7 @@
   "scheduler": "cosine",
   "vocab_size": 8000,
   "val_devanagari_oov_rate": 0.0,
-  "val_romanized_oov_rate": 0.001186,
-  "device": "cuda",
-  "train_seconds": 71.4
+  "val_romanized_oov_rate": 0.001233,
+  "device": "cpu",
+  "train_seconds": 135.13
 }

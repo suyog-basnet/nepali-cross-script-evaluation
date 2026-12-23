@@ -11,7 +11,7 @@ XLM-R,merged_code_mixed_12018,code_mixed,Malai ta writing bhanda boli ajha best 
 XLM-R,merged_code_mixed_12072,devanagari,डा. लाई कहाँ भेट्न सकिन्छ त,neutral,neutral
 XLM-R,merged_code_mixed_12072,romanized,dr lai kaha bhetna sakinchha ta,neutral,neutral
 XLM-R,merged_code_mixed_12072,code_mixed,Dr. lai kaha meet garna sakinchha ta?,neutral,neutral
-XLM-R,merged_code_mixed_12652,devanagari,एउटा काम पनि भ्रष्टाचार बिना हुँदैन यो देशमा। अचम्म लाग्छ,negative,negative
+XLM-R,merged_code_mixed_12652,devanagari,एउटा काम पनि भ्रष्टाचार बिना हुँदैन यो देशमा। अचम्म लाग्छ,negative,positive
 XLM-R,merged_code_mixed_12652,romanized,euta kaam pani bhrastachar bina hudaina yo desh ma. achamma lagchha,negative,negative
 XLM-R,merged_code_mixed_12652,code_mixed,euta kaam pani corruption bina hundaina yo desh ma. achamma lagxa,negative,negative
 XLM-R,merged_code_mixed_12832,devanagari,प्रभात सर तपाईंको नम्बर पाउन सक्छु कि ??,neutral,neutral
@@ -24,7 +24,7 @@ XLM-R,merged_code_mixed_13002,devanagari,"यति राम्रो अन्
 XLM-R,merged_code_mixed_13002,romanized,yati ramro antarbarta aaja samma hereko thiyena kati mitho boli,positive,positive
 XLM-R,merged_code_mixed_13002,code_mixed,"Yati good interview aaja samma hereko thiyena, kati sweet boli",positive,positive
 XLM-R,merged_code_mixed_13060,devanagari,हरेक अन्तर्वार्तामा उस्तै कुरा।,negative,neutral
-XLM-R,merged_code_mixed_13060,romanized,harek antarbartama ustai kura.,negative,negative
+XLM-R,merged_code_mixed_13060,romanized,harek antarbartama ustai kura.,negative,positive
 XLM-R,merged_code_mixed_13060,code_mixed,same content harek interview ma,negative,neutral
 XLM-R,merged_code_mixed_13257,devanagari,कति राम्रो जोडी 😍 भगवान्ले तपाईंहरू दुवैलाई आशीर्वाद दिऊन् ❤,positive,positive
 XLM-R,merged_code_mixed_13257,romanized,kati ramro jodi 😍 bhagawan le tapai haru dui jana lai ashirbad deun ❤,positive,positive
@@ -34,18 +34,18 @@ XLM-R,merged_code_mixed_13292,romanized,sir ma pani handwriting sikna chahanxu,n
 XLM-R,merged_code_mixed_13292,code_mixed,Sir ma pani handwriting learn garna chahanchhu.,neutral,neutral
 XLM-R,merged_code_mixed_14664,devanagari,"भाग २ एकदमै राम्रो छ, भाग ३ को लागि",positive,positive
 XLM-R,merged_code_mixed_14664,romanized,"bhag 2 ekdam ramro chha, bhag 3 ko lagi",positive,positive
-XLM-R,merged_code_mixed_14664,code_mixed,"part 2 ekdam ramro chha, part 3 ko lagi",positive,positive
+XLM-R,merged_code_mixed_14664,code_mixed,"part 2 ekdam ramro chha, part 3 ko lagi",positive,neutral
 XLM-R,merged_code_mixed_15099,devanagari,हामीले धमाललाई बहिष्कार गर्नुपर्छ!!!,negative,negative
-XLM-R,merged_code_mixed_15099,romanized,hami dhamalalai bahishkar garnu parchha!!!,negative,neutral
+XLM-R,merged_code_mixed_15099,romanized,hami dhamalalai bahishkar garnu parchha!!!,negative,negative
 XLM-R,merged_code_mixed_15099,code_mixed,hamile dhamala lai boycott garnu parchha!!!,negative,negative
 XLM-R,merged_code_mixed_19264,devanagari,सुशान्त गौतमको पनि अन्तर्वार्ता लिनुस्।,neutral,neutral
-XLM-R,merged_code_mixed_19264,romanized,Sushant Gautam ko pani antarbarta linus.,neutral,neutral
+XLM-R,merged_code_mixed_19264,romanized,Sushant Gautam ko pani antarbarta linus.,neutral,positive
 XLM-R,merged_code_mixed_19264,code_mixed,Sushant Gautam ko pani interview linus.,neutral,neutral
 XLM-R,merged_code_mixed_19673,devanagari,"स्टारलाई निकालेर डान्सरहरू मात्रै राख्ने भए यो शोको नाम डान्सिङ मात्रै राख, स्टार नराख।",negative,negative
 XLM-R,merged_code_mixed_19673,romanized,"star lai nikalera nachne haru matrai rakhne bhaye yo show ko naam dancing matrai rakh, star narakh.",negative,negative
 XLM-R,merged_code_mixed_19673,code_mixed,star lai nikalera dancers matrai rakhne vaye yo show ko name dancing matrai rakh star narakh.,negative,negative
 XLM-R,merged_code_mixed_21345,devanagari,कानुनी कारबाहीमा जाँदा राम्रो होला,neutral,neutral
-XLM-R,merged_code_mixed_21345,romanized,kanuni karbahi ma jada ramro hola,neutral,neutral
+XLM-R,merged_code_mixed_21345,romanized,kanuni karbahi ma jada ramro hola,neutral,positive
 XLM-R,merged_code_mixed_21345,code_mixed,legal action ma jada better hola,neutral,neutral
 XLM-R,merged_code_mixed_21630,devanagari,"सचेत हुनू, यो मान्छे ठिक लागेको छैन।",negative,negative
 XLM-R,merged_code_mixed_21630,romanized,"sachet hunu, yo manchhe thik lageko chhaina.",negative,negative
@@ -59,9 +59,9 @@ XLM-R,merged_code_mixed_23312,code_mixed,"man chha Bullet chadne, paisa chai cyc
 XLM-R,merged_code_mixed_23436,devanagari,माता जी को घर कुन ठाउँ हो काठमाडौंमा,neutral,neutral
 XLM-R,merged_code_mixed_23436,romanized,mata g ko ghar kun thau ho ktm ma,neutral,neutral
 XLM-R,merged_code_mixed_23436,code_mixed,Mata ji ko house kun place ho KTM ma?,neutral,neutral
-XLM-R,merged_code_mixed_23753,devanagari,त्यसको पूरै परिवारको फोटो हालिदिनुस् न दाइ,neutral,neutral
-XLM-R,merged_code_mixed_23753,romanized,tesko purai paribar ko tasbir halidinus na dai,neutral,neutral
-XLM-R,merged_code_mixed_23753,code_mixed,Tesko whole family ko photo post garnu na dai,neutral,neutral
+XLM-R,merged_code_mixed_23753,devanagari,त्यसको पूरै परिवारको फोटो हालिदिनुस् न दाइ,neutral,negative
+XLM-R,merged_code_mixed_23753,romanized,tesko purai paribar ko tasbir halidinus na dai,neutral,negative
+XLM-R,merged_code_mixed_23753,code_mixed,Tesko whole family ko photo post garnu na dai,neutral,positive
 XLM-R,merged_code_mixed_23781,devanagari,अस्बिना र दिपेन्द्रको पहिलो अन्तर्वार्ता किन हटाइयो ?,neutral,neutral
 XLM-R,merged_code_mixed_23781,romanized,Asbina ra Dipendra ko pahilo antarbarta hataieko chha kina ?,neutral,neutral
 XLM-R,merged_code_mixed_23781,code_mixed,asbina and dipendra first interview is deleted why ?,neutral,neutral
@@ -92,53 +92,53 @@ XLM-R,merged_code_mixed_27615,code_mixed,uta pugesi final decision k vayo..pls u
 XLM-R,merged_code_mixed_31019,devanagari,सायद बादल लागेर प्लेन अन्धाधुन्द उड्न बाध्य भयो र यो घटना भयो। किन यस्ता पुराना प्लेन आजसम्म पनि चलाइएका छन्!!!,negative,negative
 XLM-R,merged_code_mixed_31019,romanized,sayad badal laagera plane andhadhundh udna badhya bhayo ra yo ghatana bhayo. kina yastaa purana plane aaja pani chalaieka chhan!!!,negative,negative
 XLM-R,merged_code_mixed_31019,code_mixed,sayad badal lagera plane blindly udna badhya bhayo ani yo incident bhayo. kina yasta old planes ajha pani operate garinchha!!!,negative,negative
-XLM-R,merged_nepsee_1480503466258698242:1,devanagari,अनुभव विश्वसनीयता र शैलीको यो समिश्रण म जस्ता सिकारु संचारकर्मीका लागि त विश्व विद्यालय नै हो।,positive,positive
+XLM-R,merged_nepsee_1480503466258698242:1,devanagari,अनुभव विश्वसनीयता र शैलीको यो समिश्रण म जस्ता सिकारु संचारकर्मीका लागि त विश्व विद्यालय नै हो।,positive,negative
 XLM-R,merged_nepsee_1480503466258698242:1,romanized,Anubhav biswasaniyata ra shailiko yo samishran ma jasta sikaru sanchar karmika lagi ta bishwabidyalaya nai ho.,positive,neutral
-XLM-R,merged_nepsee_1480503466258698242:1,code_mixed,"Experience, credibility ra style ko yo mixture ma jasta learner journalist haru ko lagi ta university nai ho.",positive,neutral
-XLM-R,merged_nepsee_1542058496199659521:2,devanagari,कृषिप्रधान मुलुक कुर्सीप्रधान भइदिँदा हामी सधैं परनिर्भर भयौं ।,negative,negative
+XLM-R,merged_nepsee_1480503466258698242:1,code_mixed,"Experience, credibility ra style ko yo mixture ma jasta learner journalist haru ko lagi ta university nai ho.",positive,negative
+XLM-R,merged_nepsee_1542058496199659521:2,devanagari,कृषिप्रधान मुलुक कुर्सीप्रधान भइदिँदा हामी सधैं परनिर्भर भयौं ।,negative,positive
 XLM-R,merged_nepsee_1542058496199659521:2,romanized,Krishipradhan muluk kursipradhan bhaidida hami sadhai parnirbhar bhayau.,negative,positive
 XLM-R,merged_nepsee_1542058496199659521:2,code_mixed,Krishipradhan country kursipradhan bhaidida hami always dependent bhayau.,negative,neutral
 XLM-R,merged_nepsee_1570582295572283393:0,devanagari,डेङ्गु संक्रमितहरुका लागि २४ घण्टे हटलाइन सुरु ।,neutral,neutral
 XLM-R,merged_nepsee_1570582295572283393:0,romanized,Dengu sankramitharuka lagi 24 ghante hotline suru.,neutral,neutral
 XLM-R,merged_nepsee_1570582295572283393:0,code_mixed,Dengue sankramit haruka lagi 24-hour hotline start.,neutral,neutral
 XLM-R,merged_nepsee_1621707463711154176:2,devanagari,कसरी दुर्घटना भयो दाई सुनेर देखेर अत्यन्तै दुःख लाग्यो।,negative,negative
-XLM-R,merged_nepsee_1621707463711154176:2,romanized,"Kasari durghatana bhayo dai, sunera herera atyantai dukha lagyo.",negative,neutral
-XLM-R,merged_nepsee_1621707463711154176:2,code_mixed,"Kasari accident bhayo dai, sunera herera ekdam sad lagyo.",negative,neutral
+XLM-R,merged_nepsee_1621707463711154176:2,romanized,"Kasari durghatana bhayo dai, sunera herera atyantai dukha lagyo.",negative,positive
+XLM-R,merged_nepsee_1621707463711154176:2,code_mixed,"Kasari accident bhayo dai, sunera herera ekdam sad lagyo.",negative,negative
 XLM-R,merged_nepsee_1622099336107630592:1,devanagari,त्यस लगत्तै पार्टी कार्यालय बाट आज म विषेश पत्रकार सम्मेलन गर्दैछु।,neutral,neutral
-XLM-R,merged_nepsee_1622099336107630592:1,romanized,Tyas lagattai party karyalaya bata aaja ma bishesh patrakar sammelan gardaichhu.,neutral,negative
+XLM-R,merged_nepsee_1622099336107630592:1,romanized,Tyas lagattai party karyalaya bata aaja ma bishesh patrakar sammelan gardaichhu.,neutral,neutral
 XLM-R,merged_nepsee_1622099336107630592:1,code_mixed,Tyas lagattai party office bata aaja ma special press conference gardaichhu.,neutral,neutral
 XLM-R,merged_nepsee_1634027861144387585:1,devanagari,धन्यवाद दिपु र सबै टिमलाई।,positive,positive
-XLM-R,merged_nepsee_1634027861144387585:1,romanized,Dhanyabad Dipu ra sabai teamlai.,positive,neutral
+XLM-R,merged_nepsee_1634027861144387585:1,romanized,Dhanyabad Dipu ra sabai teamlai.,positive,positive
 XLM-R,merged_nepsee_1634027861144387585:1,code_mixed,Thank you Dipu ra sabai team lai.,positive,positive
 XLM-R,merged_nepsee_1649945108337532930:5,devanagari,अक्षय तृतीया पर्वको सबैमा हार्दिक शुभकामना,positive,positive
-XLM-R,merged_nepsee_1649945108337532930:5,romanized,Akshaya Tritiya parbako sabaima hardik shubhakamana.,positive,negative
+XLM-R,merged_nepsee_1649945108337532930:5,romanized,Akshaya Tritiya parbako sabaima hardik shubhakamana.,positive,positive
 XLM-R,merged_nepsee_1649945108337532930:5,code_mixed,Akshaya Tritiya festival ko sabai ma hardik best wishes.,positive,positive
 XLM-R,merged_nepsee_1657246619669270528:1,devanagari,यो सुबिधा प्रयोग गरे बापत कुनै शुल्क तिर्न पर्ने छैन ।,neutral,neutral
 XLM-R,merged_nepsee_1657246619669270528:1,romanized,Yo subidha prayog gare bapat kunai shulka tirna parne chhaina.,neutral,negative
 XLM-R,merged_nepsee_1657246619669270528:1,code_mixed,Yo facility use gare bapat kunai charge tirna parne chhaina.,neutral,negative
 XLM-R,merged_nepsee_1674439304377171969:3,devanagari,यद्यपी नेपालमा यो सिद्धान्त प्रभावकारी प्रयोग भएको छैन।,negative,negative
-XLM-R,merged_nepsee_1674439304377171969:3,romanized,Yadyapi Nepalma yo siddhanta prabhavkari tarikale prayog bhayeko chhaina.,negative,negative
+XLM-R,merged_nepsee_1674439304377171969:3,romanized,Yadyapi Nepalma yo siddhanta prabhavkari tarikale prayog bhayeko chhaina.,negative,positive
 XLM-R,merged_nepsee_1674439304377171969:3,code_mixed,Though Nepal ma yo principle effectively apply bhayeko chhaina.,negative,neutral
 XLM-R,merged_nepsee_1676981139624562688:1,devanagari,दिल्लीको आदेश मान्ने सांसदको बहुमत रहेछ सरकारमा ।,negative,neutral
-XLM-R,merged_nepsee_1676981139624562688:1,romanized,Dillyko adesh manne sansadko bahumat rahechha sarkarma.,negative,negative
+XLM-R,merged_nepsee_1676981139624562688:1,romanized,Dillyko adesh manne sansadko bahumat rahechha sarkarma.,negative,positive
 XLM-R,merged_nepsee_1676981139624562688:1,code_mixed,Delhi ko order manne MP haruko majority rahechha government ma.,negative,neutral
 XLM-R,merged_nepsee_1678795612278644738:0,devanagari,आज सोलुखुम्बुमा भएको मनाङ एयरको हेलिकप्टर दुर्घटनाले अत्यन्त स्तब्ध बनाएको छ।दुर्घटनामा दिवङ्गत हुनु भएका क्याप्टेन शिवि गुरुङ र विदेशी पाहुनाहरूप्रति हार्दिक श्रद्धाञ्जली व्यक्त गर्दै शोक सन्तप्त परिवारजनप्रति समवेदना प्रकट गर्दछु।,negative,negative
-XLM-R,merged_nepsee_1678795612278644738:0,romanized,Aaja Solukhumbuma bhayeko Manang Airko helicopter durghatanale atyanta stabdha banayeko chha. Durghatanama diwangat hunubhayeka captain Shivi Gurung ra bideshi paahunaharuprati hardik shraddhanjali byakta gardai shok santapta pariwarjanprati samabedana prakat garchhu.,negative,negative
-XLM-R,merged_nepsee_1678795612278644738:0,code_mixed,Aaja Solukhumbu ma bhayeko Manang Air ko helicopter accident le atyanta shocked banayeko chha. Accident ma diwangat hunubhayeka Captain Shivi Gurung ra foreign guests haruprati hardik tribute byakta gardai shok santapta family prati condolence prakat garchhu.,negative,neutral
+XLM-R,merged_nepsee_1678795612278644738:0,romanized,Aaja Solukhumbuma bhayeko Manang Airko helicopter durghatanale atyanta stabdha banayeko chha. Durghatanama diwangat hunubhayeka captain Shivi Gurung ra bideshi paahunaharuprati hardik shraddhanjali byakta gardai shok santapta pariwarjanprati samabedana prakat garchhu.,negative,neutral
+XLM-R,merged_nepsee_1678795612278644738:0,code_mixed,Aaja Solukhumbu ma bhayeko Manang Air ko helicopter accident le atyanta shocked banayeko chha. Accident ma diwangat hunubhayeka Captain Shivi Gurung ra foreign guests haruprati hardik tribute byakta gardai shok santapta family prati condolence prakat garchhu.,negative,negative
 XLM-R,merged_nepsee_1736344721679884723:0,devanagari,सफ्टवेयर डिभलपमेन्ट तालिम सुरु ३४ विधामा १५ हजार व्यक्तिलाई सिपमूलक तालिम दिने लक्ष्य,neutral,neutral
 XLM-R,merged_nepsee_1736344721679884723:0,romanized,"Software development talim suru, 34 bidhama 15 hajar byaktilai sipmulak talim dine lakshya.",neutral,neutral
 XLM-R,merged_nepsee_1736344721679884723:0,code_mixed,"Software development training start, 34 fields ma 15 thousand people lai skill-based training dine target.",neutral,neutral
 XLM-R,merged_nepsee_1805514383961080215:3,devanagari,अब दिनको चार प्रतियोगिता हुन्छन।,neutral,neutral
-XLM-R,merged_nepsee_1805514383961080215:3,romanized,Aba dinko char pratiyogita hunchhan.,neutral,negative
+XLM-R,merged_nepsee_1805514383961080215:3,romanized,Aba dinko char pratiyogita hunchhan.,neutral,neutral
 XLM-R,merged_nepsee_1805514383961080215:3,code_mixed,Aba dinko four competitions hunchhan.,neutral,neutral
 XLM-R,merged_nepsee_1829788160387399758:1,devanagari,तपाईँको यो उपलब्धिमा हामी सबै गौरवान्वित छौं,positive,positive
 XLM-R,merged_nepsee_1829788160387399758:1,romanized,Tapaiko yo uplabdhima hami sabai gaurabanvit chhau.,positive,negative
 XLM-R,merged_nepsee_1829788160387399758:1,code_mixed,Tapai ko yo achievement ma hami sabai proud chhau.,positive,positive
 XLM-R,merged_nepsee_1839126925518024815:1,devanagari,यो पुलले नेपालको भूगोल मात्र होइन भावनालाइ पनि जोडेको छ ।,positive,positive
 XLM-R,merged_nepsee_1839126925518024815:1,romanized,Yo pulle Nepalko bhugol matra hoina bhawanalai pani jodeko chha.,positive,negative
-XLM-R,merged_nepsee_1839126925518024815:1,code_mixed,Yo bridge le Nepal ko geography matra haina emotions lai pani connect gareko chha.,positive,neutral
+XLM-R,merged_nepsee_1839126925518024815:1,code_mixed,Yo bridge le Nepal ko geography matra haina emotions lai pani connect gareko chha.,positive,negative
 XLM-R,merged_nepsee_1844952124498772096:1,devanagari,आपसी सहयोगको भावना अझै प्रगाढ बनोस्।,positive,positive
-XLM-R,merged_nepsee_1844952124498772096:1,romanized,Aapasi sahayogko bhawana ajhai pragadh banos.,positive,positive
+XLM-R,merged_nepsee_1844952124498772096:1,romanized,Aapasi sahayogko bhawana ajhai pragadh banos.,positive,negative
 XLM-R,merged_nepsee_1844952124498772096:1,code_mixed,Mutual cooperation ko spirit ajhai strong banos.,positive,positive
 XLM-R,merged_nepsee_1865592288337903616:0,devanagari,प्रधानमन्त्री केपी ओलीको चीन भ्रमण अघिदेखि सार्वजनिक वृत्तमा विआरआई को विषय चर्चामा छ।,neutral,neutral
 XLM-R,merged_nepsee_1865592288337903616:0,romanized,Pradhanmantri KP Oliko Chin bhraman aghidekhi sarbajanik brittama BRI ko bishaya charchama chha.,neutral,negative
@@ -147,25 +147,25 @@ XLM-R,merged_nepsee_1879889780831404531:0,devanagari,पूर्व प्र�
 XLM-R,merged_nepsee_1879889780831404531:0,romanized,Purba prashasakharusanga chhalphal gareko chhu.,neutral,neutral
 XLM-R,merged_nepsee_1879889780831404531:0,code_mixed,Former administrators sanga discussion gareko chhu.,neutral,neutral
 XLM-R,merged_nepsee_1886791612493390205:2,devanagari,फिल्मको रिभ्यू त गर्न आउँदैन मलाई तर यो फिल्म गज्जब राम्रो लाग्यो।,positive,positive
-XLM-R,merged_nepsee_1886791612493390205:2,romanized,Filmko review ta garna aaudaina malai tara yo film gajjab ramro lagyo.,positive,neutral
+XLM-R,merged_nepsee_1886791612493390205:2,romanized,Filmko review ta garna aaudaina malai tara yo film gajjab ramro lagyo.,positive,positive
 XLM-R,merged_nepsee_1886791612493390205:2,code_mixed,Film ko review ta garna aaudaina malai tara yo film really awesome lagyo.,positive,positive
 XLM-R,merged_nepsee_1894021990140248130:0,devanagari,प्यूठानको विश्वास र साथले अझ बढी जिम्मेवारीको महसुस गराएको छ।,positive,positive
 XLM-R,merged_nepsee_1894021990140248130:0,romanized,Pyuthanko biswas ra sathle ajha badhi jimmewariko mahasus garaeko chha.,positive,positive
 XLM-R,merged_nepsee_1894021990140248130:0,code_mixed,Pyuthan ko trust ra sath le ajhai responsibility ko mahasus garaeko chha.,positive,positive
-XLM-R,merged_nepsee_1898195529768878427:0,devanagari,मार्च ८ अन्तर्राष्ट्रिय महिला दिवस।,neutral,neutral
+XLM-R,merged_nepsee_1898195529768878427:0,devanagari,मार्च ८ अन्तर्राष्ट्रिय महिला दिवस।,neutral,positive
 XLM-R,merged_nepsee_1898195529768878427:0,romanized,March 8 antarrastriya mahila diwas.,neutral,neutral
-XLM-R,merged_nepsee_1898195529768878427:0,code_mixed,March 8 Antarrastriya Women's Day.,neutral,neutral
-XLM-R,merged_nepsee_1944367632049737815:0,devanagari,थाइल्याण्डको नेतृत्वसँगको अन्तरक्रिया फलदायी रह्यो।,positive,neutral
-XLM-R,merged_nepsee_1944367632049737815:0,romanized,Thailand ko netritwasangako antarkriya phaladayi rahyo.,positive,negative
+XLM-R,merged_nepsee_1898195529768878427:0,code_mixed,March 8 Antarrastriya Women's Day.,neutral,positive
+XLM-R,merged_nepsee_1944367632049737815:0,devanagari,थाइल्याण्डको नेतृत्वसँगको अन्तरक्रिया फलदायी रह्यो।,positive,positive
+XLM-R,merged_nepsee_1944367632049737815:0,romanized,Thailand ko netritwasangako antarkriya phaladayi rahyo.,positive,neutral
 XLM-R,merged_nepsee_1944367632049737815:0,code_mixed,Thailand ko leadership sangako interaction fruitful rahyo.,positive,positive
-XLM-R,merged_nepsee_1958014581076295912:0,devanagari,श्रद्धेय प्रदीप गिरि दाइ एउटा त्यस्तो पुस्तक हुनुहुन्थ्यो जसलाई कहिल्यै पढेर सकिँदैन।,positive,neutral
-XLM-R,merged_nepsee_1958014581076295912:0,romanized,Shraddheya Pradip Giri dai euta tyasto pustak hunuhunthyo jaslai kahilyai padhera sakindaina.,positive,neutral
-XLM-R,merged_nepsee_1958014581076295912:0,code_mixed,Shraddheya Pradip Giri dai euta tyasto book hunuhunthyo jaslai kahile pani padhera sakindaina.,positive,neutral
+XLM-R,merged_nepsee_1958014581076295912:0,devanagari,श्रद्धेय प्रदीप गिरि दाइ एउटा त्यस्तो पुस्तक हुनुहुन्थ्यो जसलाई कहिल्यै पढेर सकिँदैन।,positive,positive
+XLM-R,merged_nepsee_1958014581076295912:0,romanized,Shraddheya Pradip Giri dai euta tyasto pustak hunuhunthyo jaslai kahilyai padhera sakindaina.,positive,positive
+XLM-R,merged_nepsee_1958014581076295912:0,code_mixed,Shraddheya Pradip Giri dai euta tyasto book hunuhunthyo jaslai kahile pani padhera sakindaina.,positive,positive
 XLM-R,merged_nepsee_1963574765656113401:0,devanagari,सामाजिक सञ्जालको विषयमा सरकारले जुन निर्णय गरेको छ त्यो गलत छ।,negative,negative
 XLM-R,merged_nepsee_1963574765656113401:0,romanized,Samajik sanjalko bishayma sarkarle jun nirnaya gareko chha tyo galat chha.,negative,negative
-XLM-R,merged_nepsee_1963574765656113401:0,code_mixed,Social media ko bishayma government le jun decision gareko chha tyo galat chha.,negative,neutral
+XLM-R,merged_nepsee_1963574765656113401:0,code_mixed,Social media ko bishayma government le jun decision gareko chha tyo galat chha.,negative,negative
 XLM-R,merged_nepsee_1987714769785352491:0,devanagari,फागुन २१ गतेको निर्वाचनबाटै नयाँ संसद आउनेछ।,neutral,neutral
-XLM-R,merged_nepsee_1987714769785352491:0,romanized,Phagun 21 gateko nirwachanbatai naya sansad aaunechha.,neutral,neutral
+XLM-R,merged_nepsee_1987714769785352491:0,romanized,Phagun 21 gateko nirwachanbatai naya sansad aaunechha.,neutral,negative
 XLM-R,merged_nepsee_1987714769785352491:0,code_mixed,Phagun 21 gateko election bata nai new parliament aaunechha.,neutral,neutral
 XLM-R,merged_nepsee_1987752326489366613:1,devanagari,निर्वाचन आयोगको वेबसाइटमा गएर वा दर्ता गरिसकेका साथीहरूबाट जानकारी लिएर बनाउनुहोला।,neutral,neutral
 XLM-R,merged_nepsee_1987752326489366613:1,romanized,Nirwachan Aayogko website ma gayera wa darta garisakeka sathiharubata jankari liyera banaunuhola.,neutral,neutral
@@ -175,7 +175,7 @@ XLM-R,merged_nepsee_1991343219624538389:0,romanized,Hijo Simrama je ghatana bhay
 XLM-R,merged_nepsee_1991343219624538389:0,code_mixed,"Hijo Simra ma je incident bhayo, it was a very sad incident.",negative,negative
 XLM-R,merged_nepsee_2019441583104372930:0,devanagari,बैतडीको पुर्चौडीबाट जन्ती बोकेर बझाङतर्फ जाँदै गरेको बस दुर्घटनामा परेको खबरले दुखि भएको छु।,negative,negative
 XLM-R,merged_nepsee_2019441583104372930:0,romanized,Baitadiko Purchaudibata janti bokera Bajhangtarpha jaandai gareko bas durghatanama pareko khabarle dukhi bhayeko chhu.,negative,negative
-XLM-R,merged_nepsee_2019441583104372930:0,code_mixed,Baitadiko Purchaudibata janti bokera Bajhang tira jaandai gareko bus accident ma pareko newsle sad bhayeko chhu.,negative,neutral
+XLM-R,merged_nepsee_2019441583104372930:0,code_mixed,Baitadiko Purchaudibata janti bokera Bajhang tira jaandai gareko bus accident ma pareko newsle sad bhayeko chhu.,negative,negative
 XLM-R,merged_nepsee_2019782452151996836:0,devanagari,आज पोखरामा गण्डकी प्रदेशका ११ जिल्लाका १८ निर्वाचन क्षेत्रका साथीहरूसँग निर्वाचन केन्द्रित छलफल।,neutral,neutral
 XLM-R,merged_nepsee_2019782452151996836:0,romanized,Aaja Pokharama Gandaki Pradeshka 11 jillaka 18 nirwachan kshetraka sathiharusanga nirwachan kendrit chhalphal.,neutral,negative
 XLM-R,merged_nepsee_2019782452151996836:0,code_mixed,Aaja Pokhara ma Gandaki Province ka 11 districts ka 18 constituencies ka friends haru sanga election-focused discussion.,neutral,neutral
@@ -183,14 +183,14 @@ XLM-R,merged_nepsee_2025855692792639713:0,devanagari,नयाँ र पुर�
 XLM-R,merged_nepsee_2025855692792639713:0,romanized,Naya ra purana partybare k bhanchhan Janakpurka yuwa man ra mat 2082.,neutral,neutral
 XLM-R,merged_nepsee_2025855692792639713:0,code_mixed,New ra old party bare k bhanchhan Janakpur ka youth ko man ra mat 2082.,neutral,neutral
 XLM-R,merged_nepsee_2028284963439955986:0,devanagari,संघीय राजधानी जलिरहँदा काठमाडौं महानगरपालिका मातहतका दमकल कोठाभित्र माथिको आदेश कुरेर बसिरहेका थिए।,negative,neutral
-XLM-R,merged_nepsee_2028284963439955986:0,romanized,Sanghiya rajdhani jalirahada Kathmandu Mahanagarpalika matahatka damkal kothabhitra mathiko adesh kurera basiraheka thie.,negative,neutral
+XLM-R,merged_nepsee_2028284963439955986:0,romanized,Sanghiya rajdhani jalirahada Kathmandu Mahanagarpalika matahatka damkal kothabhitra mathiko adesh kurera basiraheka thie.,negative,negative
 XLM-R,merged_nepsee_2028284963439955986:0,code_mixed,Federal capital jalirahada Kathmandu Metropolitan City matahatka fire brigade station bhitra mathiko order kurera basiraheka thie.,negative,neutral
 XLM-R,merged_nepsee_2033388510363984061:0,devanagari,कालीगण्डकी करीडोर हुदै पर्वत मालढुंगा निस्कन सकिन्छ।,neutral,neutral
 XLM-R,merged_nepsee_2033388510363984061:0,romanized,Kaligandaki corridor hudai Parbat Maldhunga niskana sakinchha.,neutral,neutral
 XLM-R,merged_nepsee_2033388510363984061:0,code_mixed,Kaligandaki corridor hudai Parbat Maldhunga exit garna sakinchha.,neutral,neutral
 XLM-R,merged_nepsee_2090813813096673304:0,devanagari,अहिले नेपालसामु देखिनेभन्दा नदेखिने सुरक्षा चुनौति बढ्दैछ ।,negative,negative
 XLM-R,merged_nepsee_2090813813096673304:0,romanized,Ahile Nepalsamu dekhinebhanda nadekhine surakshya chunauti badhdaichha.,negative,negative
-XLM-R,merged_nepsee_2090813813096673304:0,code_mixed,Ahile Nepal samu dekhine bhanda nadekhine security challenge badhdai chha.,negative,neutral
+XLM-R,merged_nepsee_2090813813096673304:0,code_mixed,Ahile Nepal samu dekhine bhanda nadekhine security challenge badhdai chha.,negative,negative
 XLM-R,merged_romanized_pair_1177,devanagari,हजुरको त्यो गाना मेरो फेभरेट हो,positive,positive
 XLM-R,merged_romanized_pair_1177,romanized,hajur ko tyo geet mero manparne ho,positive,positive
 XLM-R,merged_romanized_pair_1177,code_mixed,hajur ko tyo gaana mero favourite ho,positive,positive

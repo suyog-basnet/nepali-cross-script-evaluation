@@ -1,9 +1,9 @@
               precision    recall  f1-score   support
 
-    negative     0.6088    0.7075    0.6545       506
-     neutral     0.6145    0.5978    0.6061       552
-    positive     0.7773    0.6874    0.7296       579
+    negative     0.6625    0.6411    0.6516       496
+     neutral     0.5909    0.6417    0.6152       547
+    positive     0.7541    0.7138    0.7334       580
 
-    accuracy                         0.6634      1637
-   macro avg     0.6669    0.6642    0.6634      1637
-weighted avg     0.6704    0.6634    0.6647      1637
+    accuracy                         0.6673      1623
+   macro avg     0.6692    0.6655    0.6668      1623
+weighted avg     0.6711    0.6673    0.6686      1623

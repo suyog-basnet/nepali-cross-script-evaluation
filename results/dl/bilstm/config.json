@@ -1,5 +1,6 @@
 {
   "model": "BiLSTM",
+  "run_key": "bilstm",
   "seed": 42,
   "epochs_max": 15,
   "batch_size": 64,
@@ -7,7 +8,14 @@
   "max_len": 128,
   "embed_dim": 128,
   "hidden_dim": 128,
-  "vocab_size": 8970,
+  "tokenizer": "word",
+  "ngram_n": null,
+  "normalize": false,
+  "label_smoothing": 0.0,
+  "scheduler": "cosine",
+  "vocab_size": 8000,
+  "val_devanagari_oov_rate": 0.007854,
+  "val_romanized_oov_rate": 0.160664,
   "device": "cpu",
-  "train_seconds": 328.48
+  "train_seconds": 507.6
 }
