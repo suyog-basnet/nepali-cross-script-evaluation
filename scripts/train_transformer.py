@@ -14,6 +14,7 @@ Usage (from repo root):
 from __future__ import annotations
 
 import argparse
+import math
 import sys
 import time
 from pathlib import Path
@@ -64,54 +65,164 @@ def set_seed(seed: int) -> None:
     torch.cuda.manual_seed_all(seed)
 
 
+def make_dynamic_collate(pad_token_id: int):
+    """Pad each batch only to its own longest sequence (dynamic padding)."""
+
+    def collate(batch: list[dict[str, torch.Tensor]]) -> dict[str, torch.Tensor]:
+        out: dict[str, torch.Tensor] = {}
+        if "labels" in batch[0]:
+            out["labels"] = torch.stack([b["labels"] for b in batch])
+        if "has_pair" in batch[0]:
+            out["has_pair"] = torch.stack([b["has_pair"] for b in batch])
+        for key in batch[0]:
+            if key in ("labels", "has_pair"):
+                continue
+            seqs = [b[key] for b in batch]
+            max_len = max(int(s.size(0)) for s in seqs)
+            pad_val = 0 if (key.endswith("attention_mask") or key.endswith("token_type_ids")) else pad_token_id
+            padded = torch.full((len(batch), max_len), pad_val, dtype=seqs[0].dtype)
+            for i, seq in enumerate(seqs):
+                padded[i, : seq.size(0)] = seq
+            out[key] = padded
+        return out
+
+    return collate
+
+
 class SentimentDataset(Dataset):
-    def __init__(self, texts: list[str], labels: list[int], tokenizer, max_len: int):
-        self.encodings = tokenizer(
-            texts,
-            truncation=True,
-            padding="max_length",
-            max_length=max_len,
-            return_tensors="pt",
-        )
+    def __init__(
+        self,
+        texts: list[str],
+        labels: list[int],
+        tokenizer,
+        max_len: int,
+        dynamic_padding: bool = False,
+    ):
+        self.dynamic_padding = dynamic_padding
+        if dynamic_padding:
+            self.encodings = tokenizer(
+                texts,
+                truncation=True,
+                padding=False,
+                max_length=max_len,
+            )
+        else:
+            self.encodings = tokenizer(
+                texts,
+                truncation=True,
+                padding="max_length",
+                max_length=max_len,
+                return_tensors="pt",
+            )
         self.labels = torch.tensor(labels, dtype=torch.long)
+        self.lengths = (
+            [len(ids) for ids in self.encodings["input_ids"]] if dynamic_padding else None
+        )
 
     def __len__(self) -> int:
         return len(self.labels)
 
     def __getitem__(self, idx: int) -> dict[str, torch.Tensor]:
-        item = {k: v[idx] for k, v in self.encodings.items()}
+        if self.dynamic_padding:
+            item = {k: torch.tensor(v[idx], dtype=torch.long) for k, v in self.encodings.items()}
+        else:
+            item = {k: v[idx] for k, v in self.encodings.items()}
         item["labels"] = self.labels[idx]
         return item
 
 
+class BucketedBatchSampler:
+    """Length-bucketed batch sampler: shuffles, sorts small pools by length, then shuffles batch order."""
+
+    def __init__(
+        self,
+        lengths: list[int],
+        batch_size: int,
+        seed: int = 42,
+        pool_factor: int = 20,
+    ):
+        self.lengths = lengths
+        self.batch_size = batch_size
+        self.seed = seed
+        self.pool_size = batch_size * pool_factor
+        self.epoch = 0
+
+    def __len__(self) -> int:
+        return math.ceil(len(self.lengths) / self.batch_size)
+
+    def __iter__(self):
+        self.epoch += 1
+        rng = np.random.default_rng(self.seed + self.epoch)
+        indices = rng.permutation(len(self.lengths)).tolist()
+        batches: list[list[int]] = []
+        for start in range(0, len(indices), self.pool_size):
+            chunk = indices[start : start + self.pool_size]
+            chunk.sort(key=lambda i: self.lengths[i])
+            for bstart in range(0, len(chunk), self.batch_size):
+                batch = chunk[bstart : bstart + self.batch_size]
+                rng.shuffle(batch)
+                batches.append(batch)
+        rng.shuffle(batches)
+        yield from batches
+
+
 class ConsistencySentimentDataset(Dataset):
-    def __init__(self, records: list[dict[str, Any]], tokenizer, max_len: int):
+    def __init__(
+        self,
+        records: list[dict[str, Any]],
+        tokenizer,
+        max_len: int,
+        dynamic_padding: bool = False,
+    ):
+        self.dynamic_padding = dynamic_padding
         texts = [str(r["text"]) for r in records]
         pair_texts = [str(r["pair_text"]) for r in records]
-        self.encodings = tokenizer(
-            texts,
-            truncation=True,
-            padding="max_length",
-            max_length=max_len,
-            return_tensors="pt",
-        )
-        self.pair_encodings = tokenizer(
-            pair_texts,
-            truncation=True,
-            padding="max_length",
-            max_length=max_len,
-            return_tensors="pt",
-        )
+        if dynamic_padding:
+            self.encodings = tokenizer(
+                texts,
+                truncation=True,
+                padding=False,
+                max_length=max_len,
+            )
+            self.pair_encodings = tokenizer(
+                pair_texts,
+                truncation=True,
+                padding=False,
+                max_length=max_len,
+            )
+        else:
+            self.encodings = tokenizer(
+                texts,
+                truncation=True,
+                padding="max_length",
+                max_length=max_len,
+                return_tensors="pt",
+            )
+            self.pair_encodings = tokenizer(
+                pair_texts,
+                truncation=True,
+                padding="max_length",
+                max_length=max_len,
+                return_tensors="pt",
+            )
         self.has_pair = torch.tensor([bool(r["has_pair"]) for r in records], dtype=torch.bool)
         self.labels = torch.tensor([LABEL2ID[str(r["sentiment"])] for r in records], dtype=torch.long)
+        self.lengths = (
+            [len(ids) for ids in self.encodings["input_ids"]] if dynamic_padding else None
+        )
 
     def __len__(self) -> int:
         return len(self.labels)
 
     def __getitem__(self, idx: int) -> dict[str, torch.Tensor]:
-        item = {k: v[idx] for k, v in self.encodings.items()}
-        for k, v in self.pair_encodings.items():
-            item[f"pair_{k}"] = v[idx]
+        if self.dynamic_padding:
+            item = {k: torch.tensor(v[idx], dtype=torch.long) for k, v in self.encodings.items()}
+            for k, v in self.pair_encodings.items():
+                item[f"pair_{k}"] = torch.tensor(v[idx], dtype=torch.long)
+        else:
+            item = {k: v[idx] for k, v in self.encodings.items()}
+            for k, v in self.pair_encodings.items():
+                item[f"pair_{k}"] = v[idx]
         item["has_pair"] = self.has_pair[idx]
         item["labels"] = self.labels[idx]
         return item
@@ -247,9 +358,52 @@ def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
         default="",
         help="Optional suffix for checkpoint/results directory (auto-derived for ablations if omitted).",
     )
+    parser.add_argument(
+        "--device",
+        choices=["auto", "cuda", "mps", "cpu"],
+        default="auto",
+        help="Training device. auto prefers cuda, then mps, then cpu.",
+    )
+    parser.add_argument(
+        "--grad-accum",
+        type=int,
+        default=1,
+        help="Gradient accumulation steps (effective batch size = batch_size * grad_accum).",
+    )
+    parser.add_argument(
+        "--grad-checkpointing",
+        action="store_true",
+        help="Enable gradient checkpointing to reduce activation memory.",
+    )
+    parser.add_argument(
+        "--dynamic-padding",
+        action="store_true",
+        help="Pad each batch dynamically to its longest sequence instead of max_len.",
+    )
+    parser.add_argument(
+        "--eval-batch-size",
+        type=int,
+        default=0,
+        help="Batch size for validation/test/triplet inference (0 = use --batch-size).",
+    )
+    parser.add_argument(
+        "--length-bucketing",
+        action="store_true",
+        help="Group similar-length training examples into batches to speed up dynamic padding.",
+    )
+    parser.add_argument(
+        "--cpu-threads",
+        type=int,
+        default=0,
+        help="Set torch CPU thread count when running on CPU (0 = torch default).",
+    )
     args = parser.parse_args(argv)
     if args.epochs < 1:
         parser.error("--epochs must be >= 1")
+    if args.grad_accum < 1:
+        parser.error("--grad-accum must be >= 1")
+    if args.eval_batch_size < 0:
+        parser.error("--eval-batch-size must be >= 0")
     if not (0.0 <= args.label_smoothing < 1.0):
         parser.error("--label-smoothing must be in [0.0, 1.0)")
     if not (0.0 <= args.warmup_ratio < 1.0):
@@ -286,11 +440,24 @@ def main() -> None:
     display_name, hf_name, out_key = resolve_out_key(args)
 
     set_seed(args.seed)
-    device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
+    if args.device == "auto":
+        if torch.cuda.is_available():
+            device = torch.device("cuda")
+        elif torch.backends.mps.is_available():
+            device = torch.device("mps")
+        else:
+            device = torch.device("cpu")
+    else:
+        device = torch.device(args.device)
     use_amp = device.type == "cuda"
+    if args.cpu_threads > 0:
+        torch.set_num_threads(args.cpu_threads)
     print(
         f"Model: {display_name} ({hf_name}) | Run: {out_key} | "
-        f"Device: {device} | AMP: {use_amp}"
+        f"Device: {device} | AMP: {use_amp} | "
+        f"batch={args.batch_size} x accum={args.grad_accum} | "
+        f"grad_checkpointing={args.grad_checkpointing} | dynamic_padding={args.dynamic_padding} | "
+        f"length_bucketing={args.length_bucketing} | threads={torch.get_num_threads()}"
     )
 
     train_df, val_df, test_df, triplets_df = load_splits_and_triplets(ROOT)
@@ -308,23 +475,69 @@ def main() -> None:
         id2label=ID2LABEL,
         label2id=LABEL2ID,
     ).to(device)
+    if args.grad_checkpointing:
+        model.gradient_checkpointing_enable(
+            gradient_checkpointing_kwargs={"use_reentrant": False}
+        )
+        if hasattr(model.config, "use_cache"):
+            model.config.use_cache = False
 
-    def make_loader(df, shuffle: bool, apply_norm: bool = False) -> DataLoader:
+    dynamic = bool(args.dynamic_padding)
+    dynamic_collate = (
+        make_dynamic_collate(tokenizer.pad_token_id if tokenizer.pad_token_id is not None else 0)
+        if dynamic
+        else None
+    )
+
+    def make_loader(
+        df,
+        shuffle: bool,
+        apply_norm: bool = False,
+        batch_size: int | None = None,
+        bucket: bool = False,
+    ) -> DataLoader:
         texts = df["text"].astype(str).tolist()
         if apply_norm:
             texts = normalize_texts(texts)
+        bs = batch_size or args.batch_size
         ds = SentimentDataset(
             texts,
             [LABEL2ID[s] for s in df["sentiment"].astype(str)],
             tokenizer,
             args.max_len,
+            dynamic_padding=dynamic,
         )
-        return DataLoader(ds, batch_size=args.batch_size, shuffle=shuffle)
+        if bucket and dynamic and ds.lengths is not None:
+            sampler = BucketedBatchSampler(ds.lengths, bs, seed=args.seed)
+            return DataLoader(ds, batch_sampler=sampler, collate_fn=dynamic_collate)
+        return DataLoader(
+            ds,
+            batch_size=bs,
+            shuffle=shuffle,
+            collate_fn=dynamic_collate,
+        )
 
     if use_consistency:
         train_records = build_consistency_training_records(train_df, seed=args.seed)
-        train_ds: Dataset = ConsistencySentimentDataset(train_records, tokenizer, args.max_len)
-        train_loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True)
+        train_ds: Dataset = ConsistencySentimentDataset(
+            train_records, tokenizer, args.max_len, dynamic_padding=dynamic
+        )
+        if args.length_bucketing and dynamic and train_ds.lengths is not None:
+            train_sampler = BucketedBatchSampler(
+                train_ds.lengths, args.batch_size, seed=args.seed
+            )
+            train_loader = DataLoader(
+                train_ds,
+                batch_sampler=train_sampler,
+                collate_fn=dynamic_collate,
+            )
+        else:
+            train_loader = DataLoader(
+                train_ds,
+                batch_size=args.batch_size,
+                shuffle=True,
+                collate_fn=dynamic_collate,
+            )
         print(
             f"Consistency mode enabled (lambda={args.consistency_lambda}): "
             f"{clean_nepsee_count} clean nepsee (dev, rom) pairs + "
@@ -334,20 +547,31 @@ def main() -> None:
         aug_train_df = build_translit_augmented_train_df(
             train_df, seed=args.seed, num_variants=args.translit_variants
         )
-        train_loader = make_loader(aug_train_df, shuffle=True, apply_norm=False)
+        train_loader = make_loader(
+            aug_train_df, shuffle=True, apply_norm=False, bucket=args.length_bucketing
+        )
         print(
             f"Transliteration aug enabled (variants={args.translit_variants}): "
             f"train size {len(train_df)} -> {len(aug_train_df)}."
         )
     else:
-        train_loader = make_loader(train_df, shuffle=True, apply_norm=False)
+        train_loader = make_loader(
+            train_df, shuffle=True, apply_norm=False, bucket=args.length_bucketing
+        )
 
-    val_loader = make_loader(val_df, shuffle=False, apply_norm=args.normalize)
-    test_loader = make_loader(test_df, shuffle=False, apply_norm=args.normalize)
-    trip_loader = make_loader(triplets_df, shuffle=False, apply_norm=args.normalize)
+    eval_bs = args.eval_batch_size or args.batch_size
+    val_loader = make_loader(val_df, shuffle=False, apply_norm=args.normalize, batch_size=eval_bs)
+    test_loader = make_loader(test_df, shuffle=False, apply_norm=args.normalize, batch_size=eval_bs)
+    trip_loader = make_loader(triplets_df, shuffle=False, apply_norm=args.normalize, batch_size=eval_bs)
 
-    optimizer = torch.optim.AdamW(model.parameters(), lr=args.lr, weight_decay=0.01)
-    total_steps = len(train_loader) * args.epochs
+    optimizer = torch.optim.AdamW(
+        model.parameters(),
+        lr=args.lr,
+        weight_decay=0.01,
+        fused=True,
+    )
+    steps_per_epoch = math.ceil(len(train_loader) / args.grad_accum)
+    total_steps = steps_per_epoch * args.epochs
     scheduler = build_scheduler(
         optimizer,
         args.scheduler,
@@ -355,6 +579,7 @@ def main() -> None:
         num_training_steps=total_steps,
     )
     scaler = torch.amp.GradScaler("cuda", enabled=use_amp)
+    mps_device = device.type == "mps"
 
     ckpt_dir = ROOT / f"checkpoints/{out_key}"
     ckpt_dir.mkdir(parents=True, exist_ok=True)
@@ -366,8 +591,10 @@ def main() -> None:
     for epoch in range(1, args.epochs + 1):
         model.train()
         total_loss = 0.0
-        for batch in tqdm(train_loader, desc=f"Epoch {epoch}/{args.epochs}", leave=False):
-            optimizer.zero_grad()
+        optimizer.zero_grad(set_to_none=True)
+        for step, batch in enumerate(
+            tqdm(train_loader, desc=f"Epoch {epoch}/{args.epochs}", leave=False)
+        ):
             if use_consistency:
                 has_pair_cpu = batch["has_pair"]
                 pair_mask = has_pair_cpu.to(device)
@@ -418,18 +645,34 @@ def main() -> None:
                     )
                 batch_size_cur = labels.size(0)
 
-            scaler.scale(loss).backward()
-            scaler.unscale_(optimizer)
-            torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-            scaler.step(optimizer)
-            scaler.update()
-            scheduler.step()
-            total_loss += float(loss.item()) * batch_size_cur
+            total_loss += float(loss.detach().item()) * batch_size_cur
+            (loss / args.grad_accum).backward()
+            is_last = step + 1 == len(train_loader)
+            if (step + 1) % args.grad_accum == 0 or is_last:
+                scaler.unscale_(optimizer)
+                torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
+                scaler.step(optimizer)
+                scaler.update()
+                scheduler.step()
+                optimizer.zero_grad(set_to_none=True)
+            del loss
+            batch = inputs = inputs_1 = inputs_2 = logits = logits_1 = logits_2 = None
+            labels = pair_mask = has_pair_cpu = ce_1 = ce_2 = js = None
+            if mps_device:
+                torch.mps.empty_cache()
 
+        if mps_device:
+            torch.mps.empty_cache()
         val_preds = predict_loader(model, val_loader, device, use_amp)
         val_f1 = evaluate_split(val_df, val_preds)["macro_f1"]
         avg_train_loss = total_loss / len(train_loader.dataset)
-        print(f"Epoch {epoch:02d} | train_loss={avg_train_loss:.4f} | val_macro_f1={val_f1:.4f}")
+        print(
+            f"Epoch {epoch:02d} | train_loss={avg_train_loss:.4f} | val_macro_f1={val_f1:.4f} "
+            f"| elapsed={time.time() - t0:.1f}s",
+            flush=True,
+        )
+        if mps_device:
+            torch.mps.empty_cache()
 
         if val_f1 > best_val_f1:
             best_val_f1 = val_f1
@@ -467,6 +710,13 @@ def main() -> None:
         "clean_nepsee_pairs": clean_nepsee_count if (args.translit_aug or use_consistency) else 0,
         "device": str(device),
         "amp": use_amp,
+        "grad_accum": args.grad_accum,
+        "effective_batch_size": args.batch_size * args.grad_accum,
+        "grad_checkpointing": bool(args.grad_checkpointing),
+        "dynamic_padding": bool(args.dynamic_padding),
+        "length_bucketing": bool(args.length_bucketing),
+        "eval_batch_size": eval_bs,
+        "cpu_threads": args.cpu_threads,
         "train_seconds": round(time.time() - t0, 2),
     }
     metrics = save_model_outputs(

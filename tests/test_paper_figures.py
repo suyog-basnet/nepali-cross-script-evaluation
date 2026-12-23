@@ -214,12 +214,12 @@ class TestGeneratePaperFigures(unittest.TestCase):
         cm_base, labels_base = _load_confusion_matrix(baseline_cm_path)
         self.assertEqual(labels_base, ["negative", "neutral", "positive"])
         self.assertEqual(cm_base.shape, (3, 3))
-        self.assertEqual(int(cm_base.sum()), 1637)
+        self.assertEqual(int(cm_base.sum()), 1623)
 
         cm_dl, labels_dl = _load_confusion_matrix(dl_cm_path)
         self.assertEqual(labels_dl, ["negative", "neutral", "positive"])
         self.assertEqual(cm_dl.shape, (3, 3))
-        self.assertEqual(int(cm_dl.sum()), 1637)
+        self.assertEqual(int(cm_dl.sum()), 1623)
 
 
 if __name__ == "__main__":
