@@ -646,7 +646,7 @@ def main() -> None:
                 batch_size_cur = labels.size(0)
 
             total_loss += float(loss.detach().item()) * batch_size_cur
-            (loss / args.grad_accum).backward()
+            scaler.scale(loss / args.grad_accum).backward()
             is_last = step + 1 == len(train_loader)
             if (step + 1) % args.grad_accum == 0 or is_last:
                 scaler.unscale_(optimizer)

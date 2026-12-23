@@ -12,8 +12,8 @@ MuRIL,merged_code_mixed_12072,devanagari,डा. लाई कहाँ भे�
 MuRIL,merged_code_mixed_12072,romanized,dr lai kaha bhetna sakinchha ta,neutral,neutral
 MuRIL,merged_code_mixed_12072,code_mixed,Dr. lai kaha meet garna sakinchha ta?,neutral,neutral
 MuRIL,merged_code_mixed_12652,devanagari,एउटा काम पनि भ्रष्टाचार बिना हुँदैन यो देशमा। अचम्म लाग्छ,negative,negative
-MuRIL,merged_code_mixed_12652,romanized,euta kaam pani bhrastachar bina hudaina yo desh ma. achamma lagchha,negative,negative
-MuRIL,merged_code_mixed_12652,code_mixed,euta kaam pani corruption bina hundaina yo desh ma. achamma lagxa,negative,negative
+MuRIL,merged_code_mixed_12652,romanized,euta kaam pani bhrastachar bina hudaina yo desh ma. achamma lagchha,negative,positive
+MuRIL,merged_code_mixed_12652,code_mixed,euta kaam pani corruption bina hundaina yo desh ma. achamma lagxa,negative,positive
 MuRIL,merged_code_mixed_12832,devanagari,प्रभात सर तपाईंको नम्बर पाउन सक्छु कि ??,neutral,neutral
 MuRIL,merged_code_mixed_12832,romanized,prabhat sir tapain ko number pauna sakxu ki ??,neutral,neutral
 MuRIL,merged_code_mixed_12832,code_mixed,"Prabhat sir, tapai ko contact number paauna sakchhu ki ??",neutral,neutral
@@ -54,17 +54,17 @@ MuRIL,merged_code_mixed_22574,devanagari,यो देशमा कानुन 
 MuRIL,merged_code_mixed_22574,romanized,yo desh ma kanun pani chha ra garib ko lagi...? bhedbhav dherai thulo chha....,negative,negative
 MuRIL,merged_code_mixed_22574,code_mixed,yo desh ma kanun pani xa ra garib ko laghi...? discrimination is huge ....,negative,negative
 MuRIL,merged_code_mixed_23312,devanagari,"मन छ बुलेट चढ्ने, पैसा भने साइकल किन्न पनि छैन मेरो खप्पर।",negative,negative
-MuRIL,merged_code_mixed_23312,romanized,"man chha bullet chadne, paisa bhane cycle kinna pani chhaina mero khappar.",negative,negative
-MuRIL,merged_code_mixed_23312,code_mixed,"man chha Bullet chadne, paisa chai cycle kinna pani chhaina mero luck.",negative,negative
+MuRIL,merged_code_mixed_23312,romanized,"man chha bullet chadne, paisa bhane cycle kinna pani chhaina mero khappar.",negative,positive
+MuRIL,merged_code_mixed_23312,code_mixed,"man chha Bullet chadne, paisa chai cycle kinna pani chhaina mero luck.",negative,neutral
 MuRIL,merged_code_mixed_23436,devanagari,माता जी को घर कुन ठाउँ हो काठमाडौंमा,neutral,neutral
 MuRIL,merged_code_mixed_23436,romanized,mata g ko ghar kun thau ho ktm ma,neutral,neutral
 MuRIL,merged_code_mixed_23436,code_mixed,Mata ji ko house kun place ho KTM ma?,neutral,neutral
 MuRIL,merged_code_mixed_23753,devanagari,त्यसको पूरै परिवारको फोटो हालिदिनुस् न दाइ,neutral,neutral
-MuRIL,merged_code_mixed_23753,romanized,tesko purai paribar ko tasbir halidinus na dai,neutral,negative
+MuRIL,merged_code_mixed_23753,romanized,tesko purai paribar ko tasbir halidinus na dai,neutral,neutral
 MuRIL,merged_code_mixed_23753,code_mixed,Tesko whole family ko photo post garnu na dai,neutral,neutral
 MuRIL,merged_code_mixed_23781,devanagari,अस्बिना र दिपेन्द्रको पहिलो अन्तर्वार्ता किन हटाइयो ?,neutral,neutral
 MuRIL,merged_code_mixed_23781,romanized,Asbina ra Dipendra ko pahilo antarbarta hataieko chha kina ?,neutral,neutral
-MuRIL,merged_code_mixed_23781,code_mixed,asbina and dipendra first interview is deleted why ?,neutral,neutral
+MuRIL,merged_code_mixed_23781,code_mixed,asbina and dipendra first interview is deleted why ?,neutral,negative
 MuRIL,merged_code_mixed_24802,devanagari,"नाटक हो, मनिष भाइ यसको कुरा विश्वास नगर्नू।",negative,negative
 MuRIL,merged_code_mixed_24802,romanized,"natak ho, manish bhai yesko kura biswas nagarnu.",negative,negative
 MuRIL,merged_code_mixed_24802,code_mixed,"It's all natak, Manish bhai yesko kura biswas nagarnu.",negative,negative
@@ -78,7 +78,7 @@ MuRIL,merged_code_mixed_25859,devanagari,टिकटक आइडी के छ
 MuRIL,merged_code_mixed_25859,romanized,tik tok id k x didi ko,neutral,neutral
 MuRIL,merged_code_mixed_25859,code_mixed,Didi ko TikTok ID k ho?,neutral,neutral
 MuRIL,merged_code_mixed_26471,devanagari,ब्याकग्राउन्ड म्युजिक चाहिँ बन्द गर्नै पर्छ। यो रिस उठाउने छ र अन्तर्वार्तामा बाधा पुर्‍याइरहेको छ।,negative,negative
-MuRIL,merged_code_mixed_26471,romanized,background music chai banda garnai parchha. yo ris uthaune chha ra antarbartama badha puryairaheko chha.,negative,positive
+MuRIL,merged_code_mixed_26471,romanized,background music chai banda garnai parchha. yo ris uthaune chha ra antarbartama badha puryairaheko chha.,negative,negative
 MuRIL,merged_code_mixed_26471,code_mixed,background music chai banda garnai parxa. it's annoying and disturbing the interview,negative,negative
 MuRIL,merged_code_mixed_27240,devanagari,लाइभ परफर्मेन्स भनेर सबैलाई ट्र्याकमा गाउन लगाउने ? बकवास,negative,negative
 MuRIL,merged_code_mixed_27240,romanized,live gayan bhanera sabailai track ma gauna laune ? bakwas,negative,neutral
@@ -101,14 +101,14 @@ MuRIL,merged_nepsee_1542058496199659521:2,code_mixed,Krishipradhan country kursi
 MuRIL,merged_nepsee_1570582295572283393:0,devanagari,डेङ्गु संक्रमितहरुका लागि २४ घण्टे हटलाइन सुरु ।,neutral,neutral
 MuRIL,merged_nepsee_1570582295572283393:0,romanized,Dengu sankramitharuka lagi 24 ghante hotline suru.,neutral,neutral
 MuRIL,merged_nepsee_1570582295572283393:0,code_mixed,Dengue sankramit haruka lagi 24-hour hotline start.,neutral,neutral
-MuRIL,merged_nepsee_1621707463711154176:2,devanagari,कसरी दुर्घटना भयो दाई सुनेर देखेर अत्यन्तै दुःख लाग्यो।,negative,neutral
+MuRIL,merged_nepsee_1621707463711154176:2,devanagari,कसरी दुर्घटना भयो दाई सुनेर देखेर अत्यन्तै दुःख लाग्यो।,negative,negative
 MuRIL,merged_nepsee_1621707463711154176:2,romanized,"Kasari durghatana bhayo dai, sunera herera atyantai dukha lagyo.",negative,neutral
 MuRIL,merged_nepsee_1621707463711154176:2,code_mixed,"Kasari accident bhayo dai, sunera herera ekdam sad lagyo.",negative,neutral
 MuRIL,merged_nepsee_1622099336107630592:1,devanagari,त्यस लगत्तै पार्टी कार्यालय बाट आज म विषेश पत्रकार सम्मेलन गर्दैछु।,neutral,neutral
 MuRIL,merged_nepsee_1622099336107630592:1,romanized,Tyas lagattai party karyalaya bata aaja ma bishesh patrakar sammelan gardaichhu.,neutral,neutral
 MuRIL,merged_nepsee_1622099336107630592:1,code_mixed,Tyas lagattai party office bata aaja ma special press conference gardaichhu.,neutral,neutral
 MuRIL,merged_nepsee_1634027861144387585:1,devanagari,धन्यवाद दिपु र सबै टिमलाई।,positive,positive
-MuRIL,merged_nepsee_1634027861144387585:1,romanized,Dhanyabad Dipu ra sabai teamlai.,positive,positive
+MuRIL,merged_nepsee_1634027861144387585:1,romanized,Dhanyabad Dipu ra sabai teamlai.,positive,neutral
 MuRIL,merged_nepsee_1634027861144387585:1,code_mixed,Thank you Dipu ra sabai team lai.,positive,positive
 MuRIL,merged_nepsee_1649945108337532930:5,devanagari,अक्षय तृतीया पर्वको सबैमा हार्दिक शुभकामना,positive,positive
 MuRIL,merged_nepsee_1649945108337532930:5,romanized,Akshaya Tritiya parbako sabaima hardik shubhakamana.,positive,positive
@@ -119,8 +119,8 @@ MuRIL,merged_nepsee_1657246619669270528:1,code_mixed,Yo facility use gare bapat 
 MuRIL,merged_nepsee_1674439304377171969:3,devanagari,यद्यपी नेपालमा यो सिद्धान्त प्रभावकारी प्रयोग भएको छैन।,negative,negative
 MuRIL,merged_nepsee_1674439304377171969:3,romanized,Yadyapi Nepalma yo siddhanta prabhavkari tarikale prayog bhayeko chhaina.,negative,negative
 MuRIL,merged_nepsee_1674439304377171969:3,code_mixed,Though Nepal ma yo principle effectively apply bhayeko chhaina.,negative,negative
-MuRIL,merged_nepsee_1676981139624562688:1,devanagari,दिल्लीको आदेश मान्ने सांसदको बहुमत रहेछ सरकारमा ।,negative,neutral
-MuRIL,merged_nepsee_1676981139624562688:1,romanized,Dillyko adesh manne sansadko bahumat rahechha sarkarma.,negative,neutral
+MuRIL,merged_nepsee_1676981139624562688:1,devanagari,दिल्लीको आदेश मान्ने सांसदको बहुमत रहेछ सरकारमा ।,negative,positive
+MuRIL,merged_nepsee_1676981139624562688:1,romanized,Dillyko adesh manne sansadko bahumat rahechha sarkarma.,negative,positive
 MuRIL,merged_nepsee_1676981139624562688:1,code_mixed,Delhi ko order manne MP haruko majority rahechha government ma.,negative,neutral
 MuRIL,merged_nepsee_1678795612278644738:0,devanagari,आज सोलुखुम्बुमा भएको मनाङ एयरको हेलिकप्टर दुर्घटनाले अत्यन्त स्तब्ध बनाएको छ।दुर्घटनामा दिवङ्गत हुनु भएका क्याप्टेन शिवि गुरुङ र विदेशी पाहुनाहरूप्रति हार्दिक श्रद्धाञ्जली व्यक्त गर्दै शोक सन्तप्त परिवारजनप्रति समवेदना प्रकट गर्दछु।,negative,negative
 MuRIL,merged_nepsee_1678795612278644738:0,romanized,Aaja Solukhumbuma bhayeko Manang Airko helicopter durghatanale atyanta stabdha banayeko chha. Durghatanama diwangat hunubhayeka captain Shivi Gurung ra bideshi paahunaharuprati hardik shraddhanjali byakta gardai shok santapta pariwarjanprati samabedana prakat garchhu.,negative,negative
@@ -135,8 +135,8 @@ MuRIL,merged_nepsee_1829788160387399758:1,devanagari,तपाईँको य�
 MuRIL,merged_nepsee_1829788160387399758:1,romanized,Tapaiko yo uplabdhima hami sabai gaurabanvit chhau.,positive,positive
 MuRIL,merged_nepsee_1829788160387399758:1,code_mixed,Tapai ko yo achievement ma hami sabai proud chhau.,positive,positive
 MuRIL,merged_nepsee_1839126925518024815:1,devanagari,यो पुलले नेपालको भूगोल मात्र होइन भावनालाइ पनि जोडेको छ ।,positive,positive
-MuRIL,merged_nepsee_1839126925518024815:1,romanized,Yo pulle Nepalko bhugol matra hoina bhawanalai pani jodeko chha.,positive,neutral
-MuRIL,merged_nepsee_1839126925518024815:1,code_mixed,Yo bridge le Nepal ko geography matra haina emotions lai pani connect gareko chha.,positive,neutral
+MuRIL,merged_nepsee_1839126925518024815:1,romanized,Yo pulle Nepalko bhugol matra hoina bhawanalai pani jodeko chha.,positive,positive
+MuRIL,merged_nepsee_1839126925518024815:1,code_mixed,Yo bridge le Nepal ko geography matra haina emotions lai pani connect gareko chha.,positive,positive
 MuRIL,merged_nepsee_1844952124498772096:1,devanagari,आपसी सहयोगको भावना अझै प्रगाढ बनोस्।,positive,positive
 MuRIL,merged_nepsee_1844952124498772096:1,romanized,Aapasi sahayogko bhawana ajhai pragadh banos.,positive,positive
 MuRIL,merged_nepsee_1844952124498772096:1,code_mixed,Mutual cooperation ko spirit ajhai strong banos.,positive,positive
@@ -152,13 +152,13 @@ MuRIL,merged_nepsee_1886791612493390205:2,code_mixed,Film ko review ta garna aau
 MuRIL,merged_nepsee_1894021990140248130:0,devanagari,प्यूठानको विश्वास र साथले अझ बढी जिम्मेवारीको महसुस गराएको छ।,positive,positive
 MuRIL,merged_nepsee_1894021990140248130:0,romanized,Pyuthanko biswas ra sathle ajha badhi jimmewariko mahasus garaeko chha.,positive,positive
 MuRIL,merged_nepsee_1894021990140248130:0,code_mixed,Pyuthan ko trust ra sath le ajhai responsibility ko mahasus garaeko chha.,positive,positive
-MuRIL,merged_nepsee_1898195529768878427:0,devanagari,मार्च ८ अन्तर्राष्ट्रिय महिला दिवस।,neutral,neutral
+MuRIL,merged_nepsee_1898195529768878427:0,devanagari,मार्च ८ अन्तर्राष्ट्रिय महिला दिवस।,neutral,positive
 MuRIL,merged_nepsee_1898195529768878427:0,romanized,March 8 antarrastriya mahila diwas.,neutral,neutral
 MuRIL,merged_nepsee_1898195529768878427:0,code_mixed,March 8 Antarrastriya Women's Day.,neutral,neutral
 MuRIL,merged_nepsee_1944367632049737815:0,devanagari,थाइल्याण्डको नेतृत्वसँगको अन्तरक्रिया फलदायी रह्यो।,positive,positive
 MuRIL,merged_nepsee_1944367632049737815:0,romanized,Thailand ko netritwasangako antarkriya phaladayi rahyo.,positive,neutral
 MuRIL,merged_nepsee_1944367632049737815:0,code_mixed,Thailand ko leadership sangako interaction fruitful rahyo.,positive,positive
-MuRIL,merged_nepsee_1958014581076295912:0,devanagari,श्रद्धेय प्रदीप गिरि दाइ एउटा त्यस्तो पुस्तक हुनुहुन्थ्यो जसलाई कहिल्यै पढेर सकिँदैन।,positive,neutral
+MuRIL,merged_nepsee_1958014581076295912:0,devanagari,श्रद्धेय प्रदीप गिरि दाइ एउटा त्यस्तो पुस्तक हुनुहुन्थ्यो जसलाई कहिल्यै पढेर सकिँदैन।,positive,positive
 MuRIL,merged_nepsee_1958014581076295912:0,romanized,Shraddheya Pradip Giri dai euta tyasto pustak hunuhunthyo jaslai kahilyai padhera sakindaina.,positive,neutral
 MuRIL,merged_nepsee_1958014581076295912:0,code_mixed,Shraddheya Pradip Giri dai euta tyasto book hunuhunthyo jaslai kahile pani padhera sakindaina.,positive,neutral
 MuRIL,merged_nepsee_1963574765656113401:0,devanagari,सामाजिक सञ्जालको विषयमा सरकारले जुन निर्णय गरेको छ त्यो गलत छ।,negative,negative
@@ -172,7 +172,7 @@ MuRIL,merged_nepsee_1987752326489366613:1,romanized,Nirwachan Aayogko website ma
 MuRIL,merged_nepsee_1987752326489366613:1,code_mixed,Election Commission ko website ma gayera wa register garisakeka friends haru bata information liyera banaunuhola.,neutral,neutral
 MuRIL,merged_nepsee_1991343219624538389:0,devanagari,हिजो सिमरामा जे घटना भयो अत्यन्तै दुःखद घटना भयो।,negative,negative
 MuRIL,merged_nepsee_1991343219624538389:0,romanized,Hijo Simrama je ghatana bhayo atyantai dukhad ghatana bhayo.,negative,negative
-MuRIL,merged_nepsee_1991343219624538389:0,code_mixed,"Hijo Simra ma je incident bhayo, it was a very sad incident.",negative,negative
+MuRIL,merged_nepsee_1991343219624538389:0,code_mixed,"Hijo Simra ma je incident bhayo, it was a very sad incident.",negative,neutral
 MuRIL,merged_nepsee_2019441583104372930:0,devanagari,बैतडीको पुर्चौडीबाट जन्ती बोकेर बझाङतर्फ जाँदै गरेको बस दुर्घटनामा परेको खबरले दुखि भएको छु।,negative,negative
 MuRIL,merged_nepsee_2019441583104372930:0,romanized,Baitadiko Purchaudibata janti bokera Bajhangtarpha jaandai gareko bas durghatanama pareko khabarle dukhi bhayeko chhu.,negative,negative
 MuRIL,merged_nepsee_2019441583104372930:0,code_mixed,Baitadiko Purchaudibata janti bokera Bajhang tira jaandai gareko bus accident ma pareko newsle sad bhayeko chhu.,negative,negative
