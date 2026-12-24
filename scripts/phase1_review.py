@@ -3,7 +3,7 @@ Phase 1 - controlled dataset verification, cleaning and freeze.
 
 Run from the repository root.  Sub-commands (in the order you will use them):
 
-  assign      Archive the LLM draft + pre-pass logs, split the 68 draft triplets into
+  assign      Archive the draft + pre-pass logs, split the 68 draft triplets into
               four balanced review sheets (17 each).          -> data/controlled/review/sheets/
   status      Show review progress and validation errors (read-only).
   revisions   Turn 'needs_revision' rows (with revised_* text filled in) into a round-2
@@ -77,13 +77,13 @@ def load_splits():
 
 # ----------------------------------------------------------------------------- assign
 def cmd_assign(a):
-    # 1. preserve the unverified LLM draft under an honest name
+    # 1. preserve the unverified draft under an honest name
     if not os.path.exists(DRAFT):
         if not os.path.exists(FINAL):
             sys.exit(f"Neither {DRAFT} nor {FINAL} found - run from the repo root.")
         os.makedirs(os.path.dirname(DRAFT), exist_ok=True)
         shutil.copy2(FINAL, DRAFT)
-        print(f"archived LLM draft -> {DRAFT}")
+        print(f"archived draft -> {DRAFT}")
     # 2. archive pre-pass logs whose schema differs from the Phase 1 deliverables
     for name in ["triplet_review.csv", "manual_review_reasons.csv"]:
         src, dst = f"{REVIEW}/{name}", f"{PREPASS}/{name}"

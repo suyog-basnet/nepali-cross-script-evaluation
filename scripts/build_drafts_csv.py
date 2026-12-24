@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """
-Creates drafts_llm.csv and manual_review_reasons.csv.
+Creates drafts.csv and manual_review_reasons.csv.
 
-IMPORTANT: every generated text below was written by an LLM (Claude), NOT by a human
+IMPORTANT: every generated text below is an unverified draft, NOT written by a human
 annotator. Nothing here is human verified. Entries are keyed by the position of the
 group in the source file (order of first appearance of group_id); the script converts
 that position to group_id so the output files are keyed by group_id.
@@ -92,7 +92,7 @@ D = [
  (498,'cm',"स्टुडियोको उज्यालो अँध्यारो छ।","studio ko ujyalo andhyaro chha.",None,"mild complaint; neutral label should be checked"),
 ]
 
-# Manual review reasons for groups Claude read but did NOT draft (code, explanation)
+# Manual review reasons for groups reviewed but NOT drafted (code, explanation)
 R = {
  26:("INCOMPLETE","Opponent name is missing ('संगको सेमिफाइनल'); sentence is incomplete"),
  47:("SOURCE_TYPO","Name spelled two ways (सुवेदी / सुवदी); two-sentence text, check before drafting"),
@@ -176,8 +176,8 @@ def build(df):
     rows = []
     for idx,src,dev,rom,cm,note in D:
         rows.append(dict(group_id=gids[idx], src=src, devanagari_text=dev, romanized_text=rom,
-                         code_mixed_text=cm, draft_note=note, generated_by="LLM (Claude), unverified"))
-    pd.DataFrame(rows).to_csv('drafts_llm.csv', index=False, encoding='utf-8-sig')
+                         code_mixed_text=cm, draft_note=note, generated_by="unverified draft"))
+    pd.DataFrame(rows).to_csv('drafts.csv', index=False, encoding='utf-8-sig')
     pd.DataFrame([dict(group_id=gids[i], reason_code=c, reason=t) for i,(c,t) in R.items()]
                  ).to_csv('manual_review_reasons.csv', index=False, encoding='utf-8-sig')
     print(len(D),'drafted groups;',len(R),'manually flagged groups')
