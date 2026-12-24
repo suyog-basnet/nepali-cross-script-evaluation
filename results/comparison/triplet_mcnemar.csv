@@ -1,21 +1,157 @@
 model_a,model_b,metric,only_a,only_b,p_value,p_holm
 TF-IDF + LogReg,TF-IDF + SVM,consistent,1,1,1.0,1.0
 TF-IDF + LogReg,TF-IDF + SVM,consistent_correct,1,1,1.0,1.0
-TF-IDF + LogReg,BiLSTM,consistent,17,9,0.16863754391670227,0.969769299030304
-TF-IDF + LogReg,BiLSTM,consistent_correct,16,5,0.02660369873046875,0.1536865234375
+TF-IDF + LogReg,BiLSTM,consistent,17,9,0.16863754391670227,1.0
+TF-IDF + LogReg,BiLSTM,consistent_correct,16,5,0.02660369873046875,1.0
+TF-IDF + LogReg,BiLSTM-BPE,consistent,20,10,0.09873714670538902,1.0
+TF-IDF + LogReg,BiLSTM-BPE,consistent_correct,19,6,0.01463329792022705,0.6292318105697632
 TF-IDF + LogReg,XLM-R,consistent,13,13,1.0,1.0
 TF-IDF + LogReg,XLM-R,consistent_correct,9,14,0.4048728942871094,1.0
-TF-IDF + LogReg,MuRIL,consistent,8,17,0.10775214433670044,0.969769299030304
-TF-IDF + LogReg,MuRIL,consistent_correct,4,15,0.0192108154296875,0.1536865234375
-TF-IDF + SVM,BiLSTM,consistent,16,8,0.15158963203430176,0.969769299030304
-TF-IDF + SVM,BiLSTM,consistent_correct,15,4,0.0192108154296875,0.1536865234375
+TF-IDF + LogReg,XLM-R + Translit,consistent,8,20,0.03569813817739487,1.0
+TF-IDF + LogReg,XLM-R + Translit,consistent_correct,4,18,0.004343509674072266,0.20904541015625
+TF-IDF + LogReg,XLM-R + Consistency (L1),consistent,7,15,0.13380050659179688,1.0
+TF-IDF + LogReg,XLM-R + Consistency (L1),consistent_correct,2,14,0.004180908203125,0.20904541015625
+TF-IDF + LogReg,MuRIL,consistent,8,17,0.10775214433670044,1.0
+TF-IDF + LogReg,MuRIL,consistent_correct,4,15,0.0192108154296875,0.806854248046875
+TF-IDF + LogReg,MuRIL + Translit,consistent,5,18,0.010622024536132812,0.5629673004150391
+TF-IDF + LogReg,MuRIL + Translit,consistent_correct,2,17,0.000728607177734375,0.040802001953125
+TF-IDF + LogReg,MuRIL + Consistency (L1),consistent,6,20,0.009355306625366211,0.533252477645874
+TF-IDF + LogReg,MuRIL + Consistency (L1),consistent_correct,2,18,0.0004024505615234375,0.023342132568359375
+TF-IDF + LogReg,MuRIL + Translit (Tuned),consistent,7,20,0.0191572904586792,0.9195499420166016
+TF-IDF + LogReg,MuRIL + Translit (Tuned),consistent_correct,3,18,0.0014896392822265625,0.07746124267578125
+TF-IDF + LogReg,Ensemble (Neural),consistent,4,21,0.0009105205535888672,0.060094356536865234
+TF-IDF + LogReg,Ensemble (Neural),consistent_correct,1,19,4.00543212890625e-05,0.0025634765625
+TF-IDF + LogReg,Ensemble (Tier 2 All),consistent,5,22,0.0015137195587158203,0.09385061264038086
+TF-IDF + LogReg,Ensemble (Tier 2 All),consistent_correct,1,19,4.00543212890625e-05,0.0025634765625
+TF-IDF + SVM,BiLSTM,consistent,16,8,0.15158963203430176,1.0
+TF-IDF + SVM,BiLSTM,consistent_correct,15,4,0.0192108154296875,0.806854248046875
+TF-IDF + SVM,BiLSTM-BPE,consistent,19,9,0.08715855330228806,1.0
+TF-IDF + SVM,BiLSTM-BPE,consistent_correct,18,5,0.010622024536132812,0.46736907958984375
 TF-IDF + SVM,XLM-R,consistent,13,13,1.0,1.0
 TF-IDF + SVM,XLM-R,consistent_correct,9,14,0.4048728942871094,1.0
-TF-IDF + SVM,MuRIL,consistent,8,17,0.10775214433670044,0.969769299030304
-TF-IDF + SVM,MuRIL,consistent_correct,4,15,0.0192108154296875,0.1536865234375
-BiLSTM,XLM-R,consistent,9,17,0.16863754391670227,0.969769299030304
-BiLSTM,XLM-R,consistent_correct,3,19,0.0008554458618164062,0.007699012756347656
-BiLSTM,MuRIL,consistent,11,28,0.009475304279476404,0.09475304279476404
-BiLSTM,MuRIL,consistent_correct,6,28,0.00019512558355927467,0.0019512558355927467
-XLM-R,MuRIL,consistent,8,17,0.10775214433670044,0.969769299030304
+TF-IDF + SVM,XLM-R + Translit,consistent,8,20,0.03569813817739487,1.0
+TF-IDF + SVM,XLM-R + Translit,consistent_correct,4,18,0.004343509674072266,0.20904541015625
+TF-IDF + SVM,XLM-R + Consistency (L1),consistent,7,15,0.13380050659179688,1.0
+TF-IDF + SVM,XLM-R + Consistency (L1),consistent_correct,2,14,0.004180908203125,0.20904541015625
+TF-IDF + SVM,MuRIL,consistent,8,17,0.10775214433670044,1.0
+TF-IDF + SVM,MuRIL,consistent_correct,4,15,0.0192108154296875,0.806854248046875
+TF-IDF + SVM,MuRIL + Translit,consistent,5,18,0.010622024536132812,0.5629673004150391
+TF-IDF + SVM,MuRIL + Translit,consistent_correct,2,17,0.000728607177734375,0.040802001953125
+TF-IDF + SVM,MuRIL + Consistency (L1),consistent,6,20,0.009355306625366211,0.533252477645874
+TF-IDF + SVM,MuRIL + Consistency (L1),consistent_correct,2,18,0.0004024505615234375,0.023342132568359375
+TF-IDF + SVM,MuRIL + Translit (Tuned),consistent,7,20,0.0191572904586792,0.9195499420166016
+TF-IDF + SVM,MuRIL + Translit (Tuned),consistent_correct,3,18,0.0014896392822265625,0.07746124267578125
+TF-IDF + SVM,Ensemble (Neural),consistent,4,21,0.0009105205535888672,0.060094356536865234
+TF-IDF + SVM,Ensemble (Neural),consistent_correct,1,19,4.00543212890625e-05,0.0025634765625
+TF-IDF + SVM,Ensemble (Tier 2 All),consistent,5,22,0.0015137195587158203,0.09385061264038086
+TF-IDF + SVM,Ensemble (Tier 2 All),consistent_correct,1,19,4.00543212890625e-05,0.0025634765625
+BiLSTM,BiLSTM-BPE,consistent,13,11,0.8388197422027588,1.0
+BiLSTM,BiLSTM-BPE,consistent_correct,9,7,0.803619384765625,1.0
+BiLSTM,XLM-R,consistent,9,17,0.16863754391670227,1.0
+BiLSTM,XLM-R,consistent_correct,3,19,0.0008554458618164062,0.04619407653808594
+BiLSTM,XLM-R + Translit,consistent,5,25,0.00032491423189640045,0.022360379341989756
+BiLSTM,XLM-R + Translit,consistent_correct,0,25,5.960464477539063e-08,4.410743713378906e-06
+BiLSTM,XLM-R + Consistency (L1),consistent,6,22,0.0037191659212112427,0.21571162343025208
+BiLSTM,XLM-R + Consistency (L1),consistent_correct,1,24,1.5497207641601562e-06,0.00010693073272705078
+BiLSTM,MuRIL,consistent,11,28,0.009475304279476404,0.533252477645874
+BiLSTM,MuRIL,consistent_correct,6,28,0.00019512558355927467,0.011512409429997206
+BiLSTM,MuRIL + Translit,consistent,6,27,0.0003240634687244892,0.022360379341989756
+BiLSTM,MuRIL + Translit,consistent_correct,2,28,8.67992639541626e-07,6.075948476791382e-05
+BiLSTM,MuRIL + Consistency (L1),consistent,6,28,0.00019512558355927467,0.014049042016267776
+BiLSTM,MuRIL + Consistency (L1),consistent_correct,1,28,1.1175870895385742e-07,8.158385753631592e-06
+BiLSTM,MuRIL + Translit (Tuned),consistent,6,27,0.0003240634687244892,0.022360379341989756
+BiLSTM,MuRIL + Translit (Tuned),consistent_correct,3,29,2.5560148060321808e-06,0.00016614096239209175
+BiLSTM,Ensemble (Neural),consistent,5,30,2.2361520677804947e-05,0.001699475571513176
+BiLSTM,Ensemble (Neural),consistent_correct,1,30,2.9802322387695312e-08,2.3245811462402344e-06
+BiLSTM,Ensemble (Tier 2 All),consistent,5,30,2.2361520677804947e-05,0.001699475571513176
+BiLSTM,Ensemble (Tier 2 All),consistent_correct,1,30,2.9802322387695312e-08,2.3245811462402344e-06
+BiLSTM-BPE,XLM-R,consistent,8,18,0.07551869750022888,1.0
+BiLSTM-BPE,XLM-R,consistent_correct,5,23,0.0009122341871261597,0.04834841191768646
+BiLSTM-BPE,XLM-R + Translit,consistent,5,27,0.00011307420209050179,0.00825441675260663
+BiLSTM-BPE,XLM-R + Translit,consistent_correct,1,28,1.1175870895385742e-07,8.158385753631592e-06
+BiLSTM-BPE,XLM-R + Consistency (L1),consistent,7,25,0.0021024015732109547,0.12404169281944633
+BiLSTM-BPE,XLM-R + Consistency (L1),consistent_correct,2,27,1.6242265701293945e-06,0.00011044740676879883
+BiLSTM-BPE,MuRIL,consistent,8,27,0.001878225477412343,0.11269352864474058
+BiLSTM-BPE,MuRIL,consistent_correct,6,30,6.960169412195683e-05,0.0041761016473174095
+BiLSTM-BPE,MuRIL + Translit,consistent,8,31,0.0002940768754342571,0.020879458155832253
+BiLSTM-BPE,MuRIL + Translit,consistent_correct,4,32,1.941574737429619e-06,0.00013008550740778446
+BiLSTM-BPE,MuRIL + Consistency (L1),consistent,6,30,6.960169412195683e-05,0.005150525365024805
+BiLSTM-BPE,MuRIL + Consistency (L1),consistent_correct,2,31,1.3085082173347473e-07,9.290408343076706e-06
+BiLSTM-BPE,MuRIL + Translit (Tuned),consistent,8,31,0.0002940768754342571,0.020879458155832253
+BiLSTM-BPE,MuRIL + Translit (Tuned),consistent_correct,4,32,1.941574737429619e-06,0.00013008550740778446
+BiLSTM-BPE,Ensemble (Neural),consistent,6,33,1.429926123819314e-05,0.0011153423765790649
+BiLSTM-BPE,Ensemble (Neural),consistent_correct,2,33,3.6729034036397934e-08,2.791406586766243e-06
+BiLSTM-BPE,Ensemble (Tier 2 All),consistent,6,33,1.429926123819314e-05,0.0011153423765790649
+BiLSTM-BPE,Ensemble (Tier 2 All),consistent_correct,2,33,3.6729034036397934e-08,2.791406586766243e-06
+XLM-R,XLM-R + Translit,consistent,5,17,0.01690053939819336,0.8281264305114746
+XLM-R,XLM-R + Translit,consistent_correct,5,14,0.063568115234375,1.0
+XLM-R,XLM-R + Consistency (L1),consistent,5,13,0.09625244140625,1.0
+XLM-R,XLM-R + Consistency (L1),consistent_correct,5,12,0.143463134765625,1.0
+XLM-R,MuRIL,consistent,8,17,0.10775214433670044,1.0
 XLM-R,MuRIL,consistent_correct,8,14,0.28627872467041016,1.0
+XLM-R,MuRIL + Translit,consistent,5,18,0.010622024536132812,0.5629673004150391
+XLM-R,MuRIL + Translit,consistent_correct,5,15,0.04138946533203125,1.0
+XLM-R,MuRIL + Consistency (L1),consistent,6,20,0.009355306625366211,0.533252477645874
+XLM-R,MuRIL + Consistency (L1),consistent_correct,6,17,0.03468966484069824,1.0
+XLM-R,MuRIL + Translit (Tuned),consistent,7,20,0.0191572904586792,0.9195499420166016
+XLM-R,MuRIL + Translit (Tuned),consistent_correct,7,17,0.06391465663909912,1.0
+XLM-R,Ensemble (Neural),consistent,4,21,0.0009105205535888672,0.060094356536865234
+XLM-R,Ensemble (Neural),consistent_correct,4,17,0.007197380065917969,0.33107948303222656
+XLM-R,Ensemble (Tier 2 All),consistent,4,21,0.0009105205535888672,0.060094356536865234
+XLM-R,Ensemble (Tier 2 All),consistent_correct,4,17,0.007197380065917969,0.33107948303222656
+XLM-R + Translit,XLM-R + Consistency (L1),consistent,8,4,0.3876953125,1.0
+XLM-R + Translit,XLM-R + Consistency (L1),consistent_correct,6,4,0.75390625,1.0
+XLM-R + Translit,MuRIL,consistent,13,10,0.6776394844055176,1.0
+XLM-R + Translit,MuRIL,consistent_correct,11,8,0.6476058959960938,1.0
+XLM-R + Translit,MuRIL + Translit,consistent,7,8,1.0,1.0
+XLM-R + Translit,MuRIL + Translit,consistent_correct,6,7,1.0,1.0
+XLM-R + Translit,MuRIL + Consistency (L1),consistent,6,8,0.79052734375,1.0
+XLM-R + Translit,MuRIL + Consistency (L1),consistent_correct,5,7,0.7744140625,1.0
+XLM-R + Translit,MuRIL + Translit (Tuned),consistent,8,9,1.0,1.0
+XLM-R + Translit,MuRIL + Translit (Tuned),consistent_correct,7,8,1.0,1.0
+XLM-R + Translit,Ensemble (Neural),consistent,3,8,0.2265625,1.0
+XLM-R + Translit,Ensemble (Neural),consistent_correct,3,7,0.34375,1.0
+XLM-R + Translit,Ensemble (Tier 2 All),consistent,3,8,0.2265625,1.0
+XLM-R + Translit,Ensemble (Tier 2 All),consistent_correct,3,7,0.34375,1.0
+XLM-R + Consistency (L1),MuRIL,consistent,7,8,1.0,1.0
+XLM-R + Consistency (L1),MuRIL,consistent_correct,6,5,1.0,1.0
+XLM-R + Consistency (L1),MuRIL + Translit,consistent,3,8,0.2265625,1.0
+XLM-R + Consistency (L1),MuRIL + Translit,consistent_correct,3,6,0.5078125,1.0
+XLM-R + Consistency (L1),MuRIL + Consistency (L1),consistent,3,9,0.14599609375,1.0
+XLM-R + Consistency (L1),MuRIL + Consistency (L1),consistent_correct,3,7,0.34375,1.0
+XLM-R + Consistency (L1),MuRIL + Translit (Tuned),consistent,5,10,0.3017578125,1.0
+XLM-R + Consistency (L1),MuRIL + Translit (Tuned),consistent_correct,5,8,0.5810546875,1.0
+XLM-R + Consistency (L1),Ensemble (Neural),consistent,2,11,0.0224609375,1.0
+XLM-R + Consistency (L1),Ensemble (Neural),consistent_correct,2,8,0.109375,1.0
+XLM-R + Consistency (L1),Ensemble (Tier 2 All),consistent,1,10,0.01171875,0.5859375
+XLM-R + Consistency (L1),Ensemble (Tier 2 All),consistent_correct,1,7,0.0703125,1.0
+MuRIL,MuRIL + Translit,consistent,4,8,0.3876953125,1.0
+MuRIL,MuRIL + Translit,consistent_correct,3,7,0.34375,1.0
+MuRIL,MuRIL + Consistency (L1),consistent,5,10,0.3017578125,1.0
+MuRIL,MuRIL + Consistency (L1),consistent_correct,4,9,0.266845703125,1.0
+MuRIL,MuRIL + Translit (Tuned),consistent,5,9,0.4239501953125,1.0
+MuRIL,MuRIL + Translit (Tuned),consistent_correct,4,8,0.3876953125,1.0
+MuRIL,Ensemble (Neural),consistent,4,12,0.076812744140625,1.0
+MuRIL,Ensemble (Neural),consistent_correct,3,10,0.09228515625,1.0
+MuRIL,Ensemble (Tier 2 All),consistent,3,11,0.057373046875,1.0
+MuRIL,Ensemble (Tier 2 All),consistent_correct,2,9,0.0654296875,1.0
+MuRIL + Translit,MuRIL + Consistency (L1),consistent,3,4,1.0,1.0
+MuRIL + Translit,MuRIL + Consistency (L1),consistent_correct,3,4,1.0,1.0
+MuRIL + Translit,MuRIL + Translit (Tuned),consistent,5,5,1.0,1.0
+MuRIL + Translit,MuRIL + Translit (Tuned),consistent_correct,4,4,1.0,1.0
+MuRIL + Translit,Ensemble (Neural),consistent,0,4,0.125,1.0
+MuRIL + Translit,Ensemble (Neural),consistent_correct,0,3,0.25,1.0
+MuRIL + Translit,Ensemble (Tier 2 All),consistent,1,5,0.21875,1.0
+MuRIL + Translit,Ensemble (Tier 2 All),consistent_correct,1,4,0.375,1.0
+MuRIL + Consistency (L1),MuRIL + Translit (Tuned),consistent,7,6,1.0,1.0
+MuRIL + Consistency (L1),MuRIL + Translit (Tuned),consistent_correct,6,5,1.0,1.0
+MuRIL + Consistency (L1),Ensemble (Neural),consistent,1,4,0.375,1.0
+MuRIL + Consistency (L1),Ensemble (Neural),consistent_correct,1,3,0.625,1.0
+MuRIL + Consistency (L1),Ensemble (Tier 2 All),consistent,0,3,0.25,1.0
+MuRIL + Consistency (L1),Ensemble (Tier 2 All),consistent_correct,0,2,0.5,1.0
+MuRIL + Translit (Tuned),Ensemble (Neural),consistent,3,7,0.34375,1.0
+MuRIL + Translit (Tuned),Ensemble (Neural),consistent_correct,3,6,0.5078125,1.0
+MuRIL + Translit (Tuned),Ensemble (Tier 2 All),consistent,3,7,0.34375,1.0
+MuRIL + Translit (Tuned),Ensemble (Tier 2 All),consistent_correct,3,6,0.5078125,1.0
+Ensemble (Neural),Ensemble (Tier 2 All),consistent,1,1,1.0,1.0
+Ensemble (Neural),Ensemble (Tier 2 All),consistent_correct,1,1,1.0,1.0

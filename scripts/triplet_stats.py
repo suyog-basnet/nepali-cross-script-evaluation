@@ -1,7 +1,11 @@
 # -*- coding: utf-8 -*-
 """Bootstrap CIs and McNemar tests for cross-script consistency.
 
-Run from the repo root:  python scripts/triplet_stats.py
+Runs across all canonical models discovered under results/ (baselines, DL runs,
+and ensembles). Run from the repo root:
+
+    python scripts/triplet_stats.py
+
 Writes results/comparison/triplet_ci.csv and triplet_mcnemar.csv.
 """
 import sys
@@ -12,15 +16,13 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from src.paper_eval import CANONICAL_RUN_ORDER  # noqa: E402
 from src.stats import (bootstrap_ci, consistency_flags, holm_adjust,  # noqa: E402
                        load_triplet_predictions, mcnemar_exact)
 
 MODELS = {
-    "TF-IDF + LogReg": ROOT / "results/baselines/logreg/predictions_triplets.csv",
-    "TF-IDF + SVM": ROOT / "results/baselines/svm/predictions_triplets.csv",
-    "BiLSTM": ROOT / "results/dl/bilstm/predictions_triplets.csv",
-    "XLM-R": ROOT / "results/dl/xlmr/predictions_triplets.csv",
-    "MuRIL": ROOT / "results/dl/muril/predictions_triplets.csv",
+    display_name: ROOT / "results" / rel_path / "predictions_triplets.csv"
+    for _run_key, display_name, rel_path in CANONICAL_RUN_ORDER
 }
 
 
@@ -46,7 +48,7 @@ def main() -> None:
             r = mcnemar_exact(flags[a].loc[idx, metric], flags[b].loc[idx, metric])
             tests.append({"model_a": a, "model_b": b, "metric": metric, **r})
     t = pd.DataFrame(tests)
-    # Holm correction within each metric (10 model pairs per metric)
+    # Holm correction within each metric (all model pairs)
     t["p_holm"] = t.groupby("metric")["p_value"].transform(
         lambda x: pd.Series(holm_adjust(x.values), index=x.index))
     t.to_csv(out / "triplet_mcnemar.csv", index=False)

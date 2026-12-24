@@ -88,7 +88,7 @@ All numbers below are on the leak-free rebuilt splits (13,009 train / 1,614 vali
 | Ensemble (Neural) | 75.2 | 75.1 | 83.8 | 16.2 | 77.9 |
 | Ensemble (Tier 2 All) | 76.2 | 76.0 | 83.8 | 16.2 | 77.9 |
 
-Per-script results are in `results/comparison/model_comparison_per_script.csv`; disaggregated source results and significance tests are in `results/comparison/test_disaggregated_by_source.csv` and `results/comparison/significance_tests.csv`. Bootstrap confidence intervals and McNemar tests for the five base models are in `results/comparison/triplet_ci.csv` and `results/comparison/triplet_mcnemar.csv`.
+Per-script results are in `results/comparison/model_comparison_per_script.csv`; disaggregated source results and significance tests are in `results/comparison/test_disaggregated_by_source.csv` and `results/comparison/significance_tests.csv`. Bootstrap confidence intervals and McNemar tests across all 13 models are in `results/comparison/triplet_ci.csv` and `results/comparison/triplet_mcnemar.csv`.
 
 ## Limitations
 
