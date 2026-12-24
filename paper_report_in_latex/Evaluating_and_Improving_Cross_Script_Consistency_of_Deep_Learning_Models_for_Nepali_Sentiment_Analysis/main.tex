@@ -45,7 +45,7 @@
 \maketitle
 
 \begin{abstract}
-Nepali is written online in Devanagari, in Romanized form, and in Nepali--English code-mixed text, often with informal spelling. A sentiment classifier should assign the same label to an opinion regardless of which script it is written in, yet evaluations typically report accuracy on a single form. We built a cleaned three-class corpus from three public sources, tagged each sentence as Devanagari or Romanized, and split it by group (13,060 training, 1,630 validation, and 1,637 test sentences). We also assembled a frozen paired test set of 68 triplets (204 sentences) confirmed by four of the authors, each giving the same sentence in Devanagari, Romanized, and code-mixed forms. Among five baselines (linear SVM, logistic regression, BiLSTM, XLM-R, MuRIL), MuRIL achieves the highest test macro-F1 (0.752) and 3-way consistency (75.00\%, 51/68 triplets; 70.59\% All-3-Correct), while XLM-R (58.82\%), TF-IDF (55.88--57.35\%), and BiLSTM (32.35\%) flip much more often, and Romanized text is the weakest. To reduce cross-script inconsistency, we test train-only Devanagari-to-Romanized transliteration augmentation on NEPSEE rows, Jensen--Shannon consistency regularization ($\lambda=1.0$), a BPE-tokenized BiLSTM with Unicode/repeat normalization, tuned MuRIL, and validation-weighted neural ensembling. On the held-out test set, Ensemble (All) reaches 78.07\% accuracy (0.7808 macro-F1), significantly outperforming baseline MuRIL (McNemar $p=0.0007$, Holm-adjusted $p=0.005$) and XLM-R ($p<0.001$). On the 68 controlled triplets, Ensemble (Neural) nearly halves the 3-way flip rate from 25.00\% to 13.24\% (86.76\% 3-way agreement) and raises All-3-Correct consistency from 70.59\% to 80.88\% (55/68 triplets), although neither ensemble differs significantly from baseline MuRIL on 68 triplets (McNemar $p=0.12$ and $0.21$). These results use a split in which sentences from 103 NEPSEE tweets appear in both the training and the test set, and we are re-running all models on a rebuilt split.
+Nepali is written online in Devanagari, in Romanized form, and in Nepali--English code-mixed text, often with informal spelling. A sentiment classifier should assign the same label to an opinion regardless of which script it is written in, yet evaluations typically report accuracy on a single form. We built a cleaned three-class corpus from three public sources, tagged each sentence as Devanagari or Romanized, and split it by canonical source cluster (13,009 training, 1,614 validation, and 1,623 test sentences). We also assembled a frozen paired test set of 68 triplets (204 sentences) confirmed by four of the authors, each giving the same sentence in Devanagari, Romanized, and code-mixed forms. Among five baselines (linear SVM, logistic regression, BiLSTM, XLM-R, MuRIL), TF-IDF + logistic regression achieves the highest test macro-F1 (0.708) and MuRIL the highest 3-way consistency (72.06\%, 49/68 triplets; 67.65\% All-3-Correct), while XLM-R (58.82\%), TF-IDF (58.82\%), and BiLSTM (47.06\%) flip more often, and Romanized text is the weakest form on the controlled triplets. To reduce cross-script inconsistency, we test train-only Devanagari-to-Romanized transliteration augmentation on NEPSEE rows, Jensen--Shannon consistency regularization ($\lambda=1.0$), a BPE-tokenized BiLSTM with Unicode/repeat normalization, tuned MuRIL, and validation-weighted neural ensembling. On the held-out test set, Ensemble (All) reaches 76.16\% accuracy (0.7600 macro-F1), significantly outperforming baseline MuRIL (McNemar $p<0.001$; Holm-adjusted $p<0.001$) and XLM-R ($p<0.001$). On the 68 controlled triplets, Ensemble (Neural) and Ensemble (All) reduce the 3-way flip rate from 27.94\% to 16.18\% (83.82\% 3-way agreement) and raise All-3-Correct consistency from 67.65\% to 77.94\% (53/68 triplets), significantly improving triplet accuracy over baseline MuRIL (McNemar $p=0.019$ and $0.013$), although neither ensemble differs significantly from baseline MuRIL on All-3-Correct (McNemar $p=0.092$ and $0.065$).
 \end{abstract}
 
 \noindent\textbf{Keywords:} Nepali, sentiment analysis, cross-script consistency, Romanized Nepali, code-mixing, transliteration, low-resource NLP
@@ -113,9 +113,9 @@ Work & Data / Task & Key finding \\
 \section{Experimental Setup and Methodology}
 \label{sec:method}
 \subsection{Dataset}
-\textbf{Training data.} We combine three public sources labelled positive, neutral or negative. (i) NEPSEE has 3,189 Devanagari tweet sentences, the same count as the public release \citep{baral2026nepsee}. (ii) NepaliXlit provides 1,518 Romanized Nepali comments with Devanagari versions \citep{patel2026nepalixlit}. (iii) \citet{pahari2023language} provide 10,702 Nepali--English code-switched YouTube comments. With both NepaliXlit forms counted, the expanded data has 16,927 rows. We standardise labels and remove 4 rows with neither Devanagari nor Latin script and 12 rows with conflicting labels, leaving 16,911. Each sentence is tagged Devanagari or Romanized. Code-mixed comments are tagged Romanized, so the large test set separates only these two forms. Here code-mixed means Nepali written in Latin script with English words. Sentences that mix Devanagari and Latin characters are almost absent.
+\textbf{Training data.} We combine three public sources labelled positive, neutral or negative. (i) NEPSEE has 3,189 Devanagari tweet sentences, the same count as the public release \citep{baral2026nepsee}. (ii) NepaliXlit provides 1,518 Romanized Nepali comments with Devanagari versions \citep{patel2026nepalixlit}. (iii) \citet{pahari2023language} provide 10,702 Nepali--English code-switched YouTube comments. With both NepaliXlit forms counted, after standardising labels, removing rows with neither Devanagari nor Latin script or with conflicting labels, and deduplicating exact texts, the cleaned corpus contains 16,876 sentences. Each sentence is tagged Devanagari or Romanized. Code-mixed comments are tagged Romanized, so the large test set separates only these two forms. Here code-mixed means Nepali written in Latin script with English words. Sentences that mix Devanagari and Latin characters are almost absent.
 
-\textbf{Splits.} We reserved 548 sentences (500 groups) as the source pool for the paired test set. We then removed 31 exact duplicates, 3 training sentences that overlap, or share a group with, the source pool, and 2 training sentences whose text appears in another split. We split by group in an 80/10/10 ratio, so a Devanagari sentence and its Romanized counterpart stay in the same split \citep{butt2025romanurdu}. The final training, validation and test sets have 13,060, 1,630 and 1,637 sentences. The training set is 72\% Romanized and has 4,632 positive, 4,411 neutral and 4,017 negative sentences. The test set has 458 Devanagari and 1,179 Romanized sentences. Automated integrity checks confirmed no shared texts or sentence groups between any two of the training, validation, and test sets and the paired set. However, this check does not verify tweet identity, and a NEPSEE tweet can have several sentences. Sentences from the same tweet fall in different splits for 103 tweets (training and test), and 17 of the 33 NEPSEE-based triplets share a tweet with a training sentence. We discuss this in the Limitations section.
+\textbf{Splits.} We split the cleaned corpus by canonical source cluster: all sentences from one NEPSEE tweet stay together, each Romanized--Devanagari pair stays together, and exact-text merged groups stay together. We reserved the 500-group source pool (548 sentences) for the paired test set and excluded all clusters touching it (626 sentences from 499 clusters, including all 68 triplet source clusters), together with 4 near-duplicate sentences from 2 clusters whose char 3--5-gram TF-IDF cosine with the source pool or frozen triplets was at least 0.85. The remaining 16,246 sentences (14,071 clusters) were split 80/10/10 by cluster, stratified on cluster majority sentiment, with seed 42 \citep{butt2025romanurdu}. The final training, validation and test sets have 13,009, 1,614 and 1,623 sentences (11,256, 1,407 and 1,408 clusters). The training set is 72.7\% Romanized and has 4,600 positive, 4,390 neutral and 4,019 negative sentences. The test set has 424 Devanagari and 1,199 Romanized sentences. Automated integrity checks confirmed no shared texts, sentence groups, source tweet identities, or controlled rows between any two splits, and no overlap with the controlled triplets or near-duplicates above; the old tweet-overlapping split is retained only as a tagged pre-rebuild baseline.
 
 \textbf{Paired cross-script test set.} The set has 68 triplets (204 sentences). Each triplet holds one sentence in Devanagari, Romanized and code-mixed form with one gold label; 23 triplets are positive, 23 neutral and 22 negative. The triplets come from the reserved source pool. We drafted the three forms with an LLM and screened them with automatic checks (three rows per group, one form of each type, labels, duplicates, overlap).
 % TODO: name the LLM, version, date and prompt; state which form was kept verbatim and which were generated.
@@ -126,8 +126,8 @@ The pipeline has five steps.
 \begin{enumerate}
 \item \textbf{Cleaning and script tagging:} we remove empty texts and duplicates, standardise labels, and tag each sentence as Devanagari or Romanized. Code-mixed sentences are tagged as Romanized in the main corpus, so the three forms are separated only in the paired triplet evaluation.
 \item \textbf{Group-wise split:} we reserve the source pool for the paired test set, then split the remaining data 80/10/10 by group into training, validation and test sets. Keeping each group in one split prevents a sentence and its counterpart in another script from appearing on both sides of the split.
-\item \textbf{TF-IDF baselines:} we train a linear SVM and logistic regression. We compare character 2--5-grams with word 1--2-grams plus character 3--5-grams, and $C \in \{0.1, 0.3, 1, 3, 10\}$, using validation macro-F1 (Appendix~\ref{app:hp}). Both final models use character 2--5-grams, with $C=0.3$ for the SVM (val macro-F1 0.718) and $C=3$ for logistic regression (val macro-F1 0.721). Each final model is fit on the training set only.
-\item \textbf{Neural models:} the BiLSTM has two layers, 128-dimensional embeddings learned from scratch, 128 hidden units per direction, dropout 0.3 and mean+max pooling. Its vocabulary contains 8,970 word and punctuation tokens that occur at least twice in the training set. We train it with AdamW (learning rate $10^{-3}$, batch size 64) for up to 15 epochs. We also fine-tune XLM-R (xlm-roberta-base) and MuRIL (google/muril-base-cased) \citep{khanuja2021muril} with AdamW (learning rate $2\times10^{-5}$, batch size 16 and 10\% linear warmup) for up to 5 epochs. The maximum sequence length is 128 tokens for all three neural models. For each neural model, we select the checkpoint with the best validation macro-F1, using early-stopping patience 4 for the BiLSTM and 2 for the Transformers. The BiLSTM uses one fixed configuration and was not tuned.
+\item \textbf{TF-IDF baselines:} we train a linear SVM and logistic regression. We compare character 2--5-grams with word 1--2-grams plus character 3--5-grams, and $C \in \{0.1, 0.3, 1, 3, 10\}$, using validation macro-F1 (Appendix~\ref{app:hp}). Both final models use character 2--5-grams, with $C=0.3$ for the SVM (val macro-F1 0.729) and $C=3$ for logistic regression (val macro-F1 0.727). Each final model is fit on the training set only.
+\item \textbf{Neural models:} the BiLSTM has two layers, 128-dimensional embeddings learned from scratch, 128 hidden units per direction, dropout 0.3 and mean+max pooling. Its vocabulary contains 8,000 word and punctuation tokens that occur at least twice in the training set. We train it with AdamW (learning rate $10^{-3}$, batch size 64) for up to 15 epochs. We also fine-tune XLM-R (xlm-roberta-base) and MuRIL (google/muril-base-cased) \citep{khanuja2021muril} with AdamW (learning rate $2\times10^{-5}$, 10\% linear warmup, batch size 16 for the intervention runs and 32 for the baseline CPU runs) for up to 5 epochs. The maximum sequence length is 128 tokens for all three neural models. For each neural model, we select the checkpoint with the best validation macro-F1, using early-stopping patience 4 for the BiLSTM and 2 for the Transformers. The BiLSTM uses one fixed configuration and was not tuned.
 \item \textbf{Paired evaluation:} each trained model predicts the Devanagari, Romanized and code-mixed form of each of the 68 triplets. A model is consistent on a triplet if all three predictions are the same, and consistent and correct if that label also matches the gold label.
 \end{enumerate}
 All models use seed 42. After model selection on the validation set, each model is evaluated once on the test set and once on the triplets. The triplets are never used for training, augmentation or tuning.
@@ -137,20 +137,20 @@ To reduce the inconsistency, we test four interventions on top of the five basel
 
 \paragraph{Transliteration augmentation and consistency regularization.}
 \begin{itemize}
-\item \textbf{Train-only Devanagari-to-Romanized augmentation (+ Translit):} We apply a rule-based Devanagari-to-Romanized transliterator to the training split only, generating one Romanized variant for each of the 2,445 clean NEPSEE Devanagari training sentences. This expands the training set from 13,060 to 15,505 examples; validation, test, and the 68 frozen triplets remain unchanged. Both XLM-R (XLM-R + Translit) and MuRIL (MuRIL + Translit) are fine-tuned on this augmented set.
-\item \textbf{Jensen--Shannon consistency regularization (+ Consistency (L1)):} On the same 2,445 clean NEPSEE Devanagari--Romanized training pairs, we add a symmetric Jensen--Shannon divergence penalty $\lambda\,\mathrm{JS}(p(x_{\mathrm{Dev}}) \,\|\, p(x_{\mathrm{Rom}}))$ with $\lambda = 1.0$ to the cross-entropy loss when fine-tuning XLM-R and MuRIL on the 13,060-example training set.
+\item \textbf{Train-only Devanagari-to-Romanized augmentation (+ Translit):} We apply a rule-based Devanagari-to-Romanized transliterator to the training split only, generating one Romanized variant for each of the 2,371 clean NEPSEE Devanagari training sentences. This expands the training set from 13,009 to 15,380 examples; validation, test, and the 68 frozen triplets remain unchanged. Both XLM-R (XLM-R + Translit) and MuRIL (MuRIL + Translit) are fine-tuned on this augmented set.
+\item \textbf{Jensen--Shannon consistency regularization (+ Consistency (L1)):} On the same 2,371 clean NEPSEE Devanagari--Romanized training pairs, we add a symmetric Jensen--Shannon divergence penalty $\lambda\,\mathrm{JS}(p(x_{\mathrm{Dev}}) \,\|\, p(x_{\mathrm{Rom}}))$ with $\lambda = 1.0$ to the cross-entropy loss when fine-tuning XLM-R and MuRIL on the 13,009-example training set.
 \end{itemize}
 
 \paragraph{Normalization, BPE subword BiLSTM, tuned MuRIL, and ensembling.}
 \begin{itemize}
 \item \textbf{Light text normalization:} We apply Unicode NFKC normalization and collapse runs of three or more identical characters to a single character (e.g., \emph{ramrooo} $\to$ \emph{ramro}), keeping valid two-character sequences intact.
-\item \textbf{BiLSTM-BPE:} We replace the 8,970-word vocabulary of the baseline BiLSTM with an 8,000-token Byte-Pair Encoding (BPE) subword vocabulary over normalized text, raise the maximum sequence length from 128 to 160 tokens, and use a cosine learning-rate schedule. On the validation split, BPE tokenization drops out-of-vocabulary (OOV) rates from 0.75\% to 0.00\% on Devanagari and from 14.71\% to 0.12\% on Romanized text.
-\item \textbf{Tuned MuRIL (MuRIL + Translit (Tuned)):} We train MuRIL on the 15,505-example transliteration-augmented corpus with normalization, learning rate $3\times 10^{-5}$, cosine schedule, up to 6 epochs, and label smoothing $0.05$.
-\item \textbf{Validation-weighted neural ensembling:} We average predicted class probabilities with non-negative weights proportional to $(\text{Val Macro-F1})^2$, fit only on the validation split. Ensemble (Neural) combines MuRIL + Translit (weight 0.335), XLM-R + Translit (0.327), and MuRIL + Consistency (L1) (0.339). Ensemble (All) combines all five intervention-trained Transformers: MuRIL + Translit (0.200), MuRIL + Translit (Tuned) (0.207), MuRIL + Consistency (L1) (0.202), XLM-R + Translit (0.195), and XLM-R + Consistency (L1) (0.196).
+\item \textbf{BiLSTM-BPE:} We replace the 8,000-word vocabulary of the baseline BiLSTM with an 8,000-token Byte-Pair Encoding (BPE) subword vocabulary over normalized text, raise the maximum sequence length from 128 to 160 tokens, and use a cosine learning-rate schedule. On the validation split, BPE tokenization drops out-of-vocabulary (OOV) rates from 0.79\% to 0.00\% on Devanagari and from 16.07\% to 0.12\% on Romanized text.
+\item \textbf{Tuned MuRIL (MuRIL + Translit (Tuned)):} We train MuRIL on the 15,380-example transliteration-augmented corpus with normalization, learning rate $3\times 10^{-5}$, cosine schedule, up to 6 epochs, and label smoothing $0.05$.
+\item \textbf{Validation-weighted neural ensembling:} We average predicted class probabilities with non-negative weights proportional to $(\text{Val Macro-F1})^2$, fit only on the validation split. Ensemble (Neural) combines MuRIL + Translit (weight 0.342), XLM-R + Translit (0.318), and MuRIL + Consistency (L1) (0.340). Ensemble (All) combines all five intervention-trained Transformers: MuRIL + Translit (0.206), MuRIL + Translit (Tuned) (0.207), MuRIL + Consistency (L1) (0.205), XLM-R + Translit (0.191), and XLM-R + Consistency (L1) (0.192).
 \end{itemize}
 
 \subsection{Disaggregated Evaluation and Statistical Significance}
-Because the test split combines distinct public sources, we break down the 1,637 test sentences by origin: NEPSEE ($N=310$, Devanagari tweets), code-mixed YouTube comments ($N=1,031$), NepaliXlit Romanized ($N=148$), and NepaliXlit Devanagari ($N=148$). We also compute paired flip and both-correct rates across the 148 NepaliXlit Romanized--Devanagari test pairs (RomPair). To check whether gains over MuRIL and XLM-R hold up statistically, we run two-sided exact McNemar tests on discordant item pairs and 1,000-resample paired bootstrap 95\% confidence intervals on test accuracy, test macro-F1, triplet accuracy, and All-3-Correct consistency.
+Because the test split combines distinct public sources, we break down the 1,623 test sentences by origin: NEPSEE ($N=284$, Devanagari tweets), code-mixed YouTube comments ($N=1,059$), NepaliXlit Romanized ($N=140$), and NepaliXlit Devanagari ($N=140$). We also compute paired flip and both-correct rates across the 140 NepaliXlit Romanized--Devanagari test pairs (RomPair). To check whether gains over MuRIL and XLM-R hold up statistically, we run two-sided exact McNemar tests on discordant item pairs and 2,000-resample paired bootstrap 95\% confidence intervals on test accuracy, test macro-F1, triplet accuracy, and All-3-Correct consistency.
 
 \textbf{Metrics.} On the test set we report accuracy, macro-averaged precision, recall and F1 (macro-F1 is the main metric), macro-F1 for each script, F1 for each class, and row-normalised confusion matrices. On the triplets, let item $i$ have gold label $y_i$ and predictions $\hat y_i^{D},\hat y_i^{R},\hat y_i^{C}$ for the Devanagari, Romanized and code-mixed forms, over $N$ items.
 \begin{align}
@@ -158,7 +158,7 @@ Because the test split combines distinct public sources, we break down the 1,637
 \text{Flip rate} &= 1-\text{CCR} \\
 \text{Correct CCR} &= \tfrac{1}{N}\sum_i \mathbb{1}[\hat y_i^{D}=\hat y_i^{R}=\hat y_i^{C}=y_i]
 \end{align}
-CCR can be high for a model that is consistently wrong, so we report correct CCR separately \citep{qi2023crosslingual}. We also report pairwise flip rates between each two forms and paired bootstrap intervals (1,000 resamples). To compare two models on the same items we use an exact test on the items where only one of them is right or consistent (McNemar's test). We report unadjusted p-values and, for the headline comparisons with baseline MuRIL, Holm-adjusted p-values.
+CCR can be high for a model that is consistently wrong, so we report correct CCR separately \citep{qi2023crosslingual}. We also report pairwise flip rates between each two forms and paired bootstrap intervals (2,000 resamples). To compare two models on the same items we use an exact test on the items where only one of them is right or consistent (McNemar's test). We report unadjusted p-values and, for the headline comparisons with baseline MuRIL, Holm-adjusted p-values.
 
 \section{Results and Analysis}
 \label{sec:results}
@@ -173,25 +173,25 @@ Tables~\ref{tab:main}--\ref{tab:disagg} give the validation, test, triplet consi
 \toprule
 Model & Acc. & F1 & F1 (D) & F1 (R) & Val F1 \\
 \midrule
-TF-IDF + LR & .723 & .722 & .735 & .716 & .721 \\
-TF-IDF + SVM & .720 & .719 & .722 & .716 & .718 \\
-BiLSTM & .663 & .663 & .595 & .687 & .660 \\
-BiLSTM-BPE & .678 & .675 & .631 & .689 & .663 \\
+TF-IDF + LR & .710 & .708 & .681 & .717 & .727 \\
+TF-IDF + SVM & .708 & .706 & .686 & .712 & .729 \\
+BiLSTM & .667 & .667 & .584 & .695 & .683 \\
+BiLSTM-BPE & .661 & .662 & .614 & .677 & .674 \\
 \midrule
-XLM-R & .736 & .737 & .777 & .721 & .719 \\
-XLM-R + Translit & .745 & .744 & .791 & .726 & .721 \\
-XLM-R + Consistency (L1) & .745 & .746 & .795 & .728 & .723 \\
+XLM-R & .701 & .698 & .718 & .692 & .714 \\
+XLM-R + Translit & .716 & .715 & .733 & .709 & .720 \\
+XLM-R + Consistency (L1) & .717 & .714 & .724 & .711 & .721 \\
 \midrule
-MuRIL & .752 & .752 & .791 & .736 & .719 \\
-MuRIL + Translit & .767 & .767 & .799 & .753 & .729 \\
-MuRIL + Consistency (L1) & .753 & .753 & .799 & .735 & .734 \\
-MuRIL + Translit (Tuned) & .743 & .741 & .773 & .728 & .742 \\
+MuRIL & .689 & .687 & .719 & .674 & .712 \\
+MuRIL + Translit & .724 & .724 & .761 & .711 & .747 \\
+MuRIL + Consistency (L1) & .718 & .717 & .742 & .707 & .745 \\
+MuRIL + Translit (Tuned) & .736 & .734 & .751 & .727 & .748 \\
 \midrule
-Ensemble (Neural) & .775 & .774 & .806 & .762 & .747 \\
-Ensemble (All) & \textbf{.781} & \textbf{.781} & \textbf{.811} & \textbf{.769} & \textbf{.757} \\
+Ensemble (Neural) & .752 & .751 & .764 & .746 & .752 \\
+Ensemble (All) & \textbf{.762} & \textbf{.760} & \textbf{.772} & \textbf{.755} & \textbf{.760} \\
 \bottomrule
 \end{tabular}
-\caption{Test and validation results across all 13 models (1,637 test sentences; 458 Devanagari, 1,179 Romanized). F1 is macro-F1; D = Devanagari, R = Romanized (including code-mixed).}
+\caption{Test and validation results across all 13 models (1,623 test sentences; 424 Devanagari, 1,199 Romanized). F1 is macro-F1; D = Devanagari, R = Romanized (including code-mixed).}
 \label{tab:main}
 \end{table*}
 
@@ -202,22 +202,22 @@ Ensemble (All) & \textbf{.781} & \textbf{.781} & \textbf{.811} & \textbf{.769} &
 \toprule
 Model & Same label & CCR & Flip & Corr. & Triplet F1 \\
 \midrule
-TF-IDF + LR & 39/68 & .574 & .426 & .471 & .672 \\
-TF-IDF + SVM & 38/68 & .559 & .441 & .471 & .676 \\
-BiLSTM & 22/68 & .324 & .676 & .279 & .593 \\
-BiLSTM-BPE & 26/68 & .382 & .618 & .338 & .655 \\
+TF-IDF + LR & 40/68 & .588 & .412 & .515 & .683 \\
+TF-IDF + SVM & 40/68 & .588 & .412 & .515 & .683 \\
+BiLSTM & 32/68 & .471 & .529 & .353 & .593 \\
+BiLSTM-BPE & 30/68 & .441 & .559 & .324 & .589 \\
 \midrule
-XLM-R & 40/68 & .588 & .412 & .559 & .791 \\
-XLM-R + Translit & 48/68 & .706 & .294 & .662 & .830 \\
-XLM-R + Consistency (L1) & 46/68 & .676 & .324 & .632 & .799 \\
+XLM-R & 40/68 & .588 & .412 & .588 & .783 \\
+XLM-R + Translit & 52/68 & .765 & .235 & .721 & .838 \\
+XLM-R + Consistency (L1) & 48/68 & .706 & .294 & .691 & .829 \\
 \midrule
-MuRIL & 51/68 & .750 & .250 & .706 & .849 \\
-MuRIL + Translit & 58/68 & .853 & .147 & .794 & .876 \\
-MuRIL + Consistency (L1) & 57/68 & .838 & .162 & .779 & .864 \\
-MuRIL + Translit (Tuned) & \textbf{59/68} & \textbf{.868} & \textbf{.132} & .779 & .862 \\
+MuRIL & 49/68 & .721 & .279 & .676 & .828 \\
+MuRIL + Translit & 53/68 & .779 & .221 & .735 & .850 \\
+MuRIL + Consistency (L1) & 54/68 & .794 & .206 & .750 & .864 \\
+MuRIL + Translit (Tuned) & 53/68 & .779 & .221 & .735 & .848 \\
 \midrule
-Ensemble (Neural) & \textbf{59/68} & \textbf{.868} & \textbf{.132} & \textbf{.809} & \textbf{.885} \\
-Ensemble (All) & \textbf{59/68} & \textbf{.868} & \textbf{.132} & .794 & .876 \\
+Ensemble (Neural) & \textbf{57/68} & \textbf{.838} & \textbf{.162} & \textbf{.779} & \textbf{.880} \\
+Ensemble (All) & \textbf{57/68} & \textbf{.838} & \textbf{.162} & \textbf{.779} & \textbf{.880} \\
 \bottomrule
 \end{tabular}
 \caption{Cross-script consistency on the 68 triplets (204 utterances). ``Same label'' counts triplets with one label for all three forms. Corr.\ = All-3-Correct CCR; Triplet F1 = overall macro-F1 across all 204 triplet utterances.}
@@ -230,29 +230,29 @@ Ensemble (All) & \textbf{59/68} & \textbf{.868} & \textbf{.132} & .794 & .876 \\
 \begin{tabular}{@{}lcccccc@{}}
 \toprule
 Model &
-\begin{tabular}[c]{@{}c@{}}NEPSEE\\($N=310$)\end{tabular} &
-\begin{tabular}[c]{@{}c@{}}Code-Mixed\\($N=1,031$)\end{tabular} &
-\begin{tabular}[c]{@{}c@{}}NepaliXlit (Rom.)\\($N=148$)\end{tabular} &
-\begin{tabular}[c]{@{}c@{}}NepaliXlit (Dev.)\\($N=148$)\end{tabular} &
+\begin{tabular}[c]{@{}c@{}}NEPSEE\\($N=284$)\end{tabular} &
+\begin{tabular}[c]{@{}c@{}}Code-Mixed\\($N=1,059$)\end{tabular} &
+\begin{tabular}[c]{@{}c@{}}NepaliXlit (Rom.)\\($N=140$)\end{tabular} &
+\begin{tabular}[c]{@{}c@{}}NepaliXlit (Dev.)\\($N=140$)\end{tabular} &
 \begin{tabular}[c]{@{}c@{}}RomPair\\Flip\end{tabular} &
 \begin{tabular}[c]{@{}c@{}}RomPair\\Both\end{tabular} \\
 \midrule
-TF-IDF + LR & .775 & .728 & .625 & .630 & .277 & .520 \\
-TF-IDF + SVM & .771 & .728 & .619 & .606 & .304 & .486 \\
-BiLSTM & .597 & .704 & .561 & .546 & .486 & .351 \\
-BiLSTM-BPE & .689 & .702 & .587 & .494 & .466 & .345 \\
-XLM-R & .835 & .733 & .628 & .638 & .318 & .507 \\
-XLM-R + Translit & .848 & .739 & .625 & .646 & .338 & .493 \\
-XLM-R + Consistency (L1) & .839 & .744 & .606 & .677 & .297 & .527 \\
-MuRIL & .830 & .751 & .631 & \textbf{.706} & .304 & .541 \\
-MuRIL + Translit & .857 & .769 & .640 & .678 & .270 & .541 \\
-MuRIL + Consistency (L1) & .851 & .748 & .640 & .683 & .318 & .527 \\
-MuRIL + Translit (Tuned) & .839 & .734 & \textbf{.687} & .630 & .270 & .547 \\
-Ensemble (Neural) & .849 & .777 & .652 & .703 & .243 & \textbf{.574} \\
-Ensemble (All) & \textbf{.863} & \textbf{.784} & .658 & .698 & \textbf{.236} & \textbf{.574} \\
+TF-IDF + LR & .766 & .741 & .531 & .512 & \textbf{.236} & .443 \\
+TF-IDF + SVM & .776 & .734 & .545 & .505 & .250 & .436 \\
+BiLSTM & .649 & .721 & .493 & .445 & .464 & .307 \\
+BiLSTM-BPE & .677 & .693 & .559 & .478 & .436 & .357 \\
+XLM-R & .827 & .713 & .532 & .498 & .429 & .371 \\
+XLM-R + Translit & .841 & .731 & .542 & .514 & .350 & .393 \\
+XLM-R + Consistency (L1) & .832 & .729 & .571 & .508 & .350 & .414 \\
+MuRIL & .816 & .685 & .582 & .531 & .393 & .414 \\
+MuRIL + Translit & .849 & .728 & .578 & \textbf{.586} & .321 & .443 \\
+MuRIL + Consistency (L1) & .828 & .722 & .595 & .572 & .321 & .457 \\
+MuRIL + Translit (Tuned) & .857 & .749 & .568 & .548 & .286 & .457 \\
+Ensemble (Neural) & .849 & .766 & .593 & .593 & .293 & .479 \\
+Ensemble (All) & \textbf{.864} & \textbf{.775} & \textbf{.610} & \textbf{.593} & .271 & \textbf{.500} \\
 \bottomrule
 \end{tabular}
-\caption{Disaggregated test macro-F1 by source subset and paired metrics on the 148 NepaliXlit Romanized--Devanagari pairs (RomPair). RomPair Flip = flip rate (lower is better); RomPair Both = both-correct rate (higher is better).}
+\caption{Disaggregated test macro-F1 by source subset and paired metrics on the 140 NepaliXlit Romanized--Devanagari pairs (RomPair). RomPair Flip = flip rate (lower is better); RomPair Both = both-correct rate (higher is better).}
 \label{tab:disagg}
 \end{table*}
 
@@ -292,23 +292,23 @@ Ensemble (All) & \textbf{.863} & \textbf{.784} & .658 & .698 & \textbf{.236} & \
 \end{figure}
 
 \subsection{Analysis}
-\textbf{Test performance and cross-script intervention gains.} Among the five baselines, MuRIL is strongest on the test set (0.752 macro-F1, 75.20\% accuracy), followed by XLM-R (0.737 F1, 73.61\% accuracy), TF-IDF + LR (0.722 F1, 72.27\% accuracy), TF-IDF + SVM (0.719 F1, 72.02\% accuracy), and the word-level BiLSTM (0.663). The cross-script interventions improve both accuracy and macro-F1 (Table~\ref{tab:main}, Figure~\ref{fig:f1_cons}). Replacing word tokenization with an 8k BPE vocabulary and normalization (BiLSTM-BPE) raises test accuracy from 66.34\% to 67.75\% and test macro-F1 from 0.663 to 0.675 (+1.20 F1 points). Train-only transliteration augmentation helps both XLM-R (+0.74 F1 to 0.744) and MuRIL (+1.47 F1 to 0.767), and JS consistency regularization lifts XLM-R to 0.746 F1 and MuRIL to 0.753 F1. Although MuRIL + Translit (Tuned) reaches the highest single-model validation macro-F1 (0.742) and ties for the lowest 3-way flip rate (13.24\%), its test macro-F1 (0.741) trails untuned MuRIL + Translit (0.767), we did not investigate why, and it still contributes to the ensemble. Averaging class probabilities across the intervention-trained Transformers gives the best test scores: Ensemble (Neural) reaches 0.774 macro-F1 (77.46\% accuracy) and Ensemble (All) reaches 0.781 macro-F1 (78.07\% accuracy, +2.87 pp over baseline MuRIL).
+\textbf{Test performance and cross-script intervention gains.} Among the five baselines, TF-IDF + LR is strongest on test macro-F1 (0.708, 70.98\% accuracy), followed by TF-IDF + SVM (0.706 F1, 70.79\% accuracy), XLM-R (0.698 F1, 70.06\% accuracy), MuRIL (0.687 F1, 68.95\% accuracy), and the word-level BiLSTM (0.667). Replacing word tokenization with an 8k BPE vocabulary and normalization (BiLSTM-BPE) slightly lowers test accuracy from 66.73\% to 66.11\% and test macro-F1 from 0.667 to 0.662 ($-0.50$ F1 points), although it improves Devanagari F1 from 0.584 to 0.614 while Romanized F1 falls from 0.695 to 0.677. Train-only transliteration augmentation helps both XLM-R (+1.65 F1 to 0.715) and MuRIL (+3.74 F1 to 0.724), and JS consistency regularization lifts XLM-R to 0.714 F1 and MuRIL to 0.717 F1. MuRIL + Translit (Tuned) reaches the highest single-model validation macro-F1 (0.748) and test macro-F1 (0.734, 73.63\% accuracy), although MuRIL + Consistency (L1) attains the lowest single-model 3-way flip rate (20.59\%). Averaging class probabilities across the intervention-trained Transformers gives the best test scores: Ensemble (Neural) reaches 0.751 macro-F1 (75.23\% accuracy) and Ensemble (All) reaches 0.760 macro-F1 (76.16\% accuracy, +7.21 pp accuracy and +7.33 F1 points over baseline MuRIL).
 
-\textbf{Script and disaggregated source analysis.} On the test set, Devanagari scores above Romanized for every model except the two BiLSTMs, where the larger Romanized training share (72\%) narrows or reverses the gap (e.g., BiLSTM-BPE 0.631 Devanagari vs.\ 0.689 Romanized). Breaking results down by source (Table~\ref{tab:disagg}, Figure~\ref{fig:disagg}) explains why: NEPSEE Devanagari tweets are easiest (up to 0.863 macro-F1 for Ensemble (All)), followed by code-mixed YouTube comments (0.784), whereas the smaller NepaliXlit subsets (Romanized 0.658, Devanagari 0.698) are much harder. On the 148 paired NepaliXlit items (RomPair), Ensemble (All) lowers the flip rate from 30.41\% (baseline MuRIL) to 23.65\% and raises both-correct accuracy from 54.05\% to 57.43\%. On the controlled 68 triplets (Figure~\ref{fig:triplet}), Devanagari is highest for every Transformer, code-mixed is second, and Romanized is lowest; Ensemble (Neural) reaches 0.924 Devanagari, 0.910 code-mixed, and 0.820 Romanized macro-F1.
+\textbf{Script and disaggregated source analysis.} On the test set, Devanagari macro-F1 exceeds Romanized for every Transformer-based model and both ensembles, whereas Romanized scores higher for the two TF-IDF baselines and both BiLSTMs, where the larger Romanized training share (72.7\%) likely helps (e.g., BiLSTM-BPE 0.614 Devanagari vs.\ 0.677 Romanized). Breaking results down by source (Table~\ref{tab:disagg}, Figure~\ref{fig:disagg}) explains why: NEPSEE Devanagari tweets are easiest (up to 0.864 macro-F1 for Ensemble (All)), followed by code-mixed YouTube comments (0.775), whereas the smaller NepaliXlit subsets (Romanized 0.610, Devanagari 0.593) are much harder. On the 140 paired NepaliXlit items (RomPair), Ensemble (All) lowers the flip rate from 39.29\% (baseline MuRIL) to 27.14\% and raises both-correct accuracy from 41.43\% to 50.00\%. On the controlled 68 triplets (Figure~\ref{fig:triplet}), Romanized is the lowest-scoring form for every Transformer and ensemble (e.g., Ensemble (Neural) reaches 0.925 Devanagari, 0.894 code-mixed, and 0.818 Romanized macro-F1).
 
-\textbf{Consistency and model family.} Among the baselines, MuRIL is the most consistent (75.00\% CCR, 51/68 triplets; 70.59\% All-3-Correct), ahead of XLM-R (58.82\% CCR), TF-IDF + LR (57.35\%), TF-IDF + SVM (55.88\%), and BiLSTM (32.35\%). The interventions cut cross-script flipping across every model family (Table~\ref{tab:cons}). BiLSTM-BPE improves CCR from 32.35\% to 38.24\% (+4 triplets) and All-3-Correct from 27.94\% to 33.82\%. XLM-R + Translit lifts CCR from 58.82\% to 70.59\% (+8 triplets) and All-3-Correct from 55.88\% to 66.18\%. MuRIL + Translit raises CCR to 85.29\% (58/68) and All-3-Correct to 79.41\% (54/68), while MuRIL + Consistency (L1) reaches 83.82\% CCR (57/68). MuRIL + Translit (Tuned), Ensemble (Neural), and Ensemble (All) all tie for the lowest 3-way flip rate at 13.24\% (59/68 consistent, 86.76\% CCR), with Ensemble (Neural) reaching the highest All-3-Correct rate at 80.88\% (55/68) and overall triplet macro-F1 at 0.885.
+\textbf{Consistency and model family.} Among the baselines, MuRIL is the most consistent (72.06\% CCR, 49/68 triplets; 67.65\% All-3-Correct), ahead of XLM-R, TF-IDF + LR, and TF-IDF + SVM (all 58.82\% CCR), and BiLSTM (47.06\%). The interventions cut cross-script flipping for all active training changes (Table~\ref{tab:cons}). BiLSTM-BPE does not improve consistency: CCR falls from 47.06\% to 44.12\% and All-3-Correct from 35.29\% to 32.35\%. XLM-R + Translit lifts CCR from 58.82\% to 76.47\% (+12 triplets) and All-3-Correct from 58.82\% to 72.06\%. MuRIL + Translit raises CCR to 77.94\% (53/68) and All-3-Correct to 73.53\% (50/68), while MuRIL + Consistency (L1) reaches 79.41\% CCR (54/68) and 75.00\% All-3-Correct (51/68). Ensemble (Neural) and Ensemble (All) tie for the lowest 3-way flip rate at 16.18\% (57/68 consistent, 83.82\% CCR) and the highest All-3-Correct rate at 77.94\% (53/68); Ensemble (All) has the highest overall triplet macro-F1 at 0.880.
 
-\textbf{Statistical significance.} Figure~\ref{fig:sig} shows paired 1,000-resample bootstrap 95\% confidence intervals and exact McNemar tests. Compared against baseline MuRIL on the 1,637-sentence test set, Ensemble (All) improves accuracy by $+2.87$ pp (McNemar exact $p = 0.0007$, bootstrap $p = 0.002$, 95\% CI $[+1.22, +4.52]$ pp) and macro-F1 by $+2.90$ pp (bootstrap $p = 0.002$, 95\% CI $[+1.25, +4.56]$ pp). Ensemble (Neural) also beats baseline MuRIL ($+2.26$ pp accuracy, McNemar $p = 0.0066$, bootstrap $p = 0.010$; $+2.25$ pp macro-F1, bootstrap $p = 0.009$). On the 68-triplet set ($N=68$ groups), Ensemble (Neural) raises All-3-Correct over baseline MuRIL by $+10.29$ pp (70.59\% $\to$ 80.88\%, McNemar $p = 0.1185$, bootstrap $p = 0.084$) and beats baseline XLM-R by $+25.00$ pp ($p = 0.0001$ McNemar, $p = 0.001$ bootstrap). Single-model MuRIL + Translit ($p = 0.0009$ McNemar) and MuRIL + Consistency (L1) ($p = 0.0026$ McNemar) also beat baseline XLM-R on All-3-Correct consistency. The eight interventions compared with baseline MuRIL on test accuracy form one family. After Holm correction, Ensemble (All) stays significant (adjusted $p=0.005$), Ensemble (Neural) is borderline (adjusted $p=0.040$), and the single-model interventions are not significant (adjusted $p\ge0.50$). On the 68 triplets, neither ensemble differs significantly from baseline MuRIL (McNemar $p=0.12$ and $0.21$ for All-3-Correct).
+\textbf{Statistical significance.} Figure~\ref{fig:sig} shows paired 2,000-resample bootstrap 95\% confidence intervals and exact McNemar tests. Compared against baseline MuRIL on the 1,623-sentence test set, Ensemble (All) improves accuracy by $+7.21$ pp (McNemar exact $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+5.36, +9.18]$ pp) and macro-F1 by $+7.33$ pp (bootstrap $p=0.001$, 95\% CI $[+5.41, +9.35]$ pp). Ensemble (Neural) also beats baseline MuRIL ($+6.28$ pp accuracy, McNemar $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+4.50, +8.13]$ pp; $+6.40$ pp macro-F1, bootstrap $p=0.001$, 95\% CI $[+4.54, +8.27]$ pp). On the 68-triplet set ($N=68$ groups), Ensemble (All) improves triplet accuracy over baseline MuRIL by $+5.39$ pp (McNemar $p=0.0127$, bootstrap $p=0.019$), and raises All-3-Correct by $+10.29$ pp (67.65\% $\to$ 77.94\%; McNemar $p=0.065$, bootstrap $p=0.036$); Ensemble (Neural) similarly raises All-3-Correct by $+10.29$ pp (McNemar $p=0.092$, bootstrap $p=0.058$). Both ensembles beat baseline XLM-R on All-3-Correct ($+19.12$ pp; McNemar $p=0.0072$ for both, bootstrap $p=0.006$ and $0.003$), as do MuRIL + Translit ($p=0.041$ McNemar) and MuRIL + Consistency (L1) ($p=0.035$ McNemar) on the same metric. The eight interventions compared with baseline MuRIL on test accuracy form one family. After Holm correction, Ensemble (All) and Ensemble (Neural) remain significant (adjusted $p<0.001$), as do MuRIL + Translit (adjusted $p=0.002$), MuRIL + Consistency (L1) (adjusted $p=0.012$), and MuRIL + Translit (Tuned) (adjusted $p<0.001$); the two XLM-R interventions and BiLSTM-BPE do not (adjusted $p\approx0.089$). On the 68 triplets, neither ensemble differs significantly from baseline MuRIL on All-3-Correct by exact McNemar test (McNemar $p=0.092$ and $0.065$).
 
-\textbf{Where the flips occur.} Figure~\ref{fig:flips} shows that Devanagari--Romanized flips dominate for almost all models, whereas Devanagari--code-mixed flips are rarest. Ensemble (All) reduces Devanagari--code-mixed flips from 8.82\% (baseline MuRIL) to 2.94\% (2/68 triplets) and Devanagari--Romanized flips from 22.06\% to 10.29\% (7/68). Ensemble (Neural) cuts Romanized--code-mixed flips from 20.59\% (MuRIL) to 8.82\% (6/68). In 7 of the 9 remaining flips of Ensemble (All), the Romanized form is the odd one out.
+\textbf{Where the flips occur.} Figure~\ref{fig:flips} shows that Devanagari--Romanized flips are the largest for most models, whereas Devanagari--code-mixed flips are rarest or tied for rarest. Ensemble (All) reduces Devanagari--code-mixed flips from 14.71\% (baseline MuRIL) to 7.35\% (5/68 triplets) and Devanagari--Romanized flips from 25.00\% to 13.24\% (9/68). Ensemble (Neural) cuts Romanized--code-mixed flips from 17.65\% (MuRIL) to 13.24\% (9/68). Among the 11 remaining flips of Ensemble (All), the Romanized form is the odd one out in 6; for Ensemble (Neural), it is the odd one out in 7 of 11.
 
-\textbf{Classes.} Positive is the easiest class and neutral the hardest. For Ensemble (All), test F1 is 0.839 for positive, 0.785 for negative, and 0.718 for neutral (compared with 0.827, 0.761, and 0.667 for baseline MuRIL). Most errors involve the neutral class (Appendix~\ref{app:cm}).
+\textbf{Classes.} Positive is the easiest class and neutral the hardest. For Ensemble (All), test F1 is 0.817 for positive, 0.751 for negative, and 0.712 for neutral (compared with 0.775, 0.693, and 0.592 for baseline MuRIL). Most errors involve the neutral class (Appendix~\ref{app:cm}).
 
 \section{Conclusion}
 \label{sec:conclusion}
-We built a cross-script benchmark for Nepali sentiment analysis (16,327 corpus sentences in Devanagari and Romanized forms, plus 68 Devanagari--Romanized--code-mixed triplets confirmed by four of the authors) and evaluated 13 model configurations across five baselines and four cross-script interventions. Romanized Nepali trails Devanagari and code-mixed forms on the controlled triplets, and source-level evaluation shows NepaliXlit Romanized text is the hardest test subset. Baseline models with similar overall test F1 differ sharply in 3-way consistency, where MuRIL (75.00\% CCR) outperforms XLM-R (58.82\%), TF-IDF (55.88--57.35\%), and word BiLSTM (32.35\%).
+We built a cross-script benchmark for Nepali sentiment analysis (16,246 corpus sentences in Devanagari and Romanized forms after controlled-set and near-duplicate exclusion, plus 68 Devanagari--Romanized--code-mixed triplets confirmed by four of the authors) and evaluated 13 model configurations across five baselines and four cross-script interventions. Romanized Nepali trails Devanagari and code-mixed forms on the controlled triplets, and source-level evaluation shows the smaller NepaliXlit subsets are the hardest test subsets. Baseline models with similar overall test F1 differ sharply in 3-way consistency, where MuRIL (72.06\% CCR) outperforms XLM-R (58.82\%), TF-IDF (58.82\%), and word BiLSTM (47.06\%).
 
-For the interventions, train-only Devanagari-to-Romanized transliteration augmentation, Jensen--Shannon consistency regularization ($\lambda=1.0$), BPE subword tokenization with light normalization, and validation-weighted neural ensembling improve both accuracy and consistency. Ensemble (All) reaches 78.07\% test accuracy (0.7808 macro-F1, McNemar $p=0.0007$ vs.\ MuRIL), while Ensemble (Neural) cuts the 3-way flip rate from 25.00\% to 13.24\% and raises All-3-Correct consistency to 80.88\%.
+For the interventions, train-only Devanagari-to-Romanized transliteration augmentation, Jensen--Shannon consistency regularization ($\lambda=1.0$), and validation-weighted neural ensembling improve both accuracy and consistency, whereas a BPE subword BiLSTM does not improve over the word-level BiLSTM on this split. Ensemble (All) reaches 76.16\% test accuracy (0.7600 macro-F1, McNemar $p<0.001$ vs.\ MuRIL), while Ensemble (Neural) and Ensemble (All) cut the 3-way flip rate from 27.94\% to 16.18\% and raise All-3-Correct consistency from 67.65\% to 77.94\%.
 
 \section*{Limitations}
 The triplet set has only 68 items, so consistency rates have wide
@@ -329,17 +329,6 @@ review and were not put through a second independent review round.
 % TODO (authors): if those 19 post-review edits WERE re-checked by a
 % reviewer, delete the last clause above and say so in Methodology.
 
-The split behind the reported results lets sentences from the same
-NEPSEE tweet fall in different sets: 103 tweets appear in both the
-training and the test set, and 17 of the 33 NEPSEE-based triplets share
-a tweet with a training sentence. Transliteration augmentation and
-consistency regularization are trained on NEPSEE sentences, so this
-overlap can inflate their gains. The consistency gain of MuRIL + Translit
-is concentrated in these 17 triplets (15 consistent against 10 for
-baseline MuRIL), and is small on the other 51 (43 against 41), while
-Ensemble (Neural) gains four triplets in each group. We have rebuilt
-the split by source cluster and will re-run all models on it.
-
 Results come from one data split and one seed (42) for every model,
 with a single hyper-parameter setting for each neural model;
 multi-seed runs with mean $\pm$ standard deviation are needed before
@@ -353,7 +342,7 @@ effect; only the triplets (and the disaggregated RomPair subset) isolate the eff
 Because our script-detection heuristic groups Latin-script sentences together,
 code-mixed training and test sentences are tagged Romanized, so the
 large test set cannot separate the two forms. The BiLSTM models use
-embeddings learned from scratch on 13,060 sentences, so their weakness
+embeddings learned from scratch on 13,009 sentences, so their weakness
 does not show that recurrent models in general are inconsistent.
 All sources are social-media text, and results may not transfer to
 other domains.
@@ -375,7 +364,7 @@ We use three public datasets and collected no new data. Source data will be used
 \appendix
 \section{Hyper-parameter selection}
 \label{app:hp}
-Figure~\ref{fig:hp} shows the validation macro-F1 of the TF-IDF models for every value of $C$ and both feature sets. Character 2--5-gram features were best for both models: $C=0.3$ for the linear SVM (0.718) and $C=3$ for logistic regression (0.721).
+Figure~\ref{fig:hp} shows the validation macro-F1 of the TF-IDF models for every value of $C$ and both feature sets. Character 2--5-gram features were best for both models: $C=0.3$ for the linear SVM (0.729) and $C=3$ for logistic regression (0.727).
 
 \begin{figure}[H]
 \centering

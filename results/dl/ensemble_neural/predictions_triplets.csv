@@ -12,7 +12,7 @@ NeuralEnsemble (val_f1),merged_code_mixed_12072,devanagari,डा. लाई क
 NeuralEnsemble (val_f1),merged_code_mixed_12072,romanized,dr lai kaha bhetna sakinchha ta,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_12072,code_mixed,Dr. lai kaha meet garna sakinchha ta?,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_12652,devanagari,एउटा काम पनि भ्रष्टाचार बिना हुँदैन यो देशमा। अचम्म लाग्छ,negative,negative
-NeuralEnsemble (val_f1),merged_code_mixed_12652,romanized,euta kaam pani bhrastachar bina hudaina yo desh ma. achamma lagchha,negative,positive
+NeuralEnsemble (val_f1),merged_code_mixed_12652,romanized,euta kaam pani bhrastachar bina hudaina yo desh ma. achamma lagchha,negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_12652,code_mixed,euta kaam pani corruption bina hundaina yo desh ma. achamma lagxa,negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_12832,devanagari,प्रभात सर तपाईंको नम्बर पाउन सक्छु कि ??,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_12832,romanized,prabhat sir tapain ko number pauna sakxu ki ??,neutral,neutral
@@ -29,14 +29,14 @@ NeuralEnsemble (val_f1),merged_code_mixed_13060,code_mixed,same content harek in
 NeuralEnsemble (val_f1),merged_code_mixed_13257,devanagari,कति राम्रो जोडी 😍 भगवान्ले तपाईंहरू दुवैलाई आशीर्वाद दिऊन् ❤,positive,positive
 NeuralEnsemble (val_f1),merged_code_mixed_13257,romanized,kati ramro jodi 😍 bhagawan le tapai haru dui jana lai ashirbad deun ❤,positive,positive
 NeuralEnsemble (val_f1),merged_code_mixed_13257,code_mixed,kati ramro jodi 😍 god bless you both ❤,positive,positive
-NeuralEnsemble (val_f1),merged_code_mixed_13292,devanagari,सर म पनि ह्यान्डराइटिङ सिक्न चाहन्छु,neutral,neutral
+NeuralEnsemble (val_f1),merged_code_mixed_13292,devanagari,सर म पनि ह्यान्डराइटिङ सिक्न चाहन्छु,neutral,positive
 NeuralEnsemble (val_f1),merged_code_mixed_13292,romanized,sir ma pani handwriting sikna chahanxu,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_13292,code_mixed,Sir ma pani handwriting learn garna chahanchhu.,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_14664,devanagari,"भाग २ एकदमै राम्रो छ, भाग ३ को लागि",positive,positive
 NeuralEnsemble (val_f1),merged_code_mixed_14664,romanized,"bhag 2 ekdam ramro chha, bhag 3 ko lagi",positive,positive
 NeuralEnsemble (val_f1),merged_code_mixed_14664,code_mixed,"part 2 ekdam ramro chha, part 3 ko lagi",positive,positive
 NeuralEnsemble (val_f1),merged_code_mixed_15099,devanagari,हामीले धमाललाई बहिष्कार गर्नुपर्छ!!!,negative,negative
-NeuralEnsemble (val_f1),merged_code_mixed_15099,romanized,hami dhamalalai bahishkar garnu parchha!!!,negative,negative
+NeuralEnsemble (val_f1),merged_code_mixed_15099,romanized,hami dhamalalai bahishkar garnu parchha!!!,negative,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_15099,code_mixed,hamile dhamala lai boycott garnu parchha!!!,negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_19264,devanagari,सुशान्त गौतमको पनि अन्तर्वार्ता लिनुस्।,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_19264,romanized,Sushant Gautam ko pani antarbarta linus.,neutral,neutral
@@ -48,12 +48,12 @@ NeuralEnsemble (val_f1),merged_code_mixed_21345,devanagari,कानुनी �
 NeuralEnsemble (val_f1),merged_code_mixed_21345,romanized,kanuni karbahi ma jada ramro hola,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_21345,code_mixed,legal action ma jada better hola,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_21630,devanagari,"सचेत हुनू, यो मान्छे ठिक लागेको छैन।",negative,negative
-NeuralEnsemble (val_f1),merged_code_mixed_21630,romanized,"sachet hunu, yo manchhe thik lageko chhaina.",negative,negative
-NeuralEnsemble (val_f1),merged_code_mixed_21630,code_mixed,be careful yo manche thik lage ko chaina.,negative,negative
+NeuralEnsemble (val_f1),merged_code_mixed_21630,romanized,"sachet hunu, yo manchhe thik lageko chhaina.",negative,neutral
+NeuralEnsemble (val_f1),merged_code_mixed_21630,code_mixed,be careful yo manche thik lage ko chaina.,negative,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_22574,devanagari,यो देशमा कानुन पनि छ र गरिबको लागि...? भेदभाव धेरै ठूलो छ....,negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_22574,romanized,yo desh ma kanun pani chha ra garib ko lagi...? bhedbhav dherai thulo chha....,negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_22574,code_mixed,yo desh ma kanun pani xa ra garib ko laghi...? discrimination is huge ....,negative,negative
-NeuralEnsemble (val_f1),merged_code_mixed_23312,devanagari,"मन छ बुलेट चढ्ने, पैसा भने साइकल किन्न पनि छैन मेरो खप्पर।",negative,neutral
+NeuralEnsemble (val_f1),merged_code_mixed_23312,devanagari,"मन छ बुलेट चढ्ने, पैसा भने साइकल किन्न पनि छैन मेरो खप्पर।",negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_23312,romanized,"man chha bullet chadne, paisa bhane cycle kinna pani chhaina mero khappar.",negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_23312,code_mixed,"man chha Bullet chadne, paisa chai cycle kinna pani chhaina mero luck.",negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_23436,devanagari,माता जी को घर कुन ठाउँ हो काठमाडौंमा,neutral,neutral
@@ -78,7 +78,7 @@ NeuralEnsemble (val_f1),merged_code_mixed_25859,devanagari,टिकटक आ�
 NeuralEnsemble (val_f1),merged_code_mixed_25859,romanized,tik tok id k x didi ko,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_25859,code_mixed,Didi ko TikTok ID k ho?,neutral,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_26471,devanagari,ब्याकग्राउन्ड म्युजिक चाहिँ बन्द गर्नै पर्छ। यो रिस उठाउने छ र अन्तर्वार्तामा बाधा पुर्‍याइरहेको छ।,negative,negative
-NeuralEnsemble (val_f1),merged_code_mixed_26471,romanized,background music chai banda garnai parchha. yo ris uthaune chha ra antarbartama badha puryairaheko chha.,negative,positive
+NeuralEnsemble (val_f1),merged_code_mixed_26471,romanized,background music chai banda garnai parchha. yo ris uthaune chha ra antarbartama badha puryairaheko chha.,negative,neutral
 NeuralEnsemble (val_f1),merged_code_mixed_26471,code_mixed,background music chai banda garnai parxa. it's annoying and disturbing the interview,negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_27240,devanagari,लाइभ परफर्मेन्स भनेर सबैलाई ट्र्याकमा गाउन लगाउने ? बकवास,negative,negative
 NeuralEnsemble (val_f1),merged_code_mixed_27240,romanized,live gayan bhanera sabailai track ma gauna laune ? bakwas,negative,neutral
@@ -103,7 +103,7 @@ NeuralEnsemble (val_f1),merged_nepsee_1570582295572283393:0,romanized,Dengu sank
 NeuralEnsemble (val_f1),merged_nepsee_1570582295572283393:0,code_mixed,Dengue sankramit haruka lagi 24-hour hotline start.,neutral,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1621707463711154176:2,devanagari,कसरी दुर्घटना भयो दाई सुनेर देखेर अत्यन्तै दुःख लाग्यो।,negative,negative
 NeuralEnsemble (val_f1),merged_nepsee_1621707463711154176:2,romanized,"Kasari durghatana bhayo dai, sunera herera atyantai dukha lagyo.",negative,neutral
-NeuralEnsemble (val_f1),merged_nepsee_1621707463711154176:2,code_mixed,"Kasari accident bhayo dai, sunera herera ekdam sad lagyo.",negative,neutral
+NeuralEnsemble (val_f1),merged_nepsee_1621707463711154176:2,code_mixed,"Kasari accident bhayo dai, sunera herera ekdam sad lagyo.",negative,negative
 NeuralEnsemble (val_f1),merged_nepsee_1622099336107630592:1,devanagari,त्यस लगत्तै पार्टी कार्यालय बाट आज म विषेश पत्रकार सम्मेलन गर्दैछु।,neutral,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1622099336107630592:1,romanized,Tyas lagattai party karyalaya bata aaja ma bishesh patrakar sammelan gardaichhu.,neutral,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1622099336107630592:1,code_mixed,Tyas lagattai party office bata aaja ma special press conference gardaichhu.,neutral,neutral
@@ -118,7 +118,7 @@ NeuralEnsemble (val_f1),merged_nepsee_1657246619669270528:1,romanized,Yo subidha
 NeuralEnsemble (val_f1),merged_nepsee_1657246619669270528:1,code_mixed,Yo facility use gare bapat kunai charge tirna parne chhaina.,neutral,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1674439304377171969:3,devanagari,यद्यपी नेपालमा यो सिद्धान्त प्रभावकारी प्रयोग भएको छैन।,negative,negative
 NeuralEnsemble (val_f1),merged_nepsee_1674439304377171969:3,romanized,Yadyapi Nepalma yo siddhanta prabhavkari tarikale prayog bhayeko chhaina.,negative,negative
-NeuralEnsemble (val_f1),merged_nepsee_1674439304377171969:3,code_mixed,Though Nepal ma yo principle effectively apply bhayeko chhaina.,negative,negative
+NeuralEnsemble (val_f1),merged_nepsee_1674439304377171969:3,code_mixed,Though Nepal ma yo principle effectively apply bhayeko chhaina.,negative,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1676981139624562688:1,devanagari,दिल्लीको आदेश मान्ने सांसदको बहुमत रहेछ सरकारमा ।,negative,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1676981139624562688:1,romanized,Dillyko adesh manne sansadko bahumat rahechha sarkarma.,negative,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1676981139624562688:1,code_mixed,Delhi ko order manne MP haruko majority rahechha government ma.,negative,neutral
@@ -135,7 +135,7 @@ NeuralEnsemble (val_f1),merged_nepsee_1829788160387399758:1,devanagari,तपा
 NeuralEnsemble (val_f1),merged_nepsee_1829788160387399758:1,romanized,Tapaiko yo uplabdhima hami sabai gaurabanvit chhau.,positive,positive
 NeuralEnsemble (val_f1),merged_nepsee_1829788160387399758:1,code_mixed,Tapai ko yo achievement ma hami sabai proud chhau.,positive,positive
 NeuralEnsemble (val_f1),merged_nepsee_1839126925518024815:1,devanagari,यो पुलले नेपालको भूगोल मात्र होइन भावनालाइ पनि जोडेको छ ।,positive,positive
-NeuralEnsemble (val_f1),merged_nepsee_1839126925518024815:1,romanized,Yo pulle Nepalko bhugol matra hoina bhawanalai pani jodeko chha.,positive,neutral
+NeuralEnsemble (val_f1),merged_nepsee_1839126925518024815:1,romanized,Yo pulle Nepalko bhugol matra hoina bhawanalai pani jodeko chha.,positive,negative
 NeuralEnsemble (val_f1),merged_nepsee_1839126925518024815:1,code_mixed,Yo bridge le Nepal ko geography matra haina emotions lai pani connect gareko chha.,positive,positive
 NeuralEnsemble (val_f1),merged_nepsee_1844952124498772096:1,devanagari,आपसी सहयोगको भावना अझै प्रगाढ बनोस्।,positive,positive
 NeuralEnsemble (val_f1),merged_nepsee_1844952124498772096:1,romanized,Aapasi sahayogko bhawana ajhai pragadh banos.,positive,positive
@@ -159,7 +159,7 @@ NeuralEnsemble (val_f1),merged_nepsee_1944367632049737815:0,devanagari,थाइ
 NeuralEnsemble (val_f1),merged_nepsee_1944367632049737815:0,romanized,Thailand ko netritwasangako antarkriya phaladayi rahyo.,positive,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1944367632049737815:0,code_mixed,Thailand ko leadership sangako interaction fruitful rahyo.,positive,positive
 NeuralEnsemble (val_f1),merged_nepsee_1958014581076295912:0,devanagari,श्रद्धेय प्रदीप गिरि दाइ एउटा त्यस्तो पुस्तक हुनुहुन्थ्यो जसलाई कहिल्यै पढेर सकिँदैन।,positive,positive
-NeuralEnsemble (val_f1),merged_nepsee_1958014581076295912:0,romanized,Shraddheya Pradip Giri dai euta tyasto pustak hunuhunthyo jaslai kahilyai padhera sakindaina.,positive,neutral
+NeuralEnsemble (val_f1),merged_nepsee_1958014581076295912:0,romanized,Shraddheya Pradip Giri dai euta tyasto pustak hunuhunthyo jaslai kahilyai padhera sakindaina.,positive,positive
 NeuralEnsemble (val_f1),merged_nepsee_1958014581076295912:0,code_mixed,Shraddheya Pradip Giri dai euta tyasto book hunuhunthyo jaslai kahile pani padhera sakindaina.,positive,neutral
 NeuralEnsemble (val_f1),merged_nepsee_1963574765656113401:0,devanagari,सामाजिक सञ्जालको विषयमा सरकारले जुन निर्णय गरेको छ त्यो गलत छ।,negative,negative
 NeuralEnsemble (val_f1),merged_nepsee_1963574765656113401:0,romanized,Samajik sanjalko bishayma sarkarle jun nirnaya gareko chha tyo galat chha.,negative,negative

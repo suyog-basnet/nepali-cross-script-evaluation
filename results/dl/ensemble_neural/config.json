@@ -7,14 +7,14 @@
     "muril_consistency_l1"
   ],
   "member_val_macro_f1": {
-    "muril_translit": 0.729184,
-    "xlmr_translit": 0.720463,
-    "muril_consistency_l1": 0.733757
+    "muril_translit": 0.746934,
+    "xlmr_translit": 0.720195,
+    "muril_consistency_l1": 0.744663
   },
   "weights": {
-    "muril_translit": 0.334582,
-    "xlmr_translit": 0.326627,
-    "muril_consistency_l1": 0.338792
+    "muril_translit": 0.342043,
+    "xlmr_translit": 0.317992,
+    "muril_consistency_l1": 0.339966
   },
   "weighting": "val_f1",
   "weight_power": 2.0,

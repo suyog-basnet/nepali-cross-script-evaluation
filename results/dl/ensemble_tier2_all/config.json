@@ -9,18 +9,18 @@
     "xlmr_consistency_l1"
   ],
   "member_val_macro_f1": {
-    "muril_translit": 0.729184,
-    "muril_translit_tuned": 0.742227,
-    "muril_consistency_l1": 0.733757,
-    "xlmr_translit": 0.720463,
-    "xlmr_consistency_l1": 0.723079
+    "muril_translit": 0.746934,
+    "muril_translit_tuned": 0.748239,
+    "muril_consistency_l1": 0.744663,
+    "xlmr_translit": 0.720195,
+    "xlmr_consistency_l1": 0.721077
   },
   "weights": {
-    "muril_translit": 0.199671,
-    "muril_translit_tuned": 0.206879,
-    "muril_consistency_l1": 0.202184,
-    "xlmr_translit": 0.194924,
-    "xlmr_consistency_l1": 0.196342
+    "muril_translit": 0.205801,
+    "muril_translit_tuned": 0.20652,
+    "muril_consistency_l1": 0.204551,
+    "xlmr_translit": 0.19133,
+    "xlmr_consistency_l1": 0.191799
   },
   "weighting": "val_f1",
   "weight_power": 2.0,

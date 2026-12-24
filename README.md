@@ -40,8 +40,15 @@ python scripts/rebuild_splits.py --apply
 python scripts/train_bilstm.py
 python scripts/train_transformer.py --model xlmr      # GPU recommended
 python scripts/train_transformer.py --model muril     # GPU recommended
+# Optional cross-script interventions and ensembles
+python scripts/train_transformer.py --model muril --translit-aug
+python scripts/train_transformer.py --model muril --consistency-lambda 1.0
+python scripts/ensemble_models.py --models muril_translit xlmr_translit muril_consistency_l1 \
+  --weighting val_f1 --weight-power 2.0 --out-name ensemble_neural
 # Comparison and error analysis: run notebooks/04_model_comparison_and_error_analysis.ipynb
 python scripts/triplet_stats.py                       # confidence intervals and McNemar tests
+python scripts/generate_paper_tables.py               # full comparison/significance tables
+python scripts/generate_paper_figures.py              # paper figures
 ```
 
 Checks:
@@ -63,22 +70,28 @@ All runs use seed 42.
 
 ## Results
 
-> **Stage 1 note:** the split files were rebuilt to fix tweet-level leakage. The table and artifacts in `results/` are still the frozen pre-rebuild baseline from tag `old-splits-baseline` and have **not** yet been regenerated on the corrected splits (Stage 2). Do not compare them directly with corrected-split experiments.
-
-Percentages. Triplet metrics are over the 68 triplets.
+All numbers below are on the leak-free rebuilt splits (13,009 train / 1,614 validation / 1,623 test), not the old pre-rebuild baseline. Percentages; triplet metrics are over the 68 triplets.
 
 | Model | Test accuracy | Test macro-F1 | 3-way agreement | Flip rate | All-3-correct |
 |---|---|---|---|---|---|
-| TF-IDF + LogReg | 72.3 | 72.2 | 57.4 | 42.6 | 47.1 |
-| TF-IDF + SVM | 72.0 | 71.9 | 55.9 | 44.1 | 47.1 |
-| BiLSTM | 66.3 | 66.3 | 32.4 | 67.7 | 27.9 |
-| XLM-R | 73.6 | 73.7 | 58.8 | 41.2 | 55.9 |
-| MuRIL | 75.2 | 75.2 | 75.0 | 25.0 | 70.6 |
+| TF-IDF + LogReg | 71.0 | 70.8 | 58.8 | 41.2 | 51.5 |
+| TF-IDF + SVM | 70.8 | 70.6 | 58.8 | 41.2 | 51.5 |
+| BiLSTM | 66.7 | 66.7 | 47.1 | 52.9 | 35.3 |
+| BiLSTM-BPE | 66.1 | 66.2 | 44.1 | 55.9 | 32.4 |
+| XLM-R | 70.1 | 69.8 | 58.8 | 41.2 | 58.8 |
+| XLM-R + Translit | 71.6 | 71.5 | 76.5 | 23.5 | 72.1 |
+| XLM-R + Consistency (L1) | 71.7 | 71.4 | 70.6 | 29.4 | 69.1 |
+| MuRIL | 68.9 | 68.7 | 72.1 | 27.9 | 67.6 |
+| MuRIL + Translit | 72.4 | 72.4 | 77.9 | 22.1 | 73.5 |
+| MuRIL + Consistency (L1) | 71.8 | 71.7 | 79.4 | 20.6 | 75.0 |
+| MuRIL + Translit (Tuned) | 73.6 | 73.4 | 77.9 | 22.1 | 73.5 |
+| Ensemble (Neural) | 75.2 | 75.1 | 83.8 | 16.2 | 77.9 |
+| Ensemble (Tier 2 All) | 76.2 | 76.0 | 83.8 | 16.2 | 77.9 |
 
-Per-script results are in `results/comparison/model_comparison_per_script.csv`. Bootstrap confidence intervals and McNemar tests (with Holm-adjusted p-values) are in `results/comparison/triplet_ci.csv` and `results/comparison/triplet_mcnemar.csv`.
+Per-script results are in `results/comparison/model_comparison_per_script.csv`; disaggregated source results and significance tests are in `results/comparison/test_disaggregated_by_source.csv` and `results/comparison/significance_tests.csv`. Bootstrap confidence intervals and McNemar tests for the five base models are in `results/comparison/triplet_ci.csv` and `results/comparison/triplet_mcnemar.csv`.
 
 ## Limitations
 
-- There are only 68 triplets, so the intervals are wide (MuRIL 3-way agreement: 75.0%, 95% CI 64.7–85.3).
+- There are only 68 triplets, so the intervals are wide (MuRIL 3-way agreement: 72.1%, 95% CI 61.8–82.4).
 - Each model was trained once.
-- The reported model numbers are still from the pre-rebuild splits (tag `old-splits-baseline`); they will be regenerated after Stage 2. The split files themselves now pass strict tweet/pair/group/text and controlled near-duplicate checks via `scripts/check_splits.py`.
+- The controlled triplet source pool, near-duplicates around it, and all clusters sharing a source identity across splits were removed during the leak-free split rebuild; `scripts/check_splits.py` verifies no shared source tweets/groups/texts and no controlled overlap.

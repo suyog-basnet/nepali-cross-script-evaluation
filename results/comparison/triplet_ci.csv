@@ -1,11 +1,11 @@
 model,metric,n_groups,count,mean,ci95_low,ci95_high
-TF-IDF + LogReg,consistent,68,39,0.5735,0.4559,0.6912
-TF-IDF + LogReg,consistent_correct,68,32,0.4706,0.3529,0.5882
-TF-IDF + SVM,consistent,68,38,0.5588,0.4412,0.6765
-TF-IDF + SVM,consistent_correct,68,32,0.4706,0.3529,0.5882
-BiLSTM,consistent,68,22,0.3235,0.2206,0.4412
-BiLSTM,consistent_correct,68,19,0.2794,0.1765,0.3824
+TF-IDF + LogReg,consistent,68,40,0.5882,0.4706,0.7059
+TF-IDF + LogReg,consistent_correct,68,35,0.5147,0.3971,0.6324
+TF-IDF + SVM,consistent,68,40,0.5882,0.4706,0.7059
+TF-IDF + SVM,consistent_correct,68,35,0.5147,0.3971,0.6324
+BiLSTM,consistent,68,32,0.4706,0.3529,0.5882
+BiLSTM,consistent_correct,68,24,0.3529,0.2353,0.4706
 XLM-R,consistent,68,40,0.5882,0.4706,0.7059
-XLM-R,consistent_correct,68,38,0.5588,0.4412,0.6765
-MuRIL,consistent,68,51,0.75,0.6471,0.8529
-MuRIL,consistent_correct,68,48,0.7059,0.6029,0.8088
+XLM-R,consistent_correct,68,40,0.5882,0.4706,0.7059
+MuRIL,consistent,68,49,0.7206,0.6176,0.8235
+MuRIL,consistent_correct,68,46,0.6765,0.5588,0.7794
