@@ -145,20 +145,23 @@ To reduce the inconsistency, we test four interventions on top of the five basel
 \begin{itemize}
 \item \textbf{Light text normalization:} We apply Unicode NFKC normalization and collapse runs of three or more identical characters to a single character (e.g., \emph{ramrooo} $\to$ \emph{ramro}), keeping valid two-character sequences intact.
 \item \textbf{BiLSTM-BPE:} We replace the 8,000-word vocabulary of the baseline BiLSTM with an 8,000-token Byte-Pair Encoding (BPE) subword vocabulary over normalized text, raise the maximum sequence length from 128 to 160 tokens, and use a cosine learning-rate schedule. On the validation split, BPE tokenization drops out-of-vocabulary (OOV) rates from 0.79\% to 0.00\% on Devanagari and from 16.07\% to 0.12\% on Romanized text.
-\item \textbf{Tuned MuRIL (MuRIL + Translit (Tuned)):} We train MuRIL on the 15,380-example transliteration-augmented corpus with normalization, learning rate $3\times 10^{-5}$, cosine schedule, up to 6 epochs, and label smoothing $0.05$.
+\item \textbf{Tuned MuRIL (MuRIL + Translit (Tuned)):} We train MuRIL on the 15,380-example transliteration-augmented corpus with normalization, learning rate $3\times 10^{-5}$, cosine schedule, up to 6 epochs, and label smoothing $0.05$. The configuration and checkpoint were selected using validation macro-F1 only; the test set and triplets were not used.
 \item \textbf{Validation-weighted neural ensembling:} We average predicted class probabilities with non-negative weights proportional to $(\text{Val Macro-F1})^2$, fit only on the validation split. Ensemble (Neural) combines MuRIL + Translit (weight 0.342), XLM-R + Translit (0.318), and MuRIL + Consistency (L1) (0.340). Ensemble (All) combines all five intervention-trained Transformers: MuRIL + Translit (0.206), MuRIL + Translit (Tuned) (0.207), MuRIL + Consistency (L1) (0.205), XLM-R + Translit (0.191), and XLM-R + Consistency (L1) (0.192).
 \end{itemize}
 
 \subsection{Disaggregated Evaluation and Statistical Significance}
 Because the test split combines distinct public sources, we break down the 1,623 test sentences by origin: NEPSEE ($N=284$, Devanagari tweets), code-mixed YouTube comments ($N=1,059$), NepaliXlit Romanized ($N=140$), and NepaliXlit Devanagari ($N=140$). We also compute paired flip and both-correct rates across the 140 NepaliXlit Romanized--Devanagari test pairs (RomPair). To check whether gains over MuRIL and XLM-R hold up statistically, we run two-sided exact McNemar tests on discordant item pairs and 2,000-resample paired bootstrap 95\% confidence intervals on test accuracy, test macro-F1, triplet accuracy, and All-3-Correct consistency.
 
-\textbf{Metrics.} On the test set we report accuracy, macro-averaged precision, recall and F1 (macro-F1 is the main metric), macro-F1 for each script, F1 for each class, and row-normalised confusion matrices. On the triplets, let item $i$ have gold label $y_i$ and predictions $\hat y_i^{D},\hat y_i^{R},\hat y_i^{C}$ for the Devanagari, Romanized and code-mixed forms, over $N$ items.
+\textbf{Metrics.} On the test set we report accuracy, macro-averaged precision, recall and F1 (macro-F1 is the main metric), macro-F1 for each script, F1 for each class, and row-normalised confusion matrices. Test accuracy is the fraction of the 1,623 test sentences classified correctly, $\tfrac{1}{N_{\mathrm{test}}}\sum_j \mathbb{1}[\hat y_j=y_j]$, where each sentence is counted once; test macro-F1 averages F1 equally over the three sentiment classes. On the triplets, let item $i$ have gold label $y_i$ and predictions $\hat y_i^{D},\hat y_i^{R},\hat y_i^{C}$ for the Devanagari, Romanized and code-mixed forms, over $N=68$ triplets (204 utterances), with $s\in\{D,R,C\}$.
+{\small
 \begin{align}
-\text{CCR} &= \tfrac{1}{N}\sum_i \mathbb{1}[\hat y_i^{D}=\hat y_i^{R}=\hat y_i^{C}] \\
+\text{Triplet accuracy} &= \tfrac{1}{3N}\sum_i\sum_s \mathbb{1}[\hat y_i^{s}=y_i] \\
+\text{CCR (3-way agreement)} &= \tfrac{1}{N}\sum_i \mathbb{1}[\hat y_i^{D}=\hat y_i^{R}=\hat y_i^{C}] \\
 \text{Flip rate} &= 1-\text{CCR} \\
-\text{Correct CCR} &= \tfrac{1}{N}\sum_i \mathbb{1}[\hat y_i^{D}=\hat y_i^{R}=\hat y_i^{C}=y_i]
+\text{All-3-Correct} &= \tfrac{1}{N}\sum_i \mathbb{1}[\hat y_i^{D}=\hat y_i^{R}=\hat y_i^{C}=y_i]
 \end{align}
-CCR can be high for a model that is consistently wrong, so we report correct CCR separately \citep{qi2023crosslingual}. We also report pairwise flip rates between each two forms and paired bootstrap intervals (2,000 resamples). To compare two models on the same items we use an exact test on the items where only one of them is right or consistent (McNemar's test). We report unadjusted p-values and, for the headline comparisons with baseline MuRIL, Holm-adjusted p-values.
+}
+Triplet accuracy is the fraction of individual triplet utterances classified correctly, and triplet macro-F1 is macro-F1 over all 204 triplet utterances. CCR measures whether the three forms receive the same label regardless of whether that label is correct, so it can be high for a model that is consistently wrong; All-3-Correct (correct CCR) requires the three predictions to agree and match the gold label \citep{qi2023crosslingual}. Thus a model can have high triplet accuracy while having lower All-3-Correct if it is correct on two forms and flips on the third. We also report pairwise flip rates between each two forms and paired bootstrap intervals (2,000 resamples). To compare two models on the same items we use an exact test on the items where only one of them is right or consistent (McNemar's test). We report unadjusted p-values and, for the headline comparisons with baseline MuRIL, Holm-adjusted p-values.
 
 \section{Results and Analysis}
 \label{sec:results}
@@ -287,7 +290,7 @@ Ensemble (All) & \textbf{.864} & \textbf{.775} & \textbf{.610} & \textbf{.593} &
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig6_significance_bootstrap_ci.png}
-\caption{Paired 1,000-resample bootstrap 95\% confidence intervals for intervention differences against the baseline MuRIL and XLM-R models.}
+\caption{Paired 2,000-resample bootstrap 95\% confidence intervals for intervention differences against the baseline MuRIL and XLM-R models.}
 \label{fig:sig}
 \end{figure}
 
@@ -301,6 +304,8 @@ Ensemble (All) & \textbf{.864} & \textbf{.775} & \textbf{.610} & \textbf{.593} &
 \textbf{Statistical significance.} Figure~\ref{fig:sig} shows paired 2,000-resample bootstrap 95\% confidence intervals and exact McNemar tests. Compared against baseline MuRIL on the 1,623-sentence test set, Ensemble (All) improves accuracy by $+7.21$ pp (McNemar exact $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+5.36, +9.18]$ pp) and macro-F1 by $+7.33$ pp (bootstrap $p=0.001$, 95\% CI $[+5.41, +9.35]$ pp). Ensemble (Neural) also beats baseline MuRIL ($+6.28$ pp accuracy, McNemar $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+4.50, +8.13]$ pp; $+6.40$ pp macro-F1, bootstrap $p=0.001$, 95\% CI $[+4.54, +8.27]$ pp). On the 68-triplet set ($N=68$ groups), Ensemble (All) improves triplet accuracy over baseline MuRIL by $+5.39$ pp (McNemar $p=0.0127$, bootstrap $p=0.019$), and raises All-3-Correct by $+10.29$ pp (67.65\% $\to$ 77.94\%; McNemar $p=0.065$, bootstrap $p=0.036$); Ensemble (Neural) similarly raises All-3-Correct by $+10.29$ pp (McNemar $p=0.092$, bootstrap $p=0.058$). Both ensembles beat baseline XLM-R on All-3-Correct ($+19.12$ pp; McNemar $p=0.0072$ for both, bootstrap $p=0.006$ and $0.003$), as do MuRIL + Translit ($p=0.041$ McNemar) and MuRIL + Consistency (L1) ($p=0.035$ McNemar) on the same metric. The eight interventions compared with baseline MuRIL on test accuracy form one family. After Holm correction, Ensemble (All) and Ensemble (Neural) remain significant (adjusted $p<0.001$), as do MuRIL + Translit (adjusted $p=0.002$), MuRIL + Consistency (L1) (adjusted $p=0.012$), and MuRIL + Translit (Tuned) (adjusted $p<0.001$); the two XLM-R interventions and BiLSTM-BPE do not (adjusted $p\approx0.089$). On the 68 triplets, neither ensemble differs significantly from baseline MuRIL on All-3-Correct by exact McNemar test (McNemar $p=0.092$ and $0.065$).
 
 \textbf{Where the flips occur.} Figure~\ref{fig:flips} shows that Devanagari--Romanized flips are the largest for most models, whereas Devanagari--code-mixed flips are rarest or tied for rarest. Ensemble (All) reduces Devanagari--code-mixed flips from 14.71\% (baseline MuRIL) to 7.35\% (5/68 triplets) and Devanagari--Romanized flips from 25.00\% to 13.24\% (9/68). Ensemble (Neural) cuts Romanized--code-mixed flips from 17.65\% (MuRIL) to 13.24\% (9/68). Among the 11 remaining flips of Ensemble (All), the Romanized form is the odd one out in 6; for Ensemble (Neural), it is the odd one out in 7 of 11.
+
+\textbf{Error analysis.} Ensemble (All) does not classify all three forms correctly on 15 of the 68 triplets (22.06\%). Four of these (5.88\% of triplets) are consensus errors: all three forms receive the same wrong label, involving implicit criticism, sarcasm, or world knowledge rather than a script-specific cue. The other 11 (16.18\%) are script flips: ten have two forms correct and one wrong, and one has only the Devanagari form correct. At the utterance level, 180/204 (88.24\%) triplet predictions are correct; of the 24 errors, 12 come from the four consensus-wrong groups and 12 from script flips. Among the 11 flipped triplets, the odd form is Romanized in 6, Devanagari in 3, and code-mixed in 2. Counting all misclassified forms in those flips, Romanized is wrong in 7, code-mixed in 3, and Devanagari in 2 (one group has both Romanized and code-mixed wrong). Romanized-only flips often occur when the sentiment cue appears as an English word in the code-mixed form but as a Nepali word in Romanized form (e.g., \emph{boycott}/\emph{bahishkar}, \emph{annoying}/\emph{ris uthaune}, \emph{fruitful}/\emph{phaladayi}, \emph{nonsense}/\emph{bakwas}, \emph{emotions}/\emph{bhawana}). Other flips involve negation scope in code-mixed text (e.g., \emph{be careful ... chaina}) and idiomatic or contrastive phrasing in Devanagari.
 
 \textbf{Classes.} Positive is the easiest class and neutral the hardest. For Ensemble (All), test F1 is 0.817 for positive, 0.751 for negative, and 0.712 for neutral (compared with 0.775, 0.693, and 0.592 for baseline MuRIL). Most errors involve the neutral class (Appendix~\ref{app:cm}).
 
@@ -333,8 +338,8 @@ Results come from one data split and one seed (42) for every model,
 with a single hyper-parameter setting for each neural model;
 multi-seed runs with mean $\pm$ standard deviation are needed before
 the single-model ordering is claimed firmly.
-% TODO: state how many configurations were tried for the tuned MuRIL, and
-% that the tuning and the ensemble members were chosen on validation data only.
+% TODO (authors): state how many configurations were tried for the tuned MuRIL.
+% Validation-only selection of the tuned configuration and ensemble members is stated in Section 3.2.
 On the ordinary
 test set, the Devanagari and Romanized subsets come from different
 sources and domains, so the per-script test gap is not a pure script
