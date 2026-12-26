@@ -515,7 +515,7 @@ def plot_fig5_disaggregated_by_source(
     ax_bar.set_xlim(0.0, max(58.0, max_pair_flip + 10.0))
     ax_bar.set_xlabel("Flip Rate (%) — Lower is Better")
     pair_n = int(df["RomPair N"].iloc[0]) if n > 0 else 148
-    ax_bar.set_title(f"merged_romanized_pair Flip Rate (n={pair_n} pairs)")
+    ax_bar.set_title(f"Romanized–Devanagari Flip Rate (n={pair_n} pairs)")
     ax_bar.grid(axis="x", linestyle="--", alpha=0.35)
     ax_bar.grid(axis="y", visible=False)
 
@@ -624,7 +624,7 @@ def plot_fig6_significance_bootstrap_ci(
         edgecolor="#DDDDDD",
     )
     fig.suptitle(
-        "Paired Bootstrap Significance vs. Base MuRIL (95% CI, n = 1,637)",
+        "Paired Bootstrap Significance vs. Base MuRIL (95% CI, n = 1,623)",
         y=1.06,
     )
     fig.savefig(out_path, dpi=dpi, bbox_inches="tight", facecolor="white")

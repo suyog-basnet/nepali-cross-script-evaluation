@@ -1,43 +1,17 @@
 \documentclass[11pt]{article}
 
-% Change "review" to "final" to generate the final (sometimes called camera-ready) version.
-% Change to "preprint" to generate a non-anonymous version with page numbers.
-\usepackage[final]{acl}
+\usepackage[review]{acl}
 
-% Standard package includes
 \usepackage{times}
 \usepackage{latexsym}
 
-% For proper rendering and hyphenation of words containing Latin characters (including in bib files)
 \usepackage[T1]{fontenc}
-% For Vietnamese characters
-% \usepackage[T5]{fontenc}
-% See https://www.latex-project.org/help/documentation/encguide.pdf for other character sets
 
-% This assumes your files are encoded as UTF8
 \usepackage[utf8]{inputenc}
 
-% This is not strictly necessary, and may be commented out,
-% but it will improve the layout of the manuscript,
-% and will typically save some space.
-%\usepackage{microtype}
-
-% This is also not strictly necessary, and may be commented out.
-% However, it will improve the aesthetics of text in
-% the typewriter font.
-%\usepackage{inconsolata}
-
-%Including images in your LaTeX document requires adding
-%additional package(s)
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs,array,amsmath,amssymb,xcolor}
-
-% If the title and author information does not fit in the area allocated, uncomment the following
-%
-%\setlength\titlebox{<dim>}
-%
-% and set <dim> to something 5cm or larger.
 
 \title{Evaluating and Improving Cross-Script Consistency of Deep Learning Models for Nepali Sentiment Analysis}
 \author{Anonymous CHiPSAL submission}
@@ -45,19 +19,19 @@
 \maketitle
 
 \begin{abstract}
-Nepali is written online in Devanagari, in Romanized form, and in Nepali--English code-mixed text, often with informal spelling. A sentiment classifier should assign the same label to an opinion regardless of which script it is written in, yet evaluations typically report accuracy on a single form. We built a cleaned three-class corpus from three public sources, tagged each sentence as Devanagari or Romanized, and split it by canonical source cluster (13,009 training, 1,614 validation, and 1,623 test sentences). We also assembled a frozen paired test set of 68 triplets (204 sentences) confirmed by four of the authors, each giving the same sentence in Devanagari, Romanized, and code-mixed forms. Among five baselines (linear SVM, logistic regression, BiLSTM, XLM-R, MuRIL), TF-IDF + logistic regression achieves the highest test macro-F1 (0.708) and MuRIL the highest 3-way consistency (72.06\%, 49/68 triplets; 67.65\% All-3-Correct), while XLM-R (58.82\%), TF-IDF (58.82\%), and BiLSTM (47.06\%) flip more often, and Romanized text is the weakest form on the controlled triplets. To reduce cross-script inconsistency, we test train-only Devanagari-to-Romanized transliteration augmentation on NEPSEE rows, Jensen--Shannon consistency regularization ($\lambda=1.0$), a BPE-tokenized BiLSTM with Unicode/repeat normalization, tuned MuRIL, and validation-weighted neural ensembling. On the held-out test set, Ensemble (All) reaches 76.16\% accuracy (0.7600 macro-F1), significantly outperforming baseline MuRIL (McNemar $p<0.001$; Holm-adjusted $p<0.001$) and XLM-R ($p<0.001$). On the 68 controlled triplets, Ensemble (Neural) and Ensemble (All) reduce the 3-way flip rate from 27.94\% to 16.18\% (83.82\% 3-way agreement) and raise All-3-Correct consistency from 67.65\% to 77.94\% (53/68 triplets), significantly improving triplet accuracy over baseline MuRIL (McNemar $p=0.019$ and $0.013$), although neither ensemble differs significantly from baseline MuRIL on All-3-Correct (McNemar $p=0.092$ and $0.065$).
+Nepali is written online in Devanagari, in Romanized form and as Nepali--English code-mixed text, often with informal spelling. A sentiment classifier should give an opinion the same label in all three, but evaluations usually report accuracy on one form. We build a three-class corpus from three public sources (13,009 training, 1,614 validation and 1,623 test sentences) and a frozen test set of 68 triplets, each giving one sentence in all three forms. Among five baselines, TF-IDF with logistic regression has the highest test macro-F1 (0.708), while MuRIL gives the same label to all three forms most often (49/68 triplets). We then test transliteration augmentation, Jensen--Shannon consistency regularization, BPE subword modeling, tuning of MuRIL and probability ensembling. An ensemble of five Transformers reaches 0.760 test macro-F1 and 76.16\% accuracy, against 0.687 and 68.95\% for baseline MuRIL (Holm-adjusted McNemar $p<0.001$). On the triplets it raises the share of consistent triplets from 72.06\% to 83.82\%, and the share that is both consistent and correct from 67.65\% to 77.94\%. The latter gain is not significant by exact McNemar test ($p=0.065$).
 \end{abstract}
 
 \noindent\textbf{Keywords:} Nepali, sentiment analysis, cross-script consistency, Romanized Nepali, code-mixing, transliteration, low-resource NLP
 
 \section{Introduction}
-Nepali speakers write online in Devanagari, in Romanized Nepali, and in Nepali--English code-mixed text, and spelling varies widely. Take one opinion in three forms: \emph{yo film dherai ramro cha} (Romanized), \emph{yo movie dherai ramro cha} (code-mixed), and the same sentence in Devanagari. All three are positive, so a classifier should predict Positive for each, yet a model can still flip its prediction just because the script changed. Mixed scripts are common in Nepali social media text \citep{sitoula2025nepemo,sapkota2026lipimix}, and multilingual encoders are reported to do worse on transliterated input \citep{khanuja2021muril,pant2026slm}.
+Nepali speakers write online in Devanagari, in Romanized Nepali, and in Nepali--English code-mixed text, and spelling varies widely. For example, \emph{yo film dherai ramro cha} (Romanized), \emph{yo movie dherai ramro cha} (code-mixed) and the Devanagari version of the sentence all express the same positive opinion, so a classifier should label all three Positive. Mixed scripts are common in Nepali social media text \citep{sitoula2025nepemo,sapkota2026lipimix}, and multilingual encoders are reported to do worse on transliterated input \citep{khanuja2021muril,pant2026slm}.
 
 We test whether Nepali sentiment classifiers keep the same label across Devanagari, Romanized, and code-mixed versions of a sentence, and whether cross-script training and ensembling improve both accuracy and consistency. Evaluating 13 model configurations on a held-out test set and a controlled set of equivalent triplets, we ask how sentiment performance changes across Devanagari, Romanized, and code-mixed Nepali; whether models predict consistently for equivalent sentences in different forms; which model family is most robust to script variation; and whether script-aware augmentation, consistency regularization, subword tokenization, and ensembling reduce inconsistency.
 
-Existing Nepali sentiment resources are mostly Devanagari \citep{rauniyar2023naet,nyachhyon2025nlue}. Work on Romanized and code-mixed Nepali uses different sentences for each script \citep{pahari2024cross,sitoula2025nepemo,patel2026nepalixlit}, reporting accuracy per script without testing whether the same sentence receives the same prediction when only its form changes. Consistency has been measured for factual knowledge across languages \citep{qi2023crosslingual} and used as a training signal for English sentiment \citep{li2025scr}, while changing the script has been shown to lower the safety of LLM answers in Punjabi \citep{attri2026punjabi}; yet cross-script prediction consistency has not been studied for Nepali sentiment.
+Existing Nepali sentiment resources are mostly Devanagari \citep{rauniyar2023naet,nyachhyon2025nlue}. Work on Romanized and code-mixed Nepali uses different sentences for each script \citep{pahari2024cross,sitoula2025nepemo,patel2026nepalixlit}, reporting accuracy per script without testing whether the same sentence receives the same prediction when only its form changes. Consistency has been measured for factual knowledge across languages \citep{qi2023crosslingual} and used as a training signal for English sentiment \citep{li2025scr}, while changing the script has been shown to lower the safety of LLM answers in Punjabi \citep{attri2026punjabi}; but we found no study of cross-script prediction consistency for Nepali sentiment.
 
-Measuring consistency requires a clean single-form baseline first. We build a script-tagged corpus from three public datasets, split it by group so that a Devanagari sentence and its Romanized counterpart never cross splits, and verify a paired test set of 68 three-way triplets. Building on five baselines (two TF-IDF classifiers, a BiLSTM, XLM-R, and MuRIL), we test transliteration augmentation, consistency regularization, BPE subword modeling with normalization, and validation-weighted ensembling. We also break down test results by source and run paired significance tests.
+We build a script-tagged corpus from three public datasets, split it by group so that a Devanagari sentence and its Romanized counterpart never cross splits, and verify a paired test set of 68 three-way triplets. Building on five baselines (two TF-IDF classifiers, a BiLSTM, XLM-R, and MuRIL), we test transliteration augmentation, consistency regularization, BPE subword modeling with normalization, and validation-weighted ensembling. We also break down test results by source and run paired significance tests.
 
 \paragraph{Contributions and Paper Organization.}
 Our main contributions are: (1) a cleaned, script-tagged Nepali sentiment corpus with a group-wise split; (2) a paired cross-script test set of 68 triplets, confirmed by four of the authors and frozen with a SHA-256 hash; (3) a cross-script consistency benchmark across TF-IDF, recurrent, and multilingual Transformer models; and (4) an empirical comparison of transliteration augmentation, Jensen--Shannon consistency loss, BPE subword modeling, and validation-weighted ensembling. Section~\ref{sec:related} reviews 20 related works, Section~\ref{sec:method} describes the datasets, paired test set, baselines, and cross-script interventions, Section~\ref{sec:results} presents the results and statistical analysis, and Section~\ref{sec:conclusion} concludes.
@@ -117,9 +91,8 @@ Work & Data / Task & Key finding \\
 
 \textbf{Splits.} We split the cleaned corpus by canonical source cluster: all sentences from one NEPSEE tweet stay together, each Romanized--Devanagari pair stays together, and exact-text merged groups stay together. We reserved the 500-group source pool (548 sentences) for the paired test set and excluded all clusters touching it (626 sentences from 499 clusters, including all 68 triplet source clusters), together with 4 near-duplicate sentences from 2 clusters whose char 3--5-gram TF-IDF cosine with the source pool or frozen triplets was at least 0.85. The remaining 16,246 sentences (14,071 clusters) were split 80/10/10 by cluster, stratified on cluster majority sentiment, with seed 42 \citep{butt2025romanurdu}. The final training, validation and test sets have 13,009, 1,614 and 1,623 sentences (11,256, 1,407 and 1,408 clusters). The training set is 72.7\% Romanized and has 4,600 positive, 4,390 neutral and 4,019 negative sentences. The test set has 424 Devanagari and 1,199 Romanized sentences. Automated integrity checks confirmed no shared texts, sentence groups, source tweet identities, or controlled rows between any two splits, and no overlap with the controlled triplets or near-duplicates above; the old tweet-overlapping split is retained only as a tagged pre-rebuild baseline.
 
-\textbf{Paired cross-script test set.} The set has 68 triplets (204 sentences). Each triplet holds one sentence in Devanagari, Romanized and code-mixed form with one gold label; 23 triplets are positive, 23 neutral and 22 negative. The triplets come from the reserved source pool. We drafted the three forms with an LLM and screened them with automatic checks (three rows per group, one form of each type, labels, duplicates, overlap).
-% TODO: name the LLM, version, date and prompt; state which form was kept verbatim and which were generated.
-Four of the authors then checked the candidates on a review sheet whose judgments an AI had pre-filled, each taking 17 or 18 triplets. They confirmed that the three forms preserve meaning, polarity, context and intensity and that the gold label is correct. Of 70 reviewed triplets, 64 were approved in the first round, 4 needed revision (a Devanagari typo, a mistranslation, an unnatural formal phrase and a non-ASCII character in a Romanized form) and 2 were rejected for unclear labels. Two of the reviewers approved the 4 revised triplets in a second round. After review, 19 sentences in 17 triplets were edited, mostly for spelling and naturalness, and no gold label changed. These edits are logged in the repository and were not reviewed again. The final file is frozen with a line-ending-independent SHA-256 hash and is never used for training, augmentation, model selection or tuning. Each triplet was checked by one reviewer, so we do not report inter-annotator agreement.
+\textbf{Paired cross-script test set.} The set has 68 triplets (204 sentences). Each triplet holds one sentence in Devanagari, Romanized and code-mixed form with one gold label; 23 triplets are positive, 23 neutral and 22 negative. The triplets come from the reserved source pool. We drafted the three forms with an LLM and screened them with automatic checks (three rows per group, one form of each type, labels, duplicates, overlap). Ignoring case and spacing, the final Devanagari form matches a source sentence exactly in 32 triplets, the Romanized form in 8 and the code-mixed form in 15; the other forms were generated or edited.
+Four of the authors then checked the candidates on a review sheet whose judgments an AI had pre-filled, each taking 17 or 18 triplets. They confirmed that the three forms preserve meaning, polarity, context and intensity and that the gold label is correct. Of 70 reviewed triplets, 64 were approved in the first round, 4 needed revision (a Devanagari typo, a mistranslation, an unnatural formal phrase and a non-ASCII character in a Romanized form) and 2 were rejected for unclear labels. Two of the reviewers approved the 4 revised triplets in a second round. After review, 19 sentences in 17 triplets were edited, mostly for spelling and naturalness, and no gold label changed. These edits were logged but not reviewed again. The final file is frozen with a line-ending-independent SHA-256 hash and is never used for training, augmentation, model selection or tuning. Each triplet was checked by one reviewer, so we do not report inter-annotator agreement.
 
 \subsection{Models and Evaluation}
 The pipeline has five steps.
@@ -133,7 +106,7 @@ The pipeline has five steps.
 All models use seed 42. After model selection on the validation set, each model is evaluated once on the test set and once on the triplets. The triplets are never used for training, augmentation or tuning.
 
 \subsection{Cross-Script Interventions}
-To reduce the inconsistency, we test four interventions on top of the five baselines:
+We test the following interventions on top of the five baselines.
 
 \paragraph{Transliteration augmentation and consistency regularization.}
 \begin{itemize}
@@ -262,14 +235,14 @@ Ensemble (All) & \textbf{.864} & \textbf{.775} & \textbf{.610} & \textbf{.593} &
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig1_overall_f1_vs_consistency.png}
-\caption{Test macro-F1 versus 3-way triplet agreement (CCR) across all 13 models (baselines and cross-script interventions).}
+\caption{Left: test macro-F1, triplet macro-F1 and All-3-Correct for all 13 models. Right: 3-way flip rate.}
 \label{fig:f1_cons}
 \end{figure}
 
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig2_triplet_f1_by_script.png}
-\caption{Macro-F1 on the 68 triplets by writing form across baselines and cross-script intervention models.}
+\caption{Macro-F1 on the 68 triplets by writing form for 11 of the 13 models (TF-IDF + SVM and tuned MuRIL are omitted).}
 \label{fig:triplet}
 \end{figure}
 
@@ -290,36 +263,59 @@ Ensemble (All) & \textbf{.864} & \textbf{.775} & \textbf{.610} & \textbf{.593} &
 \begin{figure}[!t]
 \centering
 \includegraphics[width=\columnwidth]{figures/fig6_significance_bootstrap_ci.png}
-\caption{Paired 2,000-resample bootstrap 95\% confidence intervals for intervention differences against the baseline MuRIL and XLM-R models.}
+\caption{Differences in test accuracy and macro-F1 from baseline MuRIL, with paired bootstrap 95\% confidence intervals (2,000 resamples). Intervals are not corrected for multiple comparisons.}
 \label{fig:sig}
 \end{figure}
 
 \subsection{Analysis}
-\textbf{Test performance and cross-script intervention gains.} Among the five baselines, TF-IDF + LR is strongest on test macro-F1 (0.708, 70.98\% accuracy), followed by TF-IDF + SVM (0.706 F1, 70.79\% accuracy), XLM-R (0.698 F1, 70.06\% accuracy), MuRIL (0.687 F1, 68.95\% accuracy), and the word-level BiLSTM (0.667). Replacing word tokenization with an 8k BPE vocabulary and normalization (BiLSTM-BPE) slightly lowers test accuracy from 66.73\% to 66.11\% and test macro-F1 from 0.667 to 0.662 ($-0.50$ F1 points), although it improves Devanagari F1 from 0.584 to 0.614 while Romanized F1 falls from 0.695 to 0.677. Train-only transliteration augmentation helps both XLM-R (+1.65 F1 to 0.715) and MuRIL (+3.74 F1 to 0.724), and JS consistency regularization lifts XLM-R to 0.714 F1 and MuRIL to 0.717 F1. MuRIL + Translit (Tuned) reaches the highest single-model validation macro-F1 (0.748) and test macro-F1 (0.734, 73.63\% accuracy), although MuRIL + Consistency (L1) attains the lowest single-model 3-way flip rate (20.59\%). Averaging class probabilities across the intervention-trained Transformers gives the best test scores: Ensemble (Neural) reaches 0.751 macro-F1 (75.23\% accuracy) and Ensemble (All) reaches 0.760 macro-F1 (76.16\% accuracy, +7.21 pp accuracy and +7.33 F1 points over baseline MuRIL).
+\textbf{Test performance and cross-script intervention gains.} Among the five baselines, TF-IDF + LR is strongest on test macro-F1 (0.708, 70.98\% accuracy), followed by TF-IDF + SVM (0.706 F1, 70.79\% accuracy), XLM-R (0.698 F1, 70.06\% accuracy), MuRIL (0.687 F1, 68.95\% accuracy), and the word-level BiLSTM (0.667). Replacing word tokenization with an 8k BPE vocabulary and normalization (BiLSTM-BPE) slightly lowers test accuracy from 66.73\% to 66.11\% and test macro-F1 from 0.667 to 0.662 ($-0.50$ F1 points), although it improves Devanagari F1 from 0.584 to 0.614 while Romanized F1 falls from 0.695 to 0.677. Train-only transliteration augmentation raises the scores of both XLM-R (+1.65 F1 to 0.715) and MuRIL (+3.74 F1 to 0.724), and JS consistency regularization raises XLM-R to 0.714 F1 and MuRIL to 0.717 F1. MuRIL + Translit (Tuned) reaches the highest single-model validation macro-F1 (0.748) and test macro-F1 (0.734, 73.63\% accuracy), although MuRIL + Consistency (L1) attains the lowest single-model 3-way flip rate (20.59\%). Averaging class probabilities across the intervention-trained Transformers gives the best test scores: Ensemble (Neural) reaches 0.751 macro-F1 (75.23\% accuracy) and Ensemble (All) reaches 0.760 macro-F1 (76.16\% accuracy, +7.21 pp accuracy and +7.33 F1 points over baseline MuRIL).
 
-\textbf{Script and disaggregated source analysis.} On the test set, Devanagari macro-F1 exceeds Romanized for every Transformer-based model and both ensembles, whereas Romanized scores higher for the two TF-IDF baselines and both BiLSTMs, where the larger Romanized training share (72.7\%) likely helps (e.g., BiLSTM-BPE 0.614 Devanagari vs.\ 0.677 Romanized). Breaking results down by source (Table~\ref{tab:disagg}, Figure~\ref{fig:disagg}) explains why: NEPSEE Devanagari tweets are easiest (up to 0.864 macro-F1 for Ensemble (All)), followed by code-mixed YouTube comments (0.775), whereas the smaller NepaliXlit subsets (Romanized 0.610, Devanagari 0.593) are much harder. On the 140 paired NepaliXlit items (RomPair), Ensemble (All) lowers the flip rate from 39.29\% (baseline MuRIL) to 27.14\% and raises both-correct accuracy from 41.43\% to 50.00\%. On the controlled 68 triplets (Figure~\ref{fig:triplet}), Romanized is the lowest-scoring form for every Transformer and ensemble (e.g., Ensemble (Neural) reaches 0.925 Devanagari, 0.894 code-mixed, and 0.818 Romanized macro-F1).
+\textbf{Script and disaggregated source analysis.} On the test set, Devanagari macro-F1 exceeds Romanized for every Transformer-based model and both ensembles, whereas Romanized scores higher for the two TF-IDF baselines and both BiLSTMs, where the larger Romanized training share (72.7\%) likely helps (e.g., BiLSTM-BPE 0.614 Devanagari vs.\ 0.677 Romanized). Breaking results down by source (Table~\ref{tab:disagg}, Figure~\ref{fig:disagg}) explains why: NEPSEE Devanagari tweets are easiest (up to 0.864 macro-F1 for Ensemble (All)), followed by code-mixed YouTube comments (0.775), whereas the smaller NepaliXlit subsets (Romanized 0.610, Devanagari 0.593) are much harder. On the 140 paired NepaliXlit items (RomPair), TF-IDF + LR has the lowest flip rate of any model (23.57\%). Ensemble (All) lowers the flip rate from 39.29\% (baseline MuRIL) to 27.14\% and raises both-correct accuracy from 41.43\% to 50.00\%. On the controlled 68 triplets (Figure~\ref{fig:triplet}), Romanized is the lowest-scoring form for every Transformer and ensemble (e.g., Ensemble (Neural) reaches 0.925 Devanagari, 0.894 code-mixed, and 0.818 Romanized macro-F1).
 
-\textbf{Consistency and model family.} Among the baselines, MuRIL is the most consistent (72.06\% CCR, 49/68 triplets; 67.65\% All-3-Correct), ahead of XLM-R, TF-IDF + LR, and TF-IDF + SVM (all 58.82\% CCR), and BiLSTM (47.06\%). The interventions cut cross-script flipping for all active training changes (Table~\ref{tab:cons}). BiLSTM-BPE does not improve consistency: CCR falls from 47.06\% to 44.12\% and All-3-Correct from 35.29\% to 32.35\%. XLM-R + Translit lifts CCR from 58.82\% to 76.47\% (+12 triplets) and All-3-Correct from 58.82\% to 72.06\%. MuRIL + Translit raises CCR to 77.94\% (53/68) and All-3-Correct to 73.53\% (50/68), while MuRIL + Consistency (L1) reaches 79.41\% CCR (54/68) and 75.00\% All-3-Correct (51/68). Ensemble (Neural) and Ensemble (All) tie for the lowest 3-way flip rate at 16.18\% (57/68 consistent, 83.82\% CCR) and the highest All-3-Correct rate at 77.94\% (53/68); Ensemble (All) has the highest overall triplet macro-F1 at 0.880.
+\textbf{Consistency and model family.} Among the baselines, MuRIL is the most consistent (72.06\% CCR, 49/68 triplets; 67.65\% All-3-Correct), ahead of XLM-R, TF-IDF + LR, and TF-IDF + SVM (all 58.82\% CCR), and BiLSTM (47.06\%). Transliteration augmentation, consistency regularization and ensembling all reduce cross-script flipping (Table~\ref{tab:cons}). BiLSTM-BPE does not improve consistency: CCR falls from 47.06\% to 44.12\% and All-3-Correct from 35.29\% to 32.35\%. XLM-R + Translit raises CCR from 58.82\% to 76.47\% (+12 triplets) and All-3-Correct from 58.82\% to 72.06\%. MuRIL + Translit raises CCR to 77.94\% (53/68) and All-3-Correct to 73.53\% (50/68), while MuRIL + Consistency (L1) reaches 79.41\% CCR (54/68) and 75.00\% All-3-Correct (51/68). Ensemble (Neural) and Ensemble (All) tie for the lowest 3-way flip rate at 16.18\% (57/68 consistent, 83.82\% CCR) and the highest All-3-Correct rate at 77.94\% (53/68); Ensemble (All) has the highest overall triplet macro-F1 at 0.880.
 
-\textbf{Statistical significance.} Figure~\ref{fig:sig} shows paired 2,000-resample bootstrap 95\% confidence intervals and exact McNemar tests. Compared against baseline MuRIL on the 1,623-sentence test set, Ensemble (All) improves accuracy by $+7.21$ pp (McNemar exact $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+5.36, +9.18]$ pp) and macro-F1 by $+7.33$ pp (bootstrap $p=0.001$, 95\% CI $[+5.41, +9.35]$ pp). Ensemble (Neural) also beats baseline MuRIL ($+6.28$ pp accuracy, McNemar $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+4.50, +8.13]$ pp; $+6.40$ pp macro-F1, bootstrap $p=0.001$, 95\% CI $[+4.54, +8.27]$ pp). On the 68-triplet set ($N=68$ groups), Ensemble (All) improves triplet accuracy over baseline MuRIL by $+5.39$ pp (McNemar $p=0.0127$, bootstrap $p=0.019$), and raises All-3-Correct by $+10.29$ pp (67.65\% $\to$ 77.94\%; McNemar $p=0.065$, bootstrap $p=0.036$); Ensemble (Neural) similarly raises All-3-Correct by $+10.29$ pp (McNemar $p=0.092$, bootstrap $p=0.058$). Both ensembles beat baseline XLM-R on All-3-Correct ($+19.12$ pp; McNemar $p=0.0072$ for both, bootstrap $p=0.006$ and $0.003$), as do MuRIL + Translit ($p=0.041$ McNemar) and MuRIL + Consistency (L1) ($p=0.035$ McNemar) on the same metric. The eight interventions compared with baseline MuRIL on test accuracy form one family. After Holm correction, Ensemble (All) and Ensemble (Neural) remain significant (adjusted $p<0.001$), as do MuRIL + Translit (adjusted $p=0.002$), MuRIL + Consistency (L1) (adjusted $p=0.012$), and MuRIL + Translit (Tuned) (adjusted $p<0.001$); the two XLM-R interventions and BiLSTM-BPE do not (adjusted $p\approx0.089$). On the 68 triplets, neither ensemble differs significantly from baseline MuRIL on All-3-Correct by exact McNemar test (McNemar $p=0.092$ and $0.065$).
+\textbf{Statistical significance.} Figure~\ref{fig:sig} shows paired 2,000-resample bootstrap 95\% confidence intervals and exact McNemar tests. Compared against baseline MuRIL on the 1,623-sentence test set, Ensemble (All) improves accuracy by $+7.21$ pp (McNemar exact $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+5.36, +9.18]$ pp) and macro-F1 by $+7.33$ pp (bootstrap $p=0.001$, 95\% CI $[+5.41, +9.35]$ pp). Ensemble (Neural) also beats baseline MuRIL ($+6.28$ pp accuracy, McNemar $p<0.001$, bootstrap $p=0.001$, 95\% CI $[+4.50, +8.13]$ pp; $+6.40$ pp macro-F1, bootstrap $p=0.001$, 95\% CI $[+4.54, +8.27]$ pp). On the 68-triplet set ($N=68$ groups), Ensemble (All) improves triplet accuracy over baseline MuRIL by $+5.39$ pp (McNemar $p=0.0127$, bootstrap $p=0.019$), and raises All-3-Correct by $+10.29$ pp (67.65\% $\to$ 77.94\%; McNemar $p=0.065$, bootstrap $p=0.036$); Ensemble (Neural) similarly raises All-3-Correct by $+10.29$ pp (McNemar $p=0.092$, bootstrap $p=0.058$). Both ensembles beat baseline XLM-R on All-3-Correct ($+19.12$ pp; McNemar $p=0.0072$ for both, bootstrap $p=0.006$ and $0.003$), as do MuRIL + Translit ($p=0.041$ McNemar) and MuRIL + Consistency (L1) ($p=0.035$ McNemar) on the same metric. The eight interventions compared with baseline MuRIL on test accuracy form one family. After Holm correction, Ensemble (All) and Ensemble (Neural) remain significant (adjusted $p<0.001$), as do MuRIL + Translit (adjusted $p=0.002$), MuRIL + Consistency (L1) (adjusted $p=0.012$), and MuRIL + Translit (Tuned) (adjusted $p<0.001$); the two XLM-R interventions and BiLSTM-BPE do not (adjusted $p\approx0.089$), although the uncorrected bootstrap intervals for the XLM-R interventions exclude zero (Figure~\ref{fig:sig}).
 
-\textbf{Where the flips occur.} Figure~\ref{fig:flips} shows that Devanagari--Romanized flips are the largest for most models, whereas Devanagari--code-mixed flips are rarest or tied for rarest. Ensemble (All) reduces Devanagari--code-mixed flips from 14.71\% (baseline MuRIL) to 7.35\% (5/68 triplets) and Devanagari--Romanized flips from 25.00\% to 13.24\% (9/68). Ensemble (Neural) cuts Romanized--code-mixed flips from 17.65\% (MuRIL) to 13.24\% (9/68). Among the 11 remaining flips of Ensemble (All), the Romanized form is the odd one out in 6; for Ensemble (Neural), it is the odd one out in 7 of 11.
+\textbf{Where the flips occur.} Figure~\ref{fig:flips} shows that Devanagari--Romanized flips are the largest or tied for largest for most models. For the Transformers and ensembles, Devanagari--code-mixed flips are the rarest or tied for rarest; this does not hold for the TF-IDF and BiLSTM models. Ensemble (All) reduces Devanagari--code-mixed flips from 14.71\% (baseline MuRIL) to 7.35\% (5/68 triplets) and Devanagari--Romanized flips from 25.00\% to 13.24\% (9/68). Romanized--code-mixed flips fall from 17.65\% (MuRIL) to 11.76\% (8/68) with Ensemble (All) and to 13.24\% (9/68) with Ensemble (Neural). Among the 11 remaining flips of Ensemble (All), the Romanized form is the odd one out in 6; for Ensemble (Neural), it is the odd one out in 7 of 11.
 
-\textbf{Error analysis.} Ensemble (All) does not classify all three forms correctly on 15 of the 68 triplets (22.06\%). Four of these (5.88\% of triplets) are consensus errors: all three forms receive the same wrong label, involving implicit criticism, sarcasm, or world knowledge rather than a script-specific cue. The other 11 (16.18\%) are script flips: ten have two forms correct and one wrong, and one has only the Devanagari form correct. At the utterance level, 180/204 (88.24\%) triplet predictions are correct; of the 24 errors, 12 come from the four consensus-wrong groups and 12 from script flips. Among the 11 flipped triplets, the odd form is Romanized in 6, Devanagari in 3, and code-mixed in 2. Counting all misclassified forms in those flips, Romanized is wrong in 7, code-mixed in 3, and Devanagari in 2 (one group has both Romanized and code-mixed wrong). Romanized-only flips often occur when the sentiment cue appears as an English word in the code-mixed form but as a Nepali word in Romanized form (e.g., \emph{boycott}/\emph{bahishkar}, \emph{annoying}/\emph{ris uthaune}, \emph{fruitful}/\emph{phaladayi}, \emph{nonsense}/\emph{bakwas}, \emph{emotions}/\emph{bhawana}). Other flips involve negation scope in code-mixed text (e.g., \emph{be careful ... chaina}) and idiomatic or contrastive phrasing in Devanagari.
+\textbf{Error analysis.} Ensemble (All) gives all three forms the correct label in 53 triplets. We read the other 15 (22.06\%) and grouped them by which forms received different predictions (Table~\ref{tab:errors}).
+
+\begin{table}[H]
+\centering\small
+\begin{tabular}{@{}p{0.76\columnwidth}r@{}}
+\toprule
+Outcome for Ensemble (All) & Triplets \\
+\midrule
+Same wrong label on all three forms & 4 \\
+Devanagari and Romanized predictions differ & 9 \\
+Only the code-mixed prediction differs & 2 \\
+\midrule
+Not all correct & 15 \\
+\bottomrule
+\end{tabular}
+\caption{The 15 triplets that are not all correct.}
+\label{tab:errors}
+\end{table}
+
+The four consensus errors are classification errors that do not depend on the written form. All are negative items that express criticism indirectly: a complaint that every interview repeats the same content, wordplay (\emph{krishipradhan}/\emph{kursipradhan}, an agricultural country turned chair-centred), a remark about MPs who take orders from Delhi, and an account of fire crews waiting for orders while the capital burned.
+
+The other 11 are flips (16.18\%). By pair, predictions differ between Devanagari and Romanized in 9 triplets, between Romanized and code-mixed in 8, and between Devanagari and code-mixed in 5; a triplet can count in more than one pair. In the 9 Devanagari--Romanized disagreements, the two forms have the same or nearly the same wording, so we treat these as script-associated errors. Devanagari is correct and Romanized wrong in 7, and the reverse holds in 2. In six cases Romanized is the only form that differs. In each of these, the code-mixed form has an English word where the Romanized form has a Nepali one (\emph{boycott}/\emph{bahishkar}, \emph{enjoyment}/\emph{aananda}, \emph{annoying}/\emph{ris uthaune}, \emph{nonsense}/\emph{bakwas}, \emph{emotions}/\emph{bhawana}, \emph{fruitful}/\emph{phaladayi}), and the Devanagari form, which uses a Nepali word, is classified correctly. This suggests that the difficulty lies with the Latin-script spelling of the Nepali word rather than with the word itself.
+
+In the 2 triplets where only code-mixed differs, the English wording changes the construction: \emph{be careful \ldots\ chaina} and \emph{though \ldots\ effectively apply bhayeko chhaina}. Both are predicted neutral instead of negative. These groupings come from reading a small set of errors; we did not vary spelling or words one at a time to test the causes.
 
 \textbf{Classes.} Positive is the easiest class and neutral the hardest. For Ensemble (All), test F1 is 0.817 for positive, 0.751 for negative, and 0.712 for neutral (compared with 0.775, 0.693, and 0.592 for baseline MuRIL). Most errors involve the neutral class (Appendix~\ref{app:cm}).
 
 \section{Conclusion}
 \label{sec:conclusion}
-We built a cross-script benchmark for Nepali sentiment analysis (16,246 corpus sentences in Devanagari and Romanized forms after controlled-set and near-duplicate exclusion, plus 68 Devanagari--Romanized--code-mixed triplets confirmed by four of the authors) and evaluated 13 model configurations across five baselines and four cross-script interventions. Romanized Nepali trails Devanagari and code-mixed forms on the controlled triplets, and source-level evaluation shows the smaller NepaliXlit subsets are the hardest test subsets. Baseline models with similar overall test F1 differ sharply in 3-way consistency, where MuRIL (72.06\% CCR) outperforms XLM-R (58.82\%), TF-IDF (58.82\%), and word BiLSTM (47.06\%).
+We built a Nepali sentiment corpus of 16,246 sentences and 68 Devanagari--Romanized--code-mixed triplets, and compared 13 model configurations on them. Baselines with similar test macro-F1 differ in consistency: MuRIL labels 72.06\% of triplets consistently, compared with 58.82\% for XLM-R and the TF-IDF models. On the triplets, Romanized is the weakest form for every Transformer and ensemble.
 
-For the interventions, train-only Devanagari-to-Romanized transliteration augmentation, Jensen--Shannon consistency regularization ($\lambda=1.0$), and validation-weighted neural ensembling improve both accuracy and consistency, whereas a BPE subword BiLSTM does not improve over the word-level BiLSTM on this split. Ensemble (All) reaches 76.16\% test accuracy (0.7600 macro-F1, McNemar $p<0.001$ vs.\ MuRIL), while Ensemble (Neural) and Ensemble (All) cut the 3-way flip rate from 27.94\% to 16.18\% and raise All-3-Correct consistency from 67.65\% to 77.94\%.
+Transliteration augmentation, consistency regularization and ensembling raised test scores and consistency over the corresponding baselines, while BPE subwords did not help the BiLSTM. The ensembles had the fewest flips (11 of 68 triplets). Testing on more triplets, especially with naturally written Romanized text, and over several seeds is needed to establish how large these gains are.
 
 \section*{Limitations}
 The triplet set has only 68 items, so consistency rates have wide
 intervals (about $\pm$10 points) and models within a few triplets of
-each other cannot be ranked; in particular, XLM-R and the two TF-IDF
-baselines are within two triplets of each other on CCR. The triplets
+each other cannot be ranked; for example, XLM-R and the two TF-IDF
+baselines tie on CCR (40/68). The triplets
 may also not be representative of the 500-group source pool: they may
 favour shorter, clearer sentences, and because two of the three forms
 were drafted with an LLM, they may be cleaner and more regular than
@@ -331,15 +327,17 @@ pre-filled, with no inter-annotator agreement, so confirmation bias
 cannot be ruled out. A further 19 form-level edits across 17 triplets,
 mostly spelling and naturalness fixes, were made and logged after that
 review and were not put through a second independent review round.
-% TODO (authors): if those 19 post-review edits WERE re-checked by a
-% reviewer, delete the last clause above and say so in Methodology.
+
+The baselines were trained on CPU with batch size 32, and the XLM-R and
+MuRIL interventions on GPU with batch size 16 and mixed precision, so
+differences between them may not come from the intervention alone. The
+triplet McNemar tests on accuracy treat the three forms of a sentence as
+independent items, which they are not.
 
 Results come from one data split and one seed (42) for every model,
 with a single hyper-parameter setting for each neural model;
 multi-seed runs with mean $\pm$ standard deviation are needed before
 the single-model ordering is claimed firmly.
-% TODO (authors): state how many configurations were tried for the tuned MuRIL.
-% Validation-only selection of the tuned configuration and ensemble members is stated in Section 3.2.
 On the ordinary
 test set, the Devanagari and Romanized subsets come from different
 sources and domains, so the per-script test gap is not a pure script
@@ -353,17 +351,7 @@ All sources are social-media text, and results may not transfer to
 other domains.
 
 \section*{Ethical Considerations}
-We use three public datasets and collected no new data. Source data will be used within licence terms. The paired test set was derived from these sources, drafted with an LLM and checked by four of the authors.
-% TODO: confirm that each source dataset's licence permits this use and any
-% planned redistribution.
-% TODO (before submission): remove or hash the handle and tweet_id fields in the
-% raw NEPSEE file, and check the final splits for remaining mentions, URLs and
-% long digit strings. Only then add: "The released data contain no personal
-% identifiers."
-% NOTE: the four triplet reviewers are four of the authors (names are in the repository
-% review sheets; do not put them in the anonymous submission).
-% NOTE: do not link the public code repository in the anonymous submission.
-
+We use three public datasets and collected no new data. The Nepali--English code-switched comments \citep{pahari2023language} are released under the MIT licence; we did not find a licence statement for the NepaliXlit or NEPSEE data. The NEPSEE source file includes account handles and tweet IDs, which are not model inputs. A few sentences in our splits contain user mentions, URLs or long digit strings, which should be removed before any release. The paired test set was derived from these sources, drafted with an LLM and checked by four of the authors.
 
 \bibliography{refs}
 \appendix
