@@ -145,6 +145,13 @@ All augmentation is fitted on train data only and preserves the parent label.
   optional silver/weak rows require rebuilding with `--include-weak`). Keep
   validation/test and the frozen 68 triplets untouched; tune λ and ensembling
   on validation only.
+- `scripts/train_stage3_consistency.py` (module `src/stage3_consistency.py`)
+  consumes these artifacts. It forms three views per pair: the Devanagari
+  source, the paired Romanized text, and a train-only stochastic transliteration
+  variant from `train_stage2_augmented.csv`; remaining augmented rows are
+  unpaired CE examples. Generalized three-way JS (`lambda` grid 0.1–2.0) is
+  selected on validation only via `scripts/select_stage3_lambda.py`; outputs
+  live under `results/stage3/` and `checkpoints/stage3/`.
 
 ## Caveats
 

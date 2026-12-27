@@ -18,6 +18,10 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 
 `data/stage2/` is a separate S2 track built by `scripts/build_stage2_dataset.py` (module `src/stage2_data.py`); it never edits `data/splits/` or the frozen triplets. It adds 953 manually labelled NepEMO Reddit rows and 295 manually reviewed Nepal Border YouTube comments (1,248 real external rows), with silver/weak sources excluded by default and audited in `data/stage2/processed/`. Filtering removes exact/near-duplicates (cosine ≥ 0.85) against validation/test/controlled/triplets and against existing train, plus label conflicts; URLs, handles, emails and 9+ digit phone/order IDs are sanitised. `train_stage2_real.csv` has 14,257 rows; `train_stage2_augmented.csv` has 24,855 rows after train-only augmentation (3,640 Devanagari rows × 2 stochastic transliterations = 7,280; 3,318 Romanized spelling variants with an English loanword guard), with provenance columns `aug_type, base_id, parent_id, variant_index, seed`; `train_stage2_pairs.csv` has 3,640 Devanagari↔Romanized pairs for S3 consistency training. Details, licences, leakage audit and schema (`source_group`, `original_language`, `original_script`) are in `data/stage2/README.md`; counts/hashes are in `reports/stage2_summary.json` and `reports/stage2_source_summary.csv`. External raw downloads are in `data/stage2/raw/` (not committed) with SHA-256 provenance in `data/stage2/processed/raw_manifest.json`.
 
+### Stage 3: Three-way JS consistency training (train-only)
+
+`scripts/train_stage3_consistency.py` (module `src/stage3_consistency.py`) is a separate S3 training track. It reads only the Stage 2 train-only tables and builds 17,650 records: 3,640 paired records with three aligned views `(Devanagari source, paired Romanized text, train-only stochastic transliteration variant)` plus 14,010 unpaired augmented rows (24,930 view-examples), after removing pooled rows used as pair views. The objective applies cross-entropy to every view plus a generalized three-way Jensen–Shannon divergence penalty with `lambda` in `[0.1, 2.0]` (validation grid: 0.1, 0.25, 0.5, 1.0, 1.5, 2.0). Stage 3 writes to `results/stage3/dl/` and `checkpoints/stage3/`, validates provenance and exact eval/triplet isolation before training, early-stops on validation macro-F1, and selects lambda only from validation metrics via `scripts/select_stage3_lambda.py` (test/triplet metrics are never used for tuning). Existing baseline outputs and `scripts/train_transformer.py` are unchanged.
+
 ## Repository layout
 
 | Path | Contents |
@@ -25,7 +29,7 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 | `data/` | Raw, processed and split data; controlled triplets, freeze record and review records |
 | `notebooks/` | `01` data preparation and `02` earlier SVM baseline (archived: do not re-run on the current splits), `03` TF-IDF baselines (Logistic Regression, SVM) and `04` model comparison and error analysis (current pipeline) |
 | `scripts/` | Model training, triplet statistics, split rebuilding (`rebuild_splits.py`), data preparation and strict data checks (`check_splits.py`) |
-| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), `stats.py` (bootstrap intervals, McNemar tests), `stage2_data.py` (S2 real data + train-only augmentation) |
+| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), `stats.py` (bootstrap intervals, McNemar tests), `stage2_data.py` (S2 real data + train-only augmentation), `stage3_consistency.py` (S3 three-view JS consistency records/loss and validation-only lambda selection) |
 | `results/` | `baselines/`, `dl/`, `comparison/`, `figures/` |
 | `tests/` | Unit tests for `src/stats.py`, `src/cross_script_eval.py`, `src/split_utils.py`, transliteration and Stage 2 data |
 
@@ -51,6 +55,14 @@ python scripts/train_transformer.py --model muril --translit-aug
 python scripts/train_transformer.py --model muril --consistency-lambda 1.0
 python scripts/ensemble_models.py --models muril_translit xlmr_translit muril_consistency_l1 \
   --weighting val_f1 --weight-power 2.0 --out-name ensemble_neural
+# Stage 3: three-view JS consistency on Stage 2 data (GPU recommended)
+# Each pair uses (Devanagari source, paired Romanized, augmented translit variant)
+for lam in 0.1 0.25 0.5 1.0 1.5 2.0; do
+  python scripts/train_stage3_consistency.py --model muril --consistency-lambda "$lam"
+done
+python scripts/select_stage3_lambda.py \
+  --results-dir results/stage3/dl --out results/stage3/lambda_tuning.csv \
+  --best-out results/stage3/best_lambda.json
 # Comparison and error analysis: run notebooks/04_model_comparison_and_error_analysis.ipynb
 python scripts/triplet_stats.py                       # confidence intervals and McNemar tests
 python scripts/generate_paper_tables.py               # full comparison/significance tables
