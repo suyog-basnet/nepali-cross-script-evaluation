@@ -106,8 +106,10 @@ def main() -> int:
     )
     if not args.skip_near_dup and "max_eval_cosine" in external.columns:
         external["max_eval_cosine"] = external["max_eval_cosine"].astype(float)
+        external["max_train_cosine"] = external["max_train_cosine"].astype(float)
     else:
         external["max_eval_cosine"] = 0.0
+        external["max_train_cosine"] = 0.0
 
     train_df = pd.read_csv(root / "data/splits/train.csv")
     train_real, train_augmented, augmentation_stats = build_stage2_train_bundles(

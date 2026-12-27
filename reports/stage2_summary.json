@@ -59,23 +59,23 @@
       "unicorn_silver": 2145
     },
     "kept_rows_by_source": {
-      "kaggle_erabhash": 766,
+      "kaggle_erabhash": 763,
       "nepemo": 953,
-      "unicorn_gold": 296,
-      "unicorn_silver": 1806
+      "unicorn_gold": 295,
+      "unicorn_silver": 1805
     },
     "kept_rows_by_source_script": {
       "kaggle_erabhash|code_mixed": 4,
-      "kaggle_erabhash|romanized": 762,
+      "kaggle_erabhash|romanized": 759,
       "nepemo|code_mixed": 145,
       "nepemo|devanagari": 7,
       "nepemo|romanized": 801,
       "unicorn_gold|code_mixed": 15,
       "unicorn_gold|devanagari": 78,
-      "unicorn_gold|romanized": 203,
+      "unicorn_gold|romanized": 202,
       "unicorn_silver|code_mixed": 92,
       "unicorn_silver|devanagari": 580,
-      "unicorn_silver|romanized": 1134
+      "unicorn_silver|romanized": 1133
     },
     "excluded_rows_by_reason": {
       "conflicting_labels_same_source_priority": 25,
@@ -86,59 +86,61 @@
       "empty_text": 1,
       "exact_overlap_eval_or_controlled": 1,
       "near_duplicate_eval_or_controlled": 2,
+      "near_duplicate_existing_train": 5,
       "no_letters_or_devanagari": 3,
       "short_text_after_normalization": 3
     },
     "excluded_rows_by_source": {
-      "kaggle_erabhash": 5408,
+      "kaggle_erabhash": 5411,
       "nepemo": 2,
-      "unicorn_gold": 4,
-      "unicorn_silver": 339
+      "unicorn_gold": 5,
+      "unicorn_silver": 340
     },
     "near_duplicate_threshold": 0.85,
     "near_duplicate_max_cosine": 0.8454750074111012,
-    "kept_rows": 3821,
-    "default_include_rows": 1249,
+    "near_duplicate_max_train_cosine": 0.8219133318667073,
+    "kept_rows": 3816,
+    "default_include_rows": 1248,
     "sentiment_counts": {
       "negative": 1959,
-      "neutral": 873,
-      "positive": 989
+      "neutral": 871,
+      "positive": 986
     },
     "script_counts": {
       "code_mixed": 256,
       "devanagari": 665,
-      "romanized": 2900
+      "romanized": 2895
     },
     "quality_counts": {
       "manual": 953,
-      "manual_single_annotator": 296,
-      "silver_auto": 1806,
-      "weak": 766
+      "manual_single_annotator": 295,
+      "silver_auto": 1805,
+      "weak": 763
     },
     "default_include_counts_by_source": {
       "nepemo": 953,
-      "unicorn_gold": 296
+      "unicorn_gold": 295
     },
     "default_include_sentiment": {
       "negative": 630,
-      "neutral": 377,
+      "neutral": 376,
       "positive": 242
     },
-    "excluded_rows": 5753
+    "excluded_rows": 5758
   },
   "augmentation": {
-    "train_real_rows": 14258,
+    "train_real_rows": 14257,
     "base_train_rows": 13009,
-    "external_real_rows": 1249,
+    "external_real_rows": 1248,
     "translit_rows": 7280,
     "spelling_rows": 3318,
-    "augmented_total_rows": 24856,
+    "augmented_total_rows": 24855,
     "translit_stats": {
       "num_variants": 2,
       "seed": 42
     },
     "spelling_stats": {
-      "attempted_rows": 10618,
+      "attempted_rows": 10617,
       "changed_rows": 3318,
       "variants": 1,
       "token_prob": 0.5,
@@ -147,7 +149,7 @@
       "tokens_with_variants": 9245
     },
     "counts_by_aug_type": {
-      "external_real": 1249,
+      "external_real": 1248,
       "original": 13009,
       "spelling_variant": 3318,
       "translit_stochastic": 7280
@@ -155,12 +157,12 @@
     "counts_by_source": {
       "nepemo": 1428,
       "original_train": 22925,
-      "unicorn_gold": 503
+      "unicorn_gold": 502
     },
     "counts_by_script": {
       "code_mixed": 176,
       "devanagari": 3640,
-      "romanized": 21040
+      "romanized": 21039
     }
   },
   "pairs": {
@@ -185,40 +187,51 @@
   },
   "integrity_checks": {
     "frozen_triplets_hash_ok": true,
+    "external_metadata_columns_present": true,
     "external_labels_valid": true,
     "external_scripts_valid": true,
+    "external_sources_valid": true,
     "external_ids_unique": true,
     "external_no_exact_eval_overlap": true,
     "external_no_near_duplicate_eval": true,
+    "external_no_near_duplicate_train": true,
     "train_real_ids_unique": true,
     "train_real_labels_valid": true,
     "train_real_scripts_valid": true,
     "train_augmented_ids_unique": true,
     "train_augmented_labels_valid": true,
+    "train_augmented_provenance_columns_present": true,
+    "augmented_parent_ids_valid": true,
+    "augmented_seeds_valid": true,
     "augmented_labels_match_base": true,
+    "pairs_metadata_columns_present": true,
     "pairs_labels_valid": true,
     "pairs_texts_nonempty": true,
     "pairs_ids_unique": true
   },
   "output_files": {
     "external_real_train.csv": {
-      "sha256": "6c5fe293ce111f596a709c7c9591b01386571f2a9c0ab03c6241aa3f8208ec61",
-      "rows": 3821
+      "sha256": "e3f2ae6064e614077272e9c40f58a8c4e3b253b5e0d974e15d22f3c648a4bde8",
+      "rows": 3816
     },
     "external_exclusions.csv": {
-      "sha256": "b0a5469fd341fbb747d52576d40ef3b615ede79f2dc5cb48ae67483036a16cda",
-      "rows": 5753
+      "sha256": "961a99dcfe85eee30e9531411282244fe63d31f2b0b84739b3f1e38493d55926",
+      "rows": 5758
+    },
+    "stage2_source_summary.csv": {
+      "sha256": "56ee0fc7ffa9969975919fc9334876e16027223d41df3275d7f7d16e6b16e999",
+      "rows": 4
     },
     "train_stage2_real.csv": {
-      "sha256": "5d0156cf50f088641c633c69536d2438204dc34b7545b8f7927f1f0040adf206",
-      "rows": 14258
+      "sha256": "899399e789833974aff67623108b99b28656e2759149290e0d5204272bb5e068",
+      "rows": 14257
     },
     "train_stage2_augmented.csv": {
-      "sha256": "2ad15f5574ba6b262ea2793e4b39db830339a61a123a63c6d132250afb5c4cfb",
-      "rows": 24856
+      "sha256": "c84050681e3f427d25e5073d27ede83f1cd59ec5cf8745ed2109167757e60a6a",
+      "rows": 24855
     },
     "train_stage2_pairs.csv": {
-      "sha256": "fde80f5cd4029f06005bb1a90996cf7271afd7e7b58390bf4940c7efd56b4057",
+      "sha256": "86db09027c096b3073580682268e618f242fb07b10b5b092f4c71d935789cad9",
       "rows": 3640
     }
   },

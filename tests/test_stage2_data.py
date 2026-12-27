@@ -103,14 +103,18 @@ def _train_bundle_row(
         "sentiment": sentiment,
         "script": script,
         "source": "original_train",
+        "source_group": "original_train",
         "source_id": row_id,
         "label_quality": "original",
         "default_include": True,
-        "source_language": "",
+        "original_language": "",
+        "original_script": script,
         "is_augmented": False,
         "aug_type": "original",
         "base_id": row_id,
+        "parent_id": row_id,
         "variant_index": 0,
+        "seed": -1,
     }
 
 
@@ -118,7 +122,7 @@ class TestStage2Helpers(unittest.TestCase):
     def test_sanitize_and_script_detection(self) -> None:
         raw = (
             "Check https://example.com/a?b=1 and www.example.org @someuser "
-            "u/reddit_name mail@example.com **राम्रो**\\nछ"
+            "u/reddit_name mail@example.com call 9843557301 **राम्रो**\\nछ"
         )
         clean = sanitize_external_text(raw)
         self.assertNotIn("http", clean)
@@ -126,9 +130,12 @@ class TestStage2Helpers(unittest.TestCase):
         self.assertNotIn("@someuser", clean)
         self.assertNotIn("u/reddit_name", clean)
         self.assertNotIn("mail@example.com", clean)
+        self.assertNotIn("9843557301", clean)
         self.assertNotIn("\\n", clean)
         self.assertIn("राम्रो", clean)
         self.assertIn("छ", clean)
+        # Short numbers/years are preserved; only long digit runs are stripped.
+        self.assertIn("2081", sanitize_external_text("year 2081"))
         self.assertEqual(sanitize_external_text(None), "")
         self.assertEqual(sanitize_external_text(float("nan")), "")
 
@@ -156,12 +163,18 @@ class TestStage2Helpers(unittest.TestCase):
             nepemo = df[df["source"] == "nepemo"]
             self.assertEqual(nepemo.set_index("source_id")["sentiment"].to_dict()["post_p2"], "positive")
             self.assertEqual(nepemo.set_index("source_id")["sentiment"].to_dict()["post_p3"], "negative")
-            self.assertEqual(nepemo.set_index("source_id")["source_language"].to_dict()["post_p2"], "Nepali")
+            self.assertEqual(
+                nepemo.set_index("source_id")["original_language"].to_dict()["post_p2"], "Nepali"
+            )
+            self.assertTrue((nepemo["source_group"] == "nepemo").all())
+            self.assertTrue(nepemo["original_script"].isin(["romanized", "devanagari", "code_mixed"]).all())
 
             gold = df[df["source"] == "unicorn_gold"]
             silver = df[df["source"] == "unicorn_silver"]
             self.assertTrue(gold["default_include"].all())
             self.assertFalse(silver["default_include"].any())
+            self.assertTrue((gold["source_group"] == "unicorn").all())
+            self.assertTrue((silver["source_group"] == "unicorn").all())
 
     def test_filter_dedup_conflicts_and_leakage(self) -> None:
         eval_sentences = [
@@ -171,17 +184,17 @@ class TestStage2Helpers(unittest.TestCase):
         external = pd.DataFrame(
             [
                 # Same-source conflicting labels: both dropped.
-                {"source": "unicorn_gold", "source_id": "a1", "text": "ramro chha", "sentiment": "positive", "script": "romanized", "label_quality": "manual", "default_include": True, "source_language": ""},
-                {"source": "unicorn_gold", "source_id": "a2", "text": "ramro chha", "sentiment": "negative", "script": "romanized", "label_quality": "manual", "default_include": True, "source_language": ""},
+                {"source": "unicorn_gold", "source_id": "a1", "text": "ramro chha", "sentiment": "positive", "script": "romanized", "source_group": "unicorn", "label_quality": "manual", "default_include": True, "original_language": "", "original_script": "romanized"},
+                {"source": "unicorn_gold", "source_id": "a2", "text": "ramro chha", "sentiment": "negative", "script": "romanized", "source_group": "unicorn", "label_quality": "manual", "default_include": True, "original_language": "", "original_script": "romanized"},
                 # Gold/silver duplicate: gold kept, silver dropped.
-                {"source": "unicorn_gold", "source_id": "g1", "text": "yo ramro chha", "sentiment": "positive", "script": "romanized", "label_quality": "manual", "default_include": True, "source_language": ""},
-                {"source": "unicorn_silver", "source_id": "s1", "text": "Yo ramro chha!", "sentiment": "positive", "script": "romanized", "label_quality": "silver_auto", "default_include": False, "source_language": ""},
+                {"source": "unicorn_gold", "source_id": "g1", "text": "yo ramro chha", "sentiment": "positive", "script": "romanized", "source_group": "unicorn", "label_quality": "manual", "default_include": True, "original_language": "", "original_script": "romanized"},
+                {"source": "unicorn_silver", "source_id": "s1", "text": "Yo ramro chha!", "sentiment": "positive", "script": "romanized", "source_group": "unicorn", "label_quality": "silver_auto", "default_include": False, "original_language": "", "original_script": "romanized"},
                 # Exact eval overlap.
-                {"source": "nepemo", "source_id": "e1", "text": eval_sentences[0], "sentiment": "neutral", "script": "romanized", "label_quality": "manual", "default_include": True, "source_language": "Nepali"},
+                {"source": "nepemo", "source_id": "e1", "text": eval_sentences[0], "sentiment": "neutral", "script": "romanized", "source_group": "nepemo", "label_quality": "manual", "default_include": True, "original_language": "Nepali", "original_script": "romanized"},
                 # Near-duplicate eval overlap (different normalized text).
-                {"source": "nepemo", "source_id": "n1", "text": "The weather in Kathmandu is very pleasant today", "sentiment": "positive", "script": "romanized", "label_quality": "manual", "default_include": True, "source_language": "Nepali"},
+                {"source": "nepemo", "source_id": "n1", "text": "The weather in Kathmandu is very pleasant today", "sentiment": "positive", "script": "romanized", "source_group": "nepemo", "label_quality": "manual", "default_include": True, "original_language": "Nepali", "original_script": "romanized"},
                 # Valid row.
-                {"source": "nepemo", "source_id": "ok1", "text": "mero desh mero gaurav", "sentiment": "positive", "script": "romanized", "label_quality": "manual", "default_include": True, "source_language": "Nepali"},
+                {"source": "nepemo", "source_id": "ok1", "text": "mero desh mero gaurav", "sentiment": "positive", "script": "romanized", "source_group": "nepemo", "label_quality": "manual", "default_include": True, "original_language": "Nepali", "original_script": "romanized"},
             ]
         )
         external["_priority"] = external["source"].map(
@@ -214,6 +227,60 @@ class TestStage2Helpers(unittest.TestCase):
         self.assertEqual(near_excluded["source_id"].tolist(), ["n1"])
         self.assertGreaterEqual(
             float(near_excluded["max_eval_cosine"].iloc[0]), NEAR_DUPLICATE_THRESHOLD
+        )
+        self.assertIn("source_group", kept.columns)
+        self.assertIn("original_language", kept.columns)
+        self.assertIn("original_script", kept.columns)
+
+    def test_filter_excludes_near_duplicates_of_existing_train(self) -> None:
+        train_sentences = ["The government announced a new education policy today"]
+        external = pd.DataFrame(
+            [
+                {
+                    "source": "nepemo",
+                    "source_group": "nepemo",
+                    "source_id": "t_near",
+                    "text": "The government announced a very new education policy today",
+                    "sentiment": "neutral",
+                    "script": "romanized",
+                    "label_quality": "manual",
+                    "default_include": True,
+                    "original_language": "Nepali",
+                    "original_script": "romanized",
+                },
+                {
+                    "source": "nepemo",
+                    "source_group": "nepemo",
+                    "source_id": "t_ok",
+                    "text": "mero gaun ko maya",
+                    "sentiment": "positive",
+                    "script": "romanized",
+                    "label_quality": "manual",
+                    "default_include": True,
+                    "original_language": "Nepali",
+                    "original_script": "romanized",
+                },
+            ]
+        )
+        external["_priority"] = external["source"].map(
+            {"nepemo": 0, "unicorn_gold": 1, "unicorn_silver": 2, "kaggle_erabhash": 3}
+        )
+        external["_row_order"] = range(len(external))
+        kept, exclusions, stats = filter_and_deduplicate_external(
+            external,
+            eval_reference_texts=["unrelated eval sentence for this test"],
+            train_reference_texts=train_sentences,
+            near_threshold=NEAR_DUPLICATE_THRESHOLD,
+        )
+        self.assertEqual(kept["source_id"].tolist(), ["t_ok"])
+        near_exc = exclusions[exclusions["source_id"] == "t_near"]
+        self.assertEqual(near_exc["reason"].tolist(), ["near_duplicate_existing_train"])
+        self.assertGreaterEqual(
+            float(near_exc["max_train_cosine"].iloc[0]), NEAR_DUPLICATE_THRESHOLD
+        )
+        self.assertGreaterEqual(float(stats["near_duplicate_max_train_cosine"]), 0.0)
+        self.assertLess(
+            float(kept["max_train_cosine"].iloc[0]), NEAR_DUPLICATE_THRESHOLD
         )
 
     def test_spelling_variant_map_and_guard(self) -> None:
@@ -277,6 +344,8 @@ class TestStage2Augmentation(unittest.TestCase):
         base_labels = real.set_index("id")["sentiment"].to_dict()
         for row in out1.itertuples(index=False):
             self.assertEqual(row.sentiment, base_labels[row.base_id])
+            self.assertEqual(str(row.parent_id), str(row.base_id))
+            self.assertEqual(int(row.seed), 42 + int(row.variant_index))
             self.assertTrue(str(row.id).startswith(str(row.base_id) + "__translit_"))
 
     def test_spelling_augmentation_labels_provenance_and_determinism(self) -> None:
@@ -302,6 +371,8 @@ class TestStage2Augmentation(unittest.TestCase):
             self.assertEqual(row.script, base["script"])
             self.assertNotEqual(row.text, base["text"])
             self.assertEqual(row.id, f"{row.base_id}__spell_0")
+            self.assertEqual(str(row.parent_id), str(row.base_id))
+            self.assertEqual(int(row.seed), 42)
         # English tokens inside code-mixed/romanized rows are untouched.
         for _, row in out1.iterrows():
             base_text = base_by_id.loc[row["base_id"], "text"]
@@ -338,10 +409,12 @@ class TestStage2Augmentation(unittest.TestCase):
                     "sentiment": "positive",
                     "script": "romanized",
                     "source": "nepemo",
+                    "source_group": "nepemo",
                     "source_id": "post_p2",
                     "label_quality": "manual",
                     "default_include": True,
-                    "source_language": "Nepali",
+                    "original_language": "Nepali",
+                    "original_script": "romanized",
                 }
             ]
         )
@@ -358,6 +431,8 @@ class TestStage2Augmentation(unittest.TestCase):
         self.assertEqual(stats["external_real_rows"], 1)
         self.assertEqual(augmented["id"].nunique(), len(augmented))
         self.assertEqual(int((train_real["source"] == "nepemo").sum()), 1)
+        self.assertTrue((train_real["parent_id"].astype(str) == train_real["id"].astype(str)).all())
+        self.assertTrue((train_real["seed"].astype(int) == -1).all())
         # Re-augmentation must preserve labels of all parents.
         self.assertTrue(
             (
@@ -391,6 +466,7 @@ class TestStage2Artifacts(unittest.TestCase):
         required = [
             PROCESSED / "external_real_train.csv",
             PROCESSED / "external_exclusions.csv",
+            PROCESSED / "stage2_source_summary.csv",
             PROCESSED / "train_stage2_real.csv",
             PROCESSED / "train_stage2_augmented.csv",
             PROCESSED / "train_stage2_pairs.csv",
@@ -400,10 +476,11 @@ class TestStage2Artifacts(unittest.TestCase):
             self.skipTest("Stage 2 processed artifacts not built yet")
 
         external = pd.read_csv(required[0])
-        train_real = pd.read_csv(required[2])
-        train_aug = pd.read_csv(required[3])
-        pairs = pd.read_csv(required[4])
-        summary = json.loads(required[5].read_text(encoding="utf-8"))
+        train_real = pd.read_csv(required[3])
+        train_aug = pd.read_csv(required[4])
+        pairs = pd.read_csv(required[5])
+        summary = json.loads(required[6].read_text(encoding="utf-8"))
+        source_summary = pd.read_csv(required[2])
         eval_refs, _ = load_reference_texts(ROOT)
 
         self.assertTrue(all(summary["integrity_checks"].values()))
@@ -427,6 +504,27 @@ class TestStage2Artifacts(unittest.TestCase):
         self.assertEqual(len(base), len(orig_train))
         self.assertEqual(set(base["id"].astype(str)), set(orig_train["id"].astype(str)))
         self.assertEqual(len(train_aug), int(summary["augmentation"]["augmented_total_rows"]))
+
+        for col in ("id", "group_id", "text", "sentiment", "script", "source", "source_group",
+                    "source_id", "label_quality", "default_include", "original_language",
+                    "original_script"):
+            self.assertIn(col, external.columns)
+        for col in ("aug_type", "base_id", "parent_id", "seed"):
+            self.assertIn(col, train_aug.columns)
+        self.assertTrue(
+            (external["max_train_cosine"].astype(float) < NEAR_DUPLICATE_THRESHOLD).all()
+        )
+        self.assertTrue(
+            (train_aug.loc[train_aug["is_augmented"], "seed"].astype(int) >= 0).all()
+        )
+        self.assertTrue(
+            (train_aug.loc[~train_aug["is_augmented"], "seed"].astype(int) == -1).all()
+        )
+        self.assertEqual(
+            set(source_summary["source"]),
+            {"nepemo", "unicorn_gold", "unicorn_silver", "kaggle_erabhash"},
+        )
+        self.assertEqual(int(source_summary["kept_rows"].sum()), len(external))
 
 
 if __name__ == "__main__":

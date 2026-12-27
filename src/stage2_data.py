@@ -57,6 +57,15 @@ SOURCE_PRIORITY = {
     "kaggle_erabhash": 3,
 }
 
+# Dataset-family grouping used for provenance / split isolation auditing.
+SOURCE_GROUP = {
+    "nepemo": "nepemo",
+    "unicorn_gold": "unicorn",
+    "unicorn_silver": "unicorn",
+    "kaggle_erabhash": "kaggle_erabhash",
+    "original_train": "original_train",
+}
+
 SOURCE_INFO = {
     "nepemo": {
         "name": "NepEMO",
@@ -119,10 +128,12 @@ EXTERNAL_COLUMNS = [
     "sentiment",
     "script",
     "source",
+    "source_group",
     "source_id",
     "label_quality",
     "default_include",
-    "source_language",
+    "original_language",
+    "original_script",
 ]
 
 TRAIN_BUNDLE_COLUMNS = [
@@ -132,14 +143,18 @@ TRAIN_BUNDLE_COLUMNS = [
     "sentiment",
     "script",
     "source",
+    "source_group",
     "source_id",
     "label_quality",
     "default_include",
-    "source_language",
+    "original_language",
+    "original_script",
     "is_augmented",
     "aug_type",
     "base_id",
+    "parent_id",
     "variant_index",
+    "seed",
 ]
 
 PAIR_COLUMNS = [
@@ -151,7 +166,8 @@ PAIR_COLUMNS = [
     "sentiment",
     "pair_type",
     "source",
-    "source_language",
+    "source_group",
+    "original_language",
 ]
 
 # Cues for the optional weak product-review source.  The first block mirrors
@@ -210,6 +226,8 @@ URL_RE = re.compile(r"https?://\S+|www\.\S+", flags=re.IGNORECASE)
 EMAIL_RE = re.compile(r"\S+@\S+")
 REDDIT_USER_RE = re.compile(r"(?<!\w)u/[A-Za-z0-9_-]+", flags=re.IGNORECASE)
 MENTION_RE = re.compile(r"@[A-Za-z0-9_]+")
+# Phone numbers / order IDs: runs of 9+ digits (URLs are removed first).
+LONG_DIGIT_RE = re.compile(r"(?<!\d)\d{9,}(?!\d)")
 WHITESPACE_RE = re.compile(r"\s+")
 
 # Single-step Romanized Nepali spelling rules: (pattern, replacement choices).
@@ -230,9 +248,10 @@ SPELLING_RULES: list[tuple[re.Pattern[str], list[str]]] = [
 def sanitize_external_text(text: object) -> str:
     """Lightly sanitise external web text while preserving Nepali content.
 
-    Removes URLs, emails, Reddit ``u/`` references, ``@`` handles and markdown
-    bold markers; converts literal escaped newlines to spaces; collapses
-    whitespace.  Emojis and Devanagari marks are preserved.
+    Removes URLs, emails, Reddit ``u/`` references, ``@`` handles, markdown
+    bold markers and long digit runs (9+ digits, e.g. phone/order IDs);
+    converts literal escaped newlines to spaces; collapses whitespace.  Emojis
+    and Devanagari marks are preserved.
     """
     if text is None:
         return ""
@@ -244,6 +263,7 @@ def sanitize_external_text(text: object) -> str:
     t = EMAIL_RE.sub(" ", t)
     t = REDDIT_USER_RE.sub(" ", t)
     t = MENTION_RE.sub(" ", t)
+    t = LONG_DIGIT_RE.sub(" ", t)
     t = t.replace("**", " ")
     t = WHITESPACE_RE.sub(" ", t).strip()
     return t
@@ -271,28 +291,31 @@ def _make_external_frame(
     sentiments: Iterable[object],
     label_quality: str,
     default_include: bool,
-    source_language: Iterable[object] | None = None,
+    original_language: Iterable[object] | None = None,
 ) -> pd.DataFrame:
-    texts = [sanitize_external_text(t) for t in texts]
+    raw_texts = ["" if (t is None or (isinstance(t, float) and np.isnan(t))) else str(t) for t in texts]
+    texts = [sanitize_external_text(t) for t in raw_texts]
     sentiments = [str(s).strip().lower() for s in sentiments]
     source_ids = [str(x) for x in source_ids]
-    if source_language is None:
+    if original_language is None:
         language = [""] * len(texts)
     else:
         language = [
             "" if (v is None or (isinstance(v, float) and np.isnan(v))) else str(v).strip()
-            for v in source_language
+            for v in original_language
         ]
     frame = pd.DataFrame(
         {
             "source": source,
+            "source_group": SOURCE_GROUP[source],
             "source_id": source_ids,
             "text": texts,
             "sentiment": sentiments,
             "script": [detect_script(t) for t in texts],
             "label_quality": label_quality,
             "default_include": bool(default_include),
-            "source_language": language,
+            "original_language": language,
+            "original_script": [detect_script(t) for t in raw_texts],
         }
     )
     return frame
@@ -331,7 +354,7 @@ def load_nepemo_rows(raw_dir: Path) -> pd.DataFrame:
         sentiments=labels,
         label_quality="manual",
         default_include=True,
-        source_language=df["_language"],
+        original_language=df["_language"],
     )
     return frame
 
@@ -413,23 +436,32 @@ def load_external_sources(raw_dir: Path) -> pd.DataFrame:
     return frame
 
 
-def _exclusions_frame(rows: pd.DataFrame, reason: str, max_cos: pd.Series | None = None) -> pd.DataFrame:
+def _exclusions_frame(
+    rows: pd.DataFrame,
+    reason: str,
+    max_eval_cos: pd.Series | None = None,
+    max_train_cos: pd.Series | None = None,
+) -> pd.DataFrame:
     cols = [
         "source",
+        "source_group",
         "source_id",
         "text",
         "sentiment",
         "script",
         "label_quality",
         "default_include",
-        "source_language",
+        "original_language",
+        "original_script",
     ]
     out = rows.reindex(columns=cols).copy()
     out["reason"] = reason
-    if max_cos is None:
-        out["max_eval_cosine"] = np.nan
-    else:
-        out["max_eval_cosine"] = max_cos.reindex(rows.index).to_numpy()
+    out["max_eval_cosine"] = (
+        max_eval_cos.reindex(rows.index).to_numpy() if max_eval_cos is not None else np.nan
+    )
+    out["max_train_cosine"] = (
+        max_train_cos.reindex(rows.index).to_numpy() if max_train_cos is not None else np.nan
+    )
     return out
 
 
@@ -515,20 +547,36 @@ def filter_and_deduplicate_external(
             _exclusions_frame(
                 kept.loc[near_eval],
                 "near_duplicate_eval_or_controlled",
-                kept.loc[near_eval, "max_eval_cosine"],
+                max_eval_cos=kept.loc[near_eval, "max_eval_cosine"],
             )
         )
         kept = kept.loc[~near_eval].copy()
 
-    # 5) Exact duplicate of existing train rows (redundant, not leakage).
+    # 5) Exact and near-duplicate overlap with existing train (redundancy).
     if train_reference_texts is not None:
-        train_norm = {normalize_text(t) for t in train_reference_texts}
+        train_ref_list = [str(t) for t in train_reference_texts]
+        train_norm = {normalize_text(t) for t in train_ref_list}
         exact_train = kept["_norm"].isin(train_norm)
         if exact_train.any():
             exclusion_parts.append(
                 _exclusions_frame(kept.loc[exact_train], "exact_overlap_existing_train")
             )
             kept = kept.loc[~exact_train].copy()
+
+        max_train_cos = max_cosine_similarity(kept["text"].tolist(), train_ref_list)
+        kept["max_train_cosine"] = np.asarray(max_train_cos, dtype=float)
+        near_train = kept["max_train_cosine"] >= float(near_threshold)
+        if near_train.any():
+            exclusion_parts.append(
+                _exclusions_frame(
+                    kept.loc[near_train],
+                    "near_duplicate_existing_train",
+                    max_train_cos=kept.loc[near_train, "max_train_cosine"],
+                )
+            )
+            kept = kept.loc[~near_train].copy()
+    else:
+        kept["max_train_cosine"] = 0.0
 
     kept = kept.sort_values("_row_order", kind="mergesort").copy()
     kept["id"] = "ext_" + kept["source"].astype(str) + "_" + kept["source_id"].astype(str)
@@ -543,15 +591,18 @@ def filter_and_deduplicate_external(
         else pd.DataFrame(
             columns=[
                 "source",
+                "source_group",
                 "source_id",
                 "text",
                 "sentiment",
                 "script",
                 "label_quality",
                 "default_include",
-                "source_language",
+                "original_language",
+                "original_script",
                 "reason",
                 "max_eval_cosine",
+                "max_train_cosine",
             ]
         )
     )
@@ -581,8 +632,11 @@ def filter_and_deduplicate_external(
         "near_duplicate_max_cosine": (
             float(kept["max_eval_cosine"].max()) if len(kept) else 0.0
         ),
+        "near_duplicate_max_train_cosine": (
+            float(kept["max_train_cosine"].max()) if len(kept) else 0.0
+        ),
     }
-    output_columns = EXTERNAL_COLUMNS + ["max_eval_cosine"]
+    output_columns = EXTERNAL_COLUMNS + ["max_eval_cosine", "max_train_cosine"]
     return kept.reindex(columns=output_columns).reset_index(drop=True), exclusions.reset_index(drop=True), stats
 
 
@@ -705,14 +759,18 @@ def attach_train_metadata(
     """
     base = train_df[["id", "group_id", "text", "sentiment", "script"]].copy()
     base["source"] = "original_train"
+    base["source_group"] = SOURCE_GROUP["original_train"]
     base["source_id"] = base["id"].astype(str)
     base["label_quality"] = "original"
     base["default_include"] = True
-    base["source_language"] = ""
+    base["original_language"] = ""
+    base["original_script"] = base["script"].astype(str)
     base["is_augmented"] = False
     base["aug_type"] = "original"
     base["base_id"] = base["id"].astype(str)
+    base["parent_id"] = base["id"].astype(str)
     base["variant_index"] = 0
+    base["seed"] = -1
 
     ext = external_df.copy()
     if not include_weak:
@@ -721,7 +779,9 @@ def attach_train_metadata(
     ext["is_augmented"] = False
     ext["aug_type"] = "external_real"
     ext["base_id"] = ext["id"].astype(str)
+    ext["parent_id"] = ext["id"].astype(str)
     ext["variant_index"] = 0
+    ext["seed"] = -1
 
     combined = pd.concat(
         [
@@ -733,6 +793,7 @@ def attach_train_metadata(
     combined["default_include"] = combined["default_include"].astype(bool)
     combined["is_augmented"] = combined["is_augmented"].astype(bool)
     combined["variant_index"] = combined["variant_index"].astype(int)
+    combined["seed"] = combined["seed"].astype(int)
     if combined["id"].duplicated().any():
         bad = combined.loc[combined["id"].duplicated(), "id"].head(5).tolist()
         raise ValueError(f"Duplicate ids in Stage 2 train table: {bad}")
@@ -770,7 +831,9 @@ def build_translit_augmented_stage2_df(
         sub["is_augmented"] = True
         sub["aug_type"] = "translit_stochastic"
         sub["base_id"] = base["id"].astype(str).to_numpy()
+        sub["parent_id"] = base["id"].astype(str).to_numpy()
         sub["variant_index"] = variant
+        sub["seed"] = int(seed + variant)
         frames.append(sub)
     return pd.concat(frames, ignore_index=True).reindex(columns=TRAIN_BUNDLE_COLUMNS)
 
@@ -818,7 +881,9 @@ def build_spelling_augmented_stage2_df(
             row_dict["is_augmented"] = True
             row_dict["aug_type"] = "spelling_variant"
             row_dict["base_id"] = str(getattr(row, "id"))
+            row_dict["parent_id"] = str(getattr(row, "id"))
             row_dict["variant_index"] = variant
+            row_dict["seed"] = int(seed + variant)
             frames.append(pd.DataFrame([row_dict]))
             changed_rows += 1
     if frames:
@@ -862,6 +927,7 @@ def build_stage2_train_bundles(
     augmented["default_include"] = augmented["default_include"].astype(bool)
     augmented["is_augmented"] = augmented["is_augmented"].astype(bool)
     augmented["variant_index"] = augmented["variant_index"].astype(int)
+    augmented["seed"] = augmented["seed"].astype(int)
     if augmented["id"].duplicated().any():
         bad = augmented.loc[augmented["id"].duplicated(), "id"].head(5).tolist()
         raise ValueError(f"Duplicate ids in Stage 2 augmented train table: {bad}")
@@ -930,7 +996,8 @@ def build_pair_table(
                 "sentiment": str(dev_row["sentiment"]),
                 "pair_type": "real_pair",
                 "source": str(dev_row["source"]),
-                "source_language": str(dev_row["source_language"]),
+                "source_group": str(dev_row["source_group"]),
+                "original_language": str(dev_row["original_language"]),
             }
         )
         real_pairs += 1
@@ -956,7 +1023,8 @@ def build_pair_table(
                 "sentiment": str(getattr(row, "sentiment")),
                 "pair_type": "synthetic_translit",
                 "source": str(getattr(row, "source")),
-                "source_language": str(getattr(row, "source_language")),
+                "source_group": str(getattr(row, "source_group")),
+                "original_language": str(getattr(row, "original_language")),
             }
         )
         synthetic_pairs += 1
@@ -1018,11 +1086,28 @@ def validate_stage2_artifacts(
     frozen = json.loads((root / "data/controlled/FROZEN.json").read_text(encoding="utf-8"))
     frozen_ok = _file_hash(root / "data/controlled/cross_script_triplets_final.csv") == frozen["sha256"]
     eval_norm = {normalize_text(t) for t in eval_reference_texts}
+    external_required = EXTERNAL_COLUMNS + ["max_eval_cosine", "max_train_cosine"]
+    train_required = set(TRAIN_BUNDLE_COLUMNS) | {"parent_id", "seed"}
+    pair_required = set(PAIR_COLUMNS)
+    augmented_rows = train_augmented.loc[train_augmented["is_augmented"]]
+    merged = augmented_rows.merge(
+        train_real[["id", "sentiment"]].rename(
+            columns={"id": "parent_id", "sentiment": "base_sentiment"}
+        ),
+        on="parent_id",
+        how="left",
+    )
     checks = {
         "frozen_triplets_hash_ok": bool(frozen_ok),
+        "external_metadata_columns_present": bool(
+            set(external_required).issubset(external.columns)
+        ),
         "external_labels_valid": bool(external["sentiment"].isin(LABELS).all()),
         "external_scripts_valid": bool(
             external["script"].isin(["devanagari", "romanized", "code_mixed"]).all()
+        ),
+        "external_sources_valid": bool(
+            external["source_group"].notna().all() and external["original_script"].notna().all()
         ),
         "external_ids_unique": bool(not external["id"].duplicated().any()),
         "external_no_exact_eval_overlap": bool(
@@ -1031,6 +1116,9 @@ def validate_stage2_artifacts(
         "external_no_near_duplicate_eval": bool(
             (external["max_eval_cosine"].astype(float) < NEAR_DUPLICATE_THRESHOLD).all()
         ),
+        "external_no_near_duplicate_train": bool(
+            (external["max_train_cosine"].astype(float) < NEAR_DUPLICATE_THRESHOLD).all()
+        ),
         "train_real_ids_unique": bool(not train_real["id"].duplicated().any()),
         "train_real_labels_valid": bool(train_real["sentiment"].isin(LABELS).all()),
         "train_real_scripts_valid": bool(
@@ -1038,16 +1126,22 @@ def validate_stage2_artifacts(
         ),
         "train_augmented_ids_unique": bool(not train_augmented["id"].duplicated().any()),
         "train_augmented_labels_valid": bool(train_augmented["sentiment"].isin(LABELS).all()),
-        "augmented_labels_match_base": bool(
-            train_augmented.loc[train_augmented["is_augmented"]]
-            .merge(
-                train_real[["id", "sentiment"]].rename(columns={"id": "base_id", "sentiment": "base_sentiment"}),
-                on="base_id",
-                how="left",
-            )
-            .assign(ok=lambda d: d["sentiment"] == d["base_sentiment"])["ok"]
-            .all()
+        "train_augmented_provenance_columns_present": bool(
+            set(train_required).issubset(train_augmented.columns)
         ),
+        "augmented_parent_ids_valid": bool(
+            len(merged) == len(augmented_rows)
+            and merged["base_sentiment"].notna().all()
+            and (train_augmented["base_id"].astype(str) == train_augmented["parent_id"].astype(str)).all()
+        ),
+        "augmented_seeds_valid": bool(
+            (augmented_rows["seed"].astype(int) >= 0).all()
+            and (train_augmented.loc[~train_augmented["is_augmented"], "seed"].astype(int) == -1).all()
+        ),
+        "augmented_labels_match_base": bool(
+            merged.assign(ok=lambda d: d["sentiment"] == d["base_sentiment"])["ok"].all()
+        ),
+        "pairs_metadata_columns_present": bool(set(pair_required).issubset(pairs.columns)),
         "pairs_labels_valid": bool(pairs["sentiment"].isin(LABELS).all()),
         "pairs_texts_nonempty": bool(
             (pairs["text"].astype(str).str.strip() != "").all()
@@ -1117,6 +1211,46 @@ def _raw_manifest(root: Path) -> dict[str, Any]:
     }
 
 
+def _build_source_summary(
+    external: pd.DataFrame,
+    exclusions: pd.DataFrame,
+    external_stats: dict[str, Any],
+) -> pd.DataFrame:
+    """Per-source counts, script/label distributions and exclusion reasons."""
+    loaded = external_stats.get("raw_rows_by_source", {})
+    rows: list[dict[str, Any]] = []
+    for source in sorted(SOURCE_INFO):
+        ext_s = external[external["source"].astype(str) == source]
+        exc_s = exclusions[exclusions["source"].astype(str) == source]
+        reason_counts = exc_s["reason"].value_counts().sort_index()
+        default_s = ext_s[ext_s["default_include"].astype(bool)]
+        row: dict[str, Any] = {
+            "source": source,
+            "source_group": SOURCE_GROUP[source],
+            "license": SOURCE_INFO[source]["license"],
+            "label_quality": SOURCE_INFO[source]["label_quality"],
+            "default_include": bool(SOURCE_INFO[source]["default_include"]),
+            "rows_loaded": int(loaded.get(source, 0)),
+            "kept_rows": int(len(ext_s)),
+            "excluded_rows": int(len(exc_s)),
+            "romanized": int((ext_s["script"] == "romanized").sum()),
+            "code_mixed": int((ext_s["script"] == "code_mixed").sum()),
+            "devanagari": int((ext_s["script"] == "devanagari").sum()),
+            "negative": int((ext_s["sentiment"] == "negative").sum()),
+            "neutral": int((ext_s["sentiment"] == "neutral").sum()),
+            "positive": int((ext_s["sentiment"] == "positive").sum()),
+            "default_include_rows": int(len(default_s)),
+            "default_negative": int((default_s["sentiment"] == "negative").sum()),
+            "default_neutral": int((default_s["sentiment"] == "neutral").sum()),
+            "default_positive": int((default_s["sentiment"] == "positive").sum()),
+            "exclusion_reasons": "; ".join(
+                f"{reason}:{int(count)}" for reason, count in reason_counts.items()
+            ),
+        }
+        rows.append(row)
+    return pd.DataFrame(rows)
+
+
 def write_stage2_outputs(
     root: Path,
     external: pd.DataFrame,
@@ -1133,15 +1267,20 @@ def write_stage2_outputs(
     processed = root / "data/stage2/processed"
     processed.mkdir(parents=True, exist_ok=True)
 
+    source_summary = _build_source_summary(external, exclusions, external_stats)
     files = {
         "external_real_train.csv": external,
         "external_exclusions.csv": exclusions,
+        "stage2_source_summary.csv": source_summary,
         "train_stage2_real.csv": train_real,
         "train_stage2_augmented.csv": train_augmented,
         "train_stage2_pairs.csv": pairs,
     }
     for name, frame in files.items():
         _csv(frame, processed / name)
+    reports = root / "reports"
+    reports.mkdir(parents=True, exist_ok=True)
+    _csv(source_summary, reports / "stage2_source_summary.csv")
 
     manifest = _raw_manifest(root)
     manifest_path = processed / "raw_manifest.json"
@@ -1218,8 +1357,6 @@ def write_stage2_outputs(
     summary_text = json.dumps(summary, ensure_ascii=False, indent=2) + "\n"
     summary_path = processed / "stage2_summary.json"
     summary_path.write_text(summary_text, encoding="utf-8")
-    # Keep a small tracked copy alongside existing split/dataset summaries.
-    reports = root / "reports"
-    reports.mkdir(parents=True, exist_ok=True)
+    # Keep small tracked copies alongside existing split/dataset summaries.
     (reports / "stage2_summary.json").write_text(summary_text, encoding="utf-8")
     return summary
