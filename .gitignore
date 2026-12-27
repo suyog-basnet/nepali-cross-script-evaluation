@@ -48,6 +48,9 @@ hf_cache/
 data/processed/
 data/controlled/drafts/
 
+# Stage 2 external raw downloads (licences vary; provenance hashes are in data/stage2/processed/)
+data/stage2/raw/
+
 # Regenerable experiment outputs (keep results/baselines/ and results/figures/ shared)
 results/metrics/
 results/predictions/

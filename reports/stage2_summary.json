@@ -1,0 +1,226 @@
+{
+  "stage": "S2",
+  "seed": 42,
+  "frozen_triplets": {
+    "path": "data/controlled/cross_script_triplets_final.csv",
+    "sha256": "90ce57f1cbc4c9802d17e3399931c28bb080abc3f7c98d65ba004f9d2f6d8ab8",
+    "expected_sha256": "90ce57f1cbc4c9802d17e3399931c28bb080abc3f7c98d65ba004f9d2f6d8ab8",
+    "rows": 204
+  },
+  "existing_split_hashes": {
+    "train": "c908ba30288ca0ec4cbe88307e8593e9766261c702f591e9e1aa5e159cfbb3e0",
+    "validation": "3616b52c5efdab12522ed74d08e0741897ddfb1915b6009522a89647d23f5561",
+    "test": "83857d20da1d468a63d032f56b573d781c77537ae0ce7eb985f9da32494c9e7f"
+  },
+  "sources": {
+    "nepemo": {
+      "name": "NepEMO",
+      "url": "https://github.com/tejshahi/Nepali-Reddit-NepEMO-/blob/main/labeled_dataset.csv",
+      "canonical_url": "https://github.com/Sameer67/Nepali-Reddit-NepEMO-",
+      "license": "Research and academic use only (no commercial use without permission)",
+      "citation": "Sitoula et al. (2025), NepEMO, arXiv:2512.22823",
+      "label_quality": "manual",
+      "default_include": true,
+      "notes": "4,462 Reddit posts; 961 non-English/code-mixed rows. We retain only rows whose Language metadata is non-empty and not 'English'."
+    },
+    "unicorn_gold": {
+      "name": "Nepal Border Sentiment Dataset - manually reviewed subset",
+      "url": "https://huggingface.co/datasets/unicorn-s/nepal-border-sentiment-dataset",
+      "license": "MIT",
+      "citation": "unicorn-s, Nepal Border Sentiment Dataset (Hugging Face)",
+      "label_quality": "manual_single_annotator",
+      "default_include": true,
+      "notes": "300 manually verified YouTube comments (single annotator), 3-class sentiment, topical (2026 Nepal-India border discussion)."
+    },
+    "unicorn_silver": {
+      "name": "Nepal Border Sentiment Dataset - silver subset",
+      "url": "https://huggingface.co/datasets/unicorn-s/nepal-border-sentiment-dataset",
+      "license": "MIT",
+      "citation": "unicorn-s, Nepal Border Sentiment Dataset (Hugging Face)",
+      "label_quality": "silver_auto",
+      "default_include": false,
+      "notes": "Auto-labelled with cardiffnlp/twitter-xlm-roberta-base-sentiment; excluded from the default training bundle because agreement with the manually reviewed subset is only ~63%."
+    },
+    "kaggle_erabhash": {
+      "name": "Romanized Nepali Sentiment Analysis Dataset (Kaggle)",
+      "url": "https://www.kaggle.com/datasets/erabhash/romanized-nepali-sentiment-analysis-dataset",
+      "license": "CC BY 4.0",
+      "citation": "erabhash, Romanized Nepali Sentiment Analysis Dataset (Kaggle)",
+      "label_quality": "weak",
+      "default_include": false,
+      "notes": "Distributed as augmented_sentiment_data.csv (37,809 rows, 4,085 unique texts, mostly English product reviews). We keep only unique rows with Nepali cues and exclude them from the default bundle; available as an optional weak-label ablation source."
+    }
+  },
+  "external": {
+    "raw_rows_by_source": {
+      "kaggle_erabhash": 6174,
+      "nepemo": 955,
+      "unicorn_gold": 300,
+      "unicorn_silver": 2145
+    },
+    "kept_rows_by_source": {
+      "kaggle_erabhash": 766,
+      "nepemo": 953,
+      "unicorn_gold": 296,
+      "unicorn_silver": 1806
+    },
+    "kept_rows_by_source_script": {
+      "kaggle_erabhash|code_mixed": 4,
+      "kaggle_erabhash|romanized": 762,
+      "nepemo|code_mixed": 145,
+      "nepemo|devanagari": 7,
+      "nepemo|romanized": 801,
+      "unicorn_gold|code_mixed": 15,
+      "unicorn_gold|devanagari": 78,
+      "unicorn_gold|romanized": 203,
+      "unicorn_silver|code_mixed": 92,
+      "unicorn_silver|devanagari": 580,
+      "unicorn_silver|romanized": 1134
+    },
+    "excluded_rows_by_reason": {
+      "conflicting_labels_same_source_priority": 25,
+      "duplicate_normalized_text_of_kaggle_erabhash": 5378,
+      "duplicate_normalized_text_of_nepemo": 2,
+      "duplicate_normalized_text_of_unicorn_gold": 307,
+      "duplicate_normalized_text_of_unicorn_silver": 31,
+      "empty_text": 1,
+      "exact_overlap_eval_or_controlled": 1,
+      "near_duplicate_eval_or_controlled": 2,
+      "no_letters_or_devanagari": 3,
+      "short_text_after_normalization": 3
+    },
+    "excluded_rows_by_source": {
+      "kaggle_erabhash": 5408,
+      "nepemo": 2,
+      "unicorn_gold": 4,
+      "unicorn_silver": 339
+    },
+    "near_duplicate_threshold": 0.85,
+    "near_duplicate_max_cosine": 0.8454750074111012,
+    "kept_rows": 3821,
+    "default_include_rows": 1249,
+    "sentiment_counts": {
+      "negative": 1959,
+      "neutral": 873,
+      "positive": 989
+    },
+    "script_counts": {
+      "code_mixed": 256,
+      "devanagari": 665,
+      "romanized": 2900
+    },
+    "quality_counts": {
+      "manual": 953,
+      "manual_single_annotator": 296,
+      "silver_auto": 1806,
+      "weak": 766
+    },
+    "default_include_counts_by_source": {
+      "nepemo": 953,
+      "unicorn_gold": 296
+    },
+    "default_include_sentiment": {
+      "negative": 630,
+      "neutral": 377,
+      "positive": 242
+    },
+    "excluded_rows": 5753
+  },
+  "augmentation": {
+    "train_real_rows": 14258,
+    "base_train_rows": 13009,
+    "external_real_rows": 1249,
+    "translit_rows": 7280,
+    "spelling_rows": 3318,
+    "augmented_total_rows": 24856,
+    "translit_stats": {
+      "num_variants": 2,
+      "seed": 42
+    },
+    "spelling_stats": {
+      "attempted_rows": 10618,
+      "changed_rows": 3318,
+      "variants": 1,
+      "token_prob": 0.5,
+      "canonical_tokens": 12836,
+      "accepted_tokens": 20309,
+      "tokens_with_variants": 9245
+    },
+    "counts_by_aug_type": {
+      "external_real": 1249,
+      "original": 13009,
+      "spelling_variant": 3318,
+      "translit_stochastic": 7280
+    },
+    "counts_by_source": {
+      "nepemo": 1428,
+      "original_train": 22925,
+      "unicorn_gold": 503
+    },
+    "counts_by_script": {
+      "code_mixed": 176,
+      "devanagari": 3640,
+      "romanized": 21040
+    }
+  },
+  "pairs": {
+    "real_pairs": 1184,
+    "synthetic_pairs": 2456,
+    "total_pairs": 3640,
+    "conflicting_pair_groups_skipped": 0,
+    "pairs_by_type": {
+      "real_pair": 1184,
+      "synthetic_translit": 2456
+    },
+    "pairs_by_source": {
+      "nepemo": 7,
+      "original_train": 3555,
+      "unicorn_gold": 78
+    },
+    "pairs_by_sentiment": {
+      "negative": 884,
+      "neutral": 1198,
+      "positive": 1558
+    }
+  },
+  "integrity_checks": {
+    "frozen_triplets_hash_ok": true,
+    "external_labels_valid": true,
+    "external_scripts_valid": true,
+    "external_ids_unique": true,
+    "external_no_exact_eval_overlap": true,
+    "external_no_near_duplicate_eval": true,
+    "train_real_ids_unique": true,
+    "train_real_labels_valid": true,
+    "train_real_scripts_valid": true,
+    "train_augmented_ids_unique": true,
+    "train_augmented_labels_valid": true,
+    "augmented_labels_match_base": true,
+    "pairs_labels_valid": true,
+    "pairs_texts_nonempty": true,
+    "pairs_ids_unique": true
+  },
+  "output_files": {
+    "external_real_train.csv": {
+      "sha256": "6c5fe293ce111f596a709c7c9591b01386571f2a9c0ab03c6241aa3f8208ec61",
+      "rows": 3821
+    },
+    "external_exclusions.csv": {
+      "sha256": "b0a5469fd341fbb747d52576d40ef3b615ede79f2dc5cb48ae67483036a16cda",
+      "rows": 5753
+    },
+    "train_stage2_real.csv": {
+      "sha256": "5d0156cf50f088641c633c69536d2438204dc34b7545b8f7927f1f0040adf206",
+      "rows": 14258
+    },
+    "train_stage2_augmented.csv": {
+      "sha256": "2ad15f5574ba6b262ea2793e4b39db830339a61a123a63c6d132250afb5c4cfb",
+      "rows": 24856
+    },
+    "train_stage2_pairs.csv": {
+      "sha256": "fde80f5cd4029f06005bb1a90996cf7271afd7e7b58390bf4940c7efd56b4057",
+      "rows": 3640
+    }
+  },
+  "raw_manifest": "data/stage2/processed/raw_manifest.json"
+}

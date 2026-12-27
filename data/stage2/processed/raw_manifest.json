@@ -1,0 +1,104 @@
+{
+  "retrieved": "2026-12-27",
+  "sources": {
+    "nepemo": {
+      "name": "NepEMO",
+      "url": "https://github.com/tejshahi/Nepali-Reddit-NepEMO-/blob/main/labeled_dataset.csv",
+      "canonical_url": "https://github.com/Sameer67/Nepali-Reddit-NepEMO-",
+      "license": "Research and academic use only (no commercial use without permission)",
+      "citation": "Sitoula et al. (2025), NepEMO, arXiv:2512.22823",
+      "label_quality": "manual",
+      "default_include": true,
+      "notes": "4,462 Reddit posts; 961 non-English/code-mixed rows. We retain only rows whose Language metadata is non-empty and not 'English'."
+    },
+    "unicorn_gold": {
+      "name": "Nepal Border Sentiment Dataset - manually reviewed subset",
+      "url": "https://huggingface.co/datasets/unicorn-s/nepal-border-sentiment-dataset",
+      "license": "MIT",
+      "citation": "unicorn-s, Nepal Border Sentiment Dataset (Hugging Face)",
+      "label_quality": "manual_single_annotator",
+      "default_include": true,
+      "notes": "300 manually verified YouTube comments (single annotator), 3-class sentiment, topical (2026 Nepal-India border discussion)."
+    },
+    "unicorn_silver": {
+      "name": "Nepal Border Sentiment Dataset - silver subset",
+      "url": "https://huggingface.co/datasets/unicorn-s/nepal-border-sentiment-dataset",
+      "license": "MIT",
+      "citation": "unicorn-s, Nepal Border Sentiment Dataset (Hugging Face)",
+      "label_quality": "silver_auto",
+      "default_include": false,
+      "notes": "Auto-labelled with cardiffnlp/twitter-xlm-roberta-base-sentiment; excluded from the default training bundle because agreement with the manually reviewed subset is only ~63%."
+    },
+    "kaggle_erabhash": {
+      "name": "Romanized Nepali Sentiment Analysis Dataset (Kaggle)",
+      "url": "https://www.kaggle.com/datasets/erabhash/romanized-nepali-sentiment-analysis-dataset",
+      "license": "CC BY 4.0",
+      "citation": "erabhash, Romanized Nepali Sentiment Analysis Dataset (Kaggle)",
+      "label_quality": "weak",
+      "default_include": false,
+      "notes": "Distributed as augmented_sentiment_data.csv (37,809 rows, 4,085 unique texts, mostly English product reviews). We keep only unique rows with Nepali cues and exclude them from the default bundle; available as an optional weak-label ablation source."
+    }
+  },
+  "raw_files": [
+    {
+      "source": "nepemo",
+      "path": "data/stage2/raw/nepemo/labeled_dataset.csv",
+      "sha256": "5f3a30329a6a6f778fb0107e9bdf7a0f3f7d97cc3dd445230de72af7668d8cd3",
+      "bytes": 3580055
+    },
+    {
+      "source": "nepemo",
+      "path": "data/stage2/raw/nepemo/README_tejshahi.md",
+      "sha256": "eb2895bb8beffba55af51124dd784cf22c8818269872123ef01dc40b77c31501",
+      "bytes": 2991
+    },
+    {
+      "source": "unicorn",
+      "path": "data/stage2/raw/unicorn_comments_manual_review.csv",
+      "sha256": "82952375859cb61e680dd3bcba7aaa8c13a4ea632d187613bda8886b2ebf11c8",
+      "bytes": 116830
+    },
+    {
+      "source": "unicorn",
+      "path": "data/stage2/raw/unicorn_nepal_comments_labelled.csv",
+      "sha256": "1bead1f1ae52627cfc06bb734a627de4c327ace5ff45c402b3564808ce8fdc17",
+      "bytes": 856066
+    },
+    {
+      "source": "unicorn",
+      "path": "data/stage2/raw/unicorn_nepal_border_comments.csv",
+      "sha256": "f84cb8d208f1b1f40ba6141d0e2a25d77dfd631934b4e3d5496aae14b3c63be8",
+      "bytes": 638065
+    },
+    {
+      "source": "unicorn",
+      "path": "data/stage2/raw/unicorn_README.md",
+      "sha256": "8afc8b38c3ea72a63dfee189ab185801b48b7b8698548f9eabc9588f2c0c997d",
+      "bytes": 1878
+    },
+    {
+      "source": "kaggle_erabhash",
+      "path": "data/stage2/raw/kaggle/augmented_sentiment_data.csv",
+      "sha256": "c57dd5cfbb5a81ffa710989733ca02212073075bd51dce0e92a06a85ac62abfb",
+      "bytes": 2523694
+    }
+  ],
+  "excluded_candidate_sources": [
+    {
+      "name": "nirajpahari/nepali-english-cs-sentiment",
+      "url": "https://github.com/nirajpahari/nepali-english-cs-sentiment",
+      "license": "MIT",
+      "reason": "Overlaps existing merged_code_mixed_sentiment corpus (all 10,702 rows match existing train/eval)."
+    },
+    {
+      "name": "anynomousresearch/Data",
+      "url": "https://github.com/anynomousresearch/Data",
+      "reason": "Overlaps existing Romanized/Devanagari transliteration pairs (1,518 rows match existing corpus)."
+    },
+    {
+      "name": "NEmoSen",
+      "url": "https://github.com/Nabin68/NEmoSen-Nepali-Emotion-Sentiment-Corpus-",
+      "reason": "Accessible on request only (not downloadable); not incorporated."
+    }
+  ]
+}

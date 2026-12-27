@@ -14,6 +14,10 @@ The splits are in `data/splits/` and are rebuilt deterministically by `scripts/r
 
 The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`) has 68 triplets (204 sentences): the same sentence in Devanagari, Romanized and code-mixed form, with one sentiment label. The triplets were drafted and then reviewed and edited by the four team members; the 19 post-review wording edits are listed in `data/controlled/review/post_review_edits.csv`. The set is frozen with a SHA-256 hash in `data/controlled/FROZEN.json`, which `src/cross_script_eval.py` checks before every evaluation. It is never used for training or tuning.
 
+### Stage 2: Real Romanized/code-mixed data (train-only track)
+
+`data/stage2/` is a separate S2 track built by `scripts/build_stage2_dataset.py` (module `src/stage2_data.py`); it never edits `data/splits/` or the frozen triplets. It adds 953 manually labelled NepEMO Reddit rows and 296 manually reviewed Nepal Border YouTube comments (1,249 real external rows), with silver/weak sources excluded by default and audited in `data/stage2/processed/`. `train_stage2_real.csv` has 14,258 rows; `train_stage2_augmented.csv` has 24,856 rows after train-only augmentation (3,640 Devanagari rows × 2 stochastic transliterations = 7,280; 3,318 Romanized spelling variants with an English loanword guard); `train_stage2_pairs.csv` has 3,640 Devanagari↔Romanized pairs for S3 consistency training. Details, licences, leakage audit and schema are in `data/stage2/README.md`; counts/hashes are in `reports/stage2_summary.json`. External raw downloads are in `data/stage2/raw/` (not committed) with SHA-256 provenance in `data/stage2/processed/raw_manifest.json`.
+
 ## Repository layout
 
 | Path | Contents |
@@ -21,9 +25,9 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 | `data/` | Raw, processed and split data; controlled triplets, freeze record and review records |
 | `notebooks/` | `01` data preparation and `02` earlier SVM baseline (archived: do not re-run on the current splits), `03` TF-IDF baselines (Logistic Regression, SVM) and `04` model comparison and error analysis (current pipeline) |
 | `scripts/` | Model training, triplet statistics, split rebuilding (`rebuild_splits.py`), data preparation and strict data checks (`check_splits.py`) |
-| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), and `stats.py` (bootstrap intervals, McNemar tests) |
+| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), `stats.py` (bootstrap intervals, McNemar tests), `stage2_data.py` (S2 real data + train-only augmentation) |
 | `results/` | `baselines/`, `dl/`, `comparison/`, `figures/` |
-| `tests/` | Unit tests for `src/stats.py`, `src/cross_script_eval.py` and `src/split_utils.py` |
+| `tests/` | Unit tests for `src/stats.py`, `src/cross_script_eval.py`, `src/split_utils.py`, transliteration and Stage 2 data |
 
 ## Setup
 
@@ -36,6 +40,8 @@ pip install -r requirements.txt
 ```bash
 # Rebuild leak-free grouped splits (dry run by default; --apply writes them)
 python scripts/rebuild_splits.py --apply
+# Build separate Stage 2 train-only real data + augmentation artifacts
+python scripts/build_stage2_dataset.py
 # TF-IDF baselines: run notebooks/03_baselines_logreg_svm.ipynb
 python scripts/train_bilstm.py
 python scripts/train_transformer.py --model xlmr      # GPU recommended
