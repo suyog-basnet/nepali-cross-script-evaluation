@@ -1,0 +1,3 @@
+model,baseline,n_triplets,mean_gain_pp,triplets_better,triplets_worse,triplets_same,wilcoxon_exact_p,sign_test_p,boot_ci95_low_pp,boot_ci95_high_pp
+ensemble_neural,muril,68,5.3922,12,4,52,0.0386,0.0768,0.9804,10.2941
+ensemble_tier2_all,muril,68,5.3922,11,3,54,0.0295,0.0574,0.9804,9.8039
