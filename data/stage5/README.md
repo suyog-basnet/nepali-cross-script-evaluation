@@ -98,3 +98,7 @@ Allowed `issue_tags` values (separate multiple tags with `;`):
   training, augmentation, tuning, calibration, weighting or model selection.
 - Do not report Stage 5 numbers until `data/stage5/FROZEN.json` exists and
   `human_verified` is `true`.
+- Stage 6 final evaluation is prepared in `scripts/stage6_evaluate.py` (module
+  `src/stage6_eval.py`). It refuses unfrozen/provisional Stage 5 data and writes
+  nothing until the human-verified `FROZEN.json` exists; after finalize, run it
+  to produce `results/stage6/` without tuning or calibration on Stage 5.

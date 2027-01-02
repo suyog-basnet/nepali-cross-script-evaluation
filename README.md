@@ -26,6 +26,10 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 
 `scripts/stage5_review.py` (module `src/stage5_eval.py`) builds a new independent evaluation pool under `data/stage5/` from controlled-source groups not used in the frozen 68 triplets, train/validation/test, or Stage 2 external training data. It selects 90 groups (30 per label, seed 42) and writes four label-balanced review sheets. The sheets are **not human verified** and are not frozen (`data/stage5/STATUS.json`: `human_verified: false`). Human annotators must complete all three script forms and checks, then run `scripts/stage5_review.py finalize`; only after that does `data/stage5/FROZEN.json` exist. A provisional machine-drafted set (`scripts/stage5_provisional.py`, outputs under `data/stage5/provisional/`) fills missing forms and flags generated fields in `auto_draft_fields`; it remains **NOT human verified** (`human_verified: false`, `provisional: true`) and does not create `data/stage5/FROZEN.json`. Stage 5 is evaluation-only and is never used for training, augmentation, tuning, calibration or model selection. See `data/stage5/README.md` for the review workflow.
 
+### Stage 6: Final evaluation on the frozen Stage 5 set (script prepared; not run)
+
+`scripts/stage6_evaluate.py` (module `src/stage6_eval.py`) is the final evaluation entry point for the independent Stage 5 set. It **refuses to run** and writes nothing unless `data/stage5/FROZEN.json` exists with `human_verified: true`, is not provisional, has a matching Stage 5 SHA-256, passes Stage 5 triplet validation and leakage checks, and the original controlled frozen triplets SHA-256 is still `90ce57f1cbc4c9802d17e3399931c28bb080abc3f7c98d65ba004f9d2f6d8ab8`. It evaluates saved Stage 5 predictions from `--pred-dir` or runs inference from frozen checkpoints, applies the fixed Stage 4 weights/calibration from `results/stage4/selected_config.json` without any tuning on Stage 5, and writes `results/stage6/` (comparison, per-script/label tables, group-cluster bootstrap CIs, paired McNemar/Holm significance tests, predictions, `metrics.json`, `stage6_config.json`). Not run yet because Stage 5 is still unfrozen.
+
 ## Repository layout
 
 | Path | Contents |
@@ -33,9 +37,9 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 | `data/` | Raw, processed and split data; controlled triplets, freeze record and review records |
 | `notebooks/` | `01` data preparation and `02` earlier SVM baseline (archived: do not re-run on the current splits), `03` TF-IDF baselines (Logistic Regression, SVM) and `04` model comparison and error analysis (current pipeline) |
 | `scripts/` | Model training, triplet statistics, split rebuilding (`rebuild_splits.py`), data preparation and strict data checks (`check_splits.py`) |
-| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), `stats.py` (bootstrap intervals, McNemar tests), `stage2_data.py` (S2 real data + train-only augmentation), `stage3_consistency.py` (S3 three-view JS consistency records/loss and validation-only lambda selection), `stage4_ensemble.py` (validation-only ensemble/calibration helpers), `stage5_eval.py` (S5 independent evaluation-set preparation/review helpers) |
-| `results/` | `baselines/`, `dl/`, `comparison/`, `stage3/`, `stage4/`, `figures/` |
-| `tests/` | Unit/integration tests for `src/stats.py`, `src/cross_script_eval.py`, `src/split_utils.py`, transliteration, Stage 2 data, Stage 3 consistency, Stage 4 ensemble/calibration and Stage 5 evaluation-set helpers |
+| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), `stats.py` (bootstrap intervals, McNemar tests), `stage2_data.py` (S2 real data + train-only augmentation), `stage3_consistency.py` (S3 three-view JS consistency records/loss and validation-only lambda selection), `stage4_ensemble.py` (validation-only ensemble/calibration helpers), `stage5_eval.py` (S5 independent evaluation-set preparation/review helpers), `stage6_eval.py` (S6 frozen-Stage-5 evaluation helpers) |
+| `results/` | `baselines/`, `dl/`, `comparison/`, `stage3/`, `stage4/`, `figures/` (`stage6/` is created only after Stage 5 is frozen) |
+| `tests/` | Unit/integration tests for `src/stats.py`, `src/cross_script_eval.py`, `src/split_utils.py`, transliteration, Stage 2 data, Stage 3 consistency, Stage 4 ensemble/calibration, Stage 5 evaluation-set helpers and Stage 6 frozen-set evaluation helpers |
 
 ## Setup
 
@@ -73,6 +77,13 @@ python scripts/stage5_provisional.py                     # machine-draft missing
 python scripts/stage5_review.py status                   # check review progress/errors
 python scripts/stage5_review.py revisions                # create round-2 sheets after needs_revision
 python scripts/stage5_review.py finalize                 # freeze only after full human review
+# Stage 6 final evaluation on frozen human-verified Stage 5 (refuses until FROZEN.json exists)
+# Precomputed predictions: --pred-dir with <model>.csv / <model>_stage5.csv (optionally prob_* columns)
+python scripts/stage6_evaluate.py --skip-inference --pred-dir path/to/stage5_predictions \
+  --models muril_translit xlmr_translit muril_consistency_l1 muril_s3_consistency_l0.5 \
+  --out-dir results/stage6
+# Or run inference from frozen checkpoints on a machine with the checkpoints (GPU recommended)
+python scripts/stage6_evaluate.py --out-dir results/stage6
 # Comparison and error analysis: run notebooks/04_model_comparison_and_error_analysis.ipynb
 python scripts/triplet_stats.py                       # confidence intervals and McNemar tests
 python scripts/generate_paper_tables.py               # full comparison/significance tables
