@@ -1,0 +1,66 @@
+{
+  "stage": 4,
+  "model": "Stage4Ensemble (dirichlet_search_n5000)",
+  "run_key": "stage4_selected",
+  "selection_split": "validation_only",
+  "selection_criterion": "max validation macro-F1; tie-break lower validation log loss",
+  "candidate_set": "prior_neural_plus_s3",
+  "members": [
+    "muril_translit",
+    "xlmr_translit",
+    "muril_consistency_l1",
+    "muril_s3_consistency_l0.5"
+  ],
+  "weighting": "dirichlet_search",
+  "weighting_spec": "dirichlet_search_n5000",
+  "weight_power": null,
+  "softmax_temperature": null,
+  "grid_samples": 5000,
+  "seed": 42,
+  "weights": {
+    "muril_translit": 0.07178973476960629,
+    "xlmr_translit": 0.3263153808917326,
+    "muril_consistency_l1": 0.023975334552369304,
+    "muril_s3_consistency_l0.5": 0.5779195497862919
+  },
+  "member_val_macro_f1": {
+    "muril_translit": 0.7469344411415205,
+    "xlmr_translit": 0.7201953650091303,
+    "muril_consistency_l1": 0.744663469178469,
+    "muril_s3_consistency_l0.5": 0.7634684593231403
+  },
+  "validation_before_calibration": {
+    "accuracy": 0.781908302354399,
+    "macro_f1": 0.7806327853911371,
+    "log_loss": 0.5734285368737416,
+    "brier_score": 0.32928451627977456,
+    "expected_calibration_error": 0.06117431266090402,
+    "mean_confidence": 0.8150202084745943
+  },
+  "calibration": {
+    "method": "temperature_scaling",
+    "temperature": 1.2110978951132705,
+    "selection": "validation_log_loss",
+    "requested_temperature": 1.2110978951132705,
+    "optimized_validation_log_loss": 0.5635683524064653,
+    "validation_before": {
+      "accuracy": 0.781908302354399,
+      "macro_f1": 0.7806327853911371,
+      "log_loss": 0.5734285368737416,
+      "brier_score": 0.32928451627977456,
+      "expected_calibration_error": 0.06117431266090402,
+      "mean_confidence": 0.8150202084745943
+    },
+    "validation_after": {
+      "accuracy": 0.781908302354399,
+      "macro_f1": 0.7806327853911371,
+      "log_loss": 0.5635683524064652,
+      "brier_score": 0.32516827773901436,
+      "expected_calibration_error": 0.041851847055728274,
+      "mean_confidence": 0.7763841953468262
+    },
+    "fitted_on": "validation_only"
+  },
+  "calibration_fitted_on": "validation_only",
+  "frozen_triplets_sha256_verified": true
+}

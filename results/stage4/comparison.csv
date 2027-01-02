@@ -1,0 +1,12 @@
+Model,Run Key,Val Macro-F1,Test Accuracy,Test Macro-F1,Triplet Accuracy,Triplet Macro-F1,3-Way Agreement,3-Way Flip Rate,All-3-Correct
+Stage 4 Ensemble (selected),stage4_selected,0.7806,0.7369,0.7362,0.8627,0.8616,0.8382,0.1618,0.7647
+MuRIL,muril,0.7122,0.6895,0.6866,0.8284,0.8278,0.7206,0.2794,0.6765
+XLM-R,xlmr,0.7137,0.7006,0.6984,0.7843,0.7826,0.5882,0.4118,0.5882
+MuRIL + Translit,muril_translit,0.7469,0.724,0.7241,0.8529,0.8497,0.7794,0.2206,0.7353
+MuRIL + Translit (Tuned),muril_translit_tuned,0.7482,0.7363,0.7337,0.8529,0.8483,0.7794,0.2206,0.7353
+MuRIL + Consistency (L1),muril_consistency_l1,0.7447,0.7184,0.7165,0.8676,0.864,0.7941,0.2059,0.75
+XLM-R + Translit,xlmr_translit,0.7202,0.716,0.7148,0.8431,0.8382,0.7647,0.2353,0.7206
+XLM-R + Consistency (L1),xlmr_consistency_l1,0.7211,0.7166,0.7143,0.8333,0.8293,0.7059,0.2941,0.6912
+Stage 3 MuRIL (lambda=0.5),muril_s3_consistency_l0.5,0.7635,0.7277,0.7272,0.8333,0.831,0.7941,0.2059,0.7059
+"Ensemble (Neural, existing)",ensemble_neural,0.7523,0.7523,0.7507,0.8824,0.8795,0.8382,0.1618,0.7794
+"Ensemble (All, existing)",ensemble_tier2_all,0.7599,0.7616,0.76,0.8824,0.8799,0.8382,0.1618,0.7794
