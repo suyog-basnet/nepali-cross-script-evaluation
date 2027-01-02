@@ -1,0 +1,55 @@
+{
+  "stage": 3,
+  "model": "MuRIL",
+  "hf_name": "google/muril-base-cased",
+  "run_key": "muril_s3_consistency_l0.1",
+  "seed": 42,
+  "epochs_max": 5,
+  "batch_size": 16,
+  "lr": 2e-05,
+  "max_len": 128,
+  "label_smoothing": 0.0,
+  "scheduler": "linear",
+  "warmup_ratio": 0.1,
+  "normalize": false,
+  "train_source": "stage2_train_only",
+  "stage2_augmented_path": "data\\stage2\\processed\\train_stage2_augmented.csv",
+  "stage2_pairs_path": "data\\stage2\\processed\\train_stage2_pairs.csv",
+  "stage2_augmented_sha256": "c84050681e3f427d25e5073d27ede83f1cd59ec5cf8745ed2109167757e60a6a",
+  "stage2_pairs_sha256": "86db09027c096b3073580682268e618f242fb07b10b5b092f4c71d935789cad9",
+  "consistency_mode": "three_view_generalized_js",
+  "consistency_views": 3,
+  "view_order": [
+    "devanagari_source",
+    "pair_romanized",
+    "augmented_translit_variant"
+  ],
+  "consistency_lambda": 0.1,
+  "train_records": 17650,
+  "train_view_examples": 24930,
+  "paired_records": 3640,
+  "unpaired_records": 14010,
+  "paired_by_type": {
+    "real_pair": 1184,
+    "synthetic_translit": 2456
+  },
+  "paired_by_source": {
+    "nepemo": 7,
+    "original_train": 3555,
+    "unicorn_gold": 78
+  },
+  "third_view_origin": {
+    "augmented_translit": 3640,
+    "generated_translit": 0
+  },
+  "device": "cuda",
+  "amp": true,
+  "grad_accum": 1,
+  "effective_batch_size": 16,
+  "grad_checkpointing": false,
+  "dynamic_padding": false,
+  "length_bucketing": false,
+  "eval_batch_size": 16,
+  "cpu_threads": 0,
+  "train_seconds": 929.84
+}
