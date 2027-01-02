@@ -24,7 +24,7 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 
 ### Stage 5: Independent human-reviewed evaluation set (prepared; pending review)
 
-`scripts/stage5_review.py` (module `src/stage5_eval.py`) builds a new independent evaluation pool under `data/stage5/` from controlled-source groups not used in the frozen 68 triplets, train/validation/test, or Stage 2 external training data. It selects 90 groups (30 per label, seed 42) and writes four label-balanced review sheets. The sheets are **not human verified** and are not frozen (`data/stage5/STATUS.json`: `human_verified: false`). Human annotators must complete all three script forms and checks, then run `scripts/stage5_review.py finalize`; only after that does `data/stage5/FROZEN.json` exist. A provisional machine-drafted set (`scripts/stage5_provisional.py`, outputs under `data/stage5/provisional/`) fills missing forms and flags generated fields in `auto_draft_fields`; it remains **NOT human verified** (`human_verified: false`, `provisional: true`) and does not create `data/stage5/FROZEN.json`. Stage 5 is evaluation-only and is never used for training, augmentation, tuning, calibration or model selection. See `data/stage5/README.md` for the review workflow.
+`scripts/stage5_review.py` (module `src/stage5_eval.py`) builds a new independent evaluation pool under `data/stage5/` from controlled-source groups not used in the frozen 68 triplets, train/validation/test, or Stage 2 external training data. It selects 90 groups (30 per label, seed 42) and writes four label-balanced blank review sheets; no provisional machine-drafted set is included. The sheets are **not human verified** and are not frozen (`data/stage5/STATUS.json`: `human_verified: false`). Human annotators must write all missing forms themselves directly in `data/stage5/review/sheets/review_round1_reviewer{1..4}.csv`, fill their own checks, status and `confirmed_by`, then run `scripts/stage5_review.py status`, `revisions` and `finalize`; only after that does `data/stage5/FROZEN.json` exist. Stage 5 is evaluation-only and is never used for training, augmentation, tuning, calibration or model selection. See `data/stage5/README.md` for the review workflow.
 
 ### Stage 6: Final evaluation on the frozen Stage 5 set (script prepared; not run)
 
@@ -71,9 +71,8 @@ done
 python scripts/select_stage3_lambda.py \
   --results-dir results/stage3/dl --out results/stage3/lambda_tuning.csv \
   --best-out results/stage3/best_lambda.json
-# Stage 5 independent evaluation set (prepared; pending human review)
-python scripts/stage5_review.py prepare                  # build pool + unverified review sheets
-python scripts/stage5_provisional.py                     # machine-draft missing forms (provisional, NOT human verified)
+# Stage 5 independent evaluation set (blank human review sheets; pending human review)
+python scripts/stage5_review.py prepare                  # build pool + unverified blank review sheets
 python scripts/stage5_review.py status                   # check review progress/errors
 python scripts/stage5_review.py revisions                # create round-2 sheets after needs_revision
 python scripts/stage5_review.py finalize                 # freeze only after full human review

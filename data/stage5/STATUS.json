@@ -1,30 +1,14 @@
 {
   "stage": 5,
-  "status": "provisional_machine_drafted_pending_human_review",
+  "status": "pending_human_draft_and_review",
   "human_verified": false,
   "frozen": false,
-  "prepared_utc": "2027-01-02T03:51:03+00:00",
+  "prepared_utc": "2027-01-02T09:43:03+00:00",
   "selected_groups": 90,
   "review_sheets": [
     "data/stage5/review/sheets/review_round1_reviewer1.csv",
     "data/stage5/review/sheets/review_round1_reviewer2.csv",
     "data/stage5/review/sheets/review_round1_reviewer3.csv",
     "data/stage5/review/sheets/review_round1_reviewer4.csv"
-  ],
-  "provisional": true,
-  "provisional_utc": "2027-01-02T04:05:46+00:00",
-  "provisional_files": {
-    "machine_drafts": "data/stage5/drafts/machine_drafts.tsv",
-    "drafting_sheet_provisional": "data/stage5/provisional/drafting_sheet_provisional.csv",
-    "stage5_triplets_provisional": "data/stage5/provisional/stage5_triplets_provisional.csv",
-    "provisional_review_sheets": [
-      "data/stage5/provisional/review_sheets/provisional_round1_reviewer1.csv",
-      "data/stage5/provisional/review_sheets/provisional_round1_reviewer2.csv",
-      "data/stage5/provisional/review_sheets/provisional_round1_reviewer3.csv",
-      "data/stage5/provisional/review_sheets/provisional_round1_reviewer4.csv"
-    ]
-  },
-  "provisional_record": "data/stage5/provisional/PROVISIONAL.json",
-  "stage5_provisional_sha256": "81f19a3507d577cdbb3d4568da212f3198235dd87a8d9aac4171a5b8a7b5ce01",
-  "note": "PROVISIONAL MACHINE DRAFTS ONLY. NOT human verified and NOT frozen. Do not use for final Stage 5 evaluation or paper claims. No Stage 5 FROZEN.json was created. Complete human review with scripts/stage5_review.py and then run finalize."
+  ]
 }

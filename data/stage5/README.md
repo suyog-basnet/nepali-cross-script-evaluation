@@ -1,31 +1,15 @@
 # Stage 5: Independent human-reviewed evaluation set
 
-**Status: provisional machine drafts prepared, NOT human verified, NOT frozen.**
-These sheets are an unverified drafting/review template and **must not be used for
-final evaluation, model selection, calibration, training or tuning** until all
-rows are reviewed and `scripts/stage5_review.py finalize` succeeds.
+**Status: blank review sheets prepared, NOT human verified, NOT frozen.**
+These sheets are for human drafting and review and **must not be used for final
+evaluation, model selection, calibration, training or tuning** until all rows
+are reviewed and `scripts/stage5_review.py finalize` succeeds.
 
-## Provisional machine drafts (NOT human verified)
-
-`scripts/stage5_provisional.py` fills missing script forms from
-`drafts/machine_drafts.tsv` and marks every machine-filled field in
-`auto_draft_fields` (`devanagari`: 60, `romanized`: 17, `code_mixed`: 90).
-Source-provided Devanagari/Romanized text is preserved. Outputs are isolated
-under `provisional/`:
-
-- `provisional/drafting_sheet_provisional.csv`: 90 groups with all three script
-  fields filled; every generated field flagged.
-- `provisional/stage5_triplets_provisional.csv`: 270 long-format sentences
-  (cleaned against train/validation/test, Stage 2 external train and the frozen
-  68 triplets; leakage report is clean).
-- `provisional/review_sheets/`: provisional reviewer sheets for humans to edit.
-- `provisional/PROVISIONAL.json`: hashes, auto-draft counts and leakage audit.
-  It records `provisional: true`, `human_verified: false`, `frozen: false`.
-
-**No `data/stage5/FROZEN.json` exists.** The provisional files are drafts only
-and must not be used for final Stage 5 evaluation or paper claims. Human
-reviewers should continue editing `review/sheets/` (or copy/confirm from the
-provisional sheets), complete all checks and `confirmed_by`, then run `finalize`.
+No provisional machine-drafted set is included. Do not paste from
+`drafts/machine_drafts.tsv` or any other machine draft into the review sheets.
+If anyone has already read the machine drafts, assign them rows where they have
+not seen the draft or disclose that drafts were seen. If drafts are used after
+all, the paper must state that they were machine-drafted.
 
 ## What was prepared
 
@@ -39,30 +23,35 @@ provisional sheets), complete all checks and `confirmed_by`, then run `finalize`
 - `drafts/drafting_sheet.csv`: 90 selected groups (30 negative / 30 neutral /
   30 positive; seed 42).
 - `review/sheets/review_round1_reviewer{1..4}.csv`: the same 90 groups split
-  across four reviewers (22-23 groups each, label-balanced).
-- `STATUS.json`: machine-readable status (`human_verified: false`, `frozen: false`,
-  `provisional: true`).
+  across four reviewers (22-23 groups each, label-balanced) with blank text,
+  check and confirmation fields.
+- `STATUS.json`: machine-readable status (`human_verified: false`, `frozen: false`).
 
 Selection composition: 60 Romanized-only source groups, 17 Devanagari-only source
 groups, and 13 already-paired (Devanagari + Romanized) source groups. For the 17
-Devanagari-only groups a deterministic Romanized draft is prefilled and marked in
-`auto_draft_fields=romanized`; it is unverified and must be corrected if needed.
-`code_mixed` is always blank and must be drafted by a human.
+Devanagari-only groups a deterministic Romanized draft is prefilled by a
+transliteration rule and marked in `auto_draft_fields=romanized`; a human must
+check it and correct it if needed. All 90 `code_mixed` fields and the missing
+Devanagari fields must be written by human reviewers.
 
 The existing frozen `data/controlled/` triplets and `data/splits/` are untouched.
 
 ## Review workflow
 
-1. Each reviewer opens their assigned file under `data/stage5/review/sheets/`.
-   Edit the `devanagari`, `romanized` and `code_mixed` columns so all three forms
-   are present, natural and semantically equivalent. Use the `source_*` columns
-   for context. Replace `Reviewer N` with your real name or initials.
-2. Fill the five checks with `y` or `n`: `meaning_ok`, `polarity_ok`,
-   `context_ok`, `intensity_ok`, `label_ok`.
-3. Set `status` to one of:
+1. Each reviewer edits only their assigned file under
+   `data/stage5/review/sheets/review_round1_reviewer{1..4}.csv`. Do not copy
+   provisional files over these sheets and do not paste from
+   `drafts/machine_drafts.tsv`.
+2. Write the missing forms yourselves: all 90 `code_mixed` sentences, the missing
+   Devanagari ones, and check/fix the 17 rule-based `romanized` entries. Write
+   `code_mixed` the way you would really type it, with English words inside the
+   sentence and the meaning and strength of feeling unchanged.
+3. Fill the five checks with your own judgment (`y` or `n`): `meaning_ok`,
+   `polarity_ok`, `context_ok`, `intensity_ok`, `label_ok`.
+4. Replace `Reviewer N` with your name plus a number (for example `Bigya 1`),
+   set `status`, and put your name in `confirmed_by`.
    - `approved`: all three texts present, all five checks are `y`, and both
-     `reviewer` and `confirmed_by` are filled with a human name. If
-     `auto_draft_fields` is non-empty, check that field carefully before confirming.
+     `reviewer` and `confirmed_by` are filled with a human name.
    - `needs_revision`: provide `revised_devanagari`, `revised_romanized`,
      `revised_code_mixed` (only changed fields are required), plus `reason` and
      at least one `issue_tags` value. Then run:
@@ -71,19 +60,22 @@ The existing frozen `data/controlled/` triplets and `data/splits/` are untouched
      ```
      This creates a round-2 sheet assigned to a different reviewer.
    - `rejected`: provide `reason` and at least one `issue_tags` value.
-4. Check progress and validation errors:
+5. Check progress and validation errors:
    ```bash
    .venv/bin/python scripts/stage5_review.py status
    ```
-5. After every row is `approved` or `rejected`, finalize:
+6. After every row is `approved` or `rejected`, finalize:
    ```bash
+   .venv/bin/python scripts/stage5_review.py revisions
    .venv/bin/python scripts/stage5_review.py finalize
    ```
-   Finalize checks completeness, human confirmation, internal duplicates, leakage
-   against train/validation/test, Stage 2 external training data and the existing
-   frozen 68 triplets, and verifies that the original controlled frozen SHA-256 is
-   unchanged. It writes `stage5_triplets_final.csv`, `FROZEN.json`,
-   `stage5_summary.json` and `review/triplet_review.csv`.
+   If `revisions` creates a round-2 sheet, a different person must complete it
+   before `finalize`. Finalize checks completeness, human confirmation,
+   internal duplicates, leakage against train/validation/test, Stage 2 external
+   training data and the existing frozen 68 triplets, and verifies that the
+   original controlled frozen SHA-256 is unchanged. It writes
+   `stage5_triplets_final.csv`, `FROZEN.json`, `stage5_summary.json` and
+   `review/triplet_review.csv`.
 
 Allowed `issue_tags` values (separate multiple tags with `;`):
 `MISTRANSLATION`, `UNNATURAL`, `AMBIGUOUS`, `SENTIMENT_SHIFT`, `WRONG_LABEL`,
@@ -94,6 +86,9 @@ Allowed `issue_tags` values (separate multiple tags with `;`):
 
 - Never modify `data/controlled/cross_script_triplets_final.csv`,
   `data/controlled/FROZEN.json`, `data/splits/`, or existing seed-42 results.
+- Do not edit `FROZEN.json` or the status fields by hand to claim a review that
+  did not happen. `human_verified: true` is produced only by completed human
+  review followed by `scripts/stage5_review.py finalize`.
 - Stage 5 is a final independent evaluation set only. It must never be used for
   training, augmentation, tuning, calibration, weighting or model selection.
 - Do not report Stage 5 numbers until `data/stage5/FROZEN.json` exists and
