@@ -1,0 +1,14 @@
+{
+  "stage": 5,
+  "status": "pending_human_draft_and_review",
+  "human_verified": false,
+  "frozen": false,
+  "prepared_utc": "2027-01-02T03:51:03+00:00",
+  "selected_groups": 90,
+  "review_sheets": [
+    "data/stage5/review/sheets/review_round1_reviewer1.csv",
+    "data/stage5/review/sheets/review_round1_reviewer2.csv",
+    "data/stage5/review/sheets/review_round1_reviewer3.csv",
+    "data/stage5/review/sheets/review_round1_reviewer4.csv"
+  ]
+}

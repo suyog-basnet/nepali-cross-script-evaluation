@@ -1,0 +1,87 @@
+{
+  "stage": 5,
+  "status": "pending_human_draft_and_review",
+  "human_verified": false,
+  "frozen": false,
+  "prepared_utc": "2027-01-02T03:51:03+00:00",
+  "candidate_pool": {
+    "source_rows": 548,
+    "source_groups": 500,
+    "frozen_groups": 68,
+    "split_groups": 14797,
+    "stage2_external_rows": 3816,
+    "stage2_external_groups": 3816,
+    "reference_overlap_source_rows": 72,
+    "conflicting_or_invalid_label_groups": 0,
+    "unsupported_script_groups": 0,
+    "multi_row_script_groups": 1,
+    "exact_reference_overlap_groups": 0,
+    "near_duplicate_groups": 0,
+    "near_threshold": 0.85,
+    "eligible_groups": 431,
+    "eligible_by_label": {
+      "positive": 155,
+      "neutral": 145,
+      "negative": 131
+    },
+    "eligible_by_composition": {
+      "romanized": 295,
+      "devanagari": 95,
+      "devanagari+romanized": 41
+    },
+    "additional_skipped_groups": 1
+  },
+  "selection": {
+    "n_per_label": 30,
+    "seed": 42,
+    "selected_groups": 90,
+    "selected_by_label": {
+      "negative": 30,
+      "neutral": 30,
+      "positive": 30
+    },
+    "selected_by_composition": {
+      "romanized": 60,
+      "devanagari": 17,
+      "devanagari+romanized": 13
+    },
+    "auto_draft_fields": {
+      "(none)": 73,
+      "romanized": 17
+    },
+    "reviewers": 4,
+    "reviewer_label_counts": {
+      "Reviewer 1": {
+        "positive": 8,
+        "negative": 8,
+        "neutral": 7
+      },
+      "Reviewer 2": {
+        "positive": 8,
+        "negative": 8,
+        "neutral": 7
+      },
+      "Reviewer 3": {
+        "neutral": 8,
+        "positive": 7,
+        "negative": 7
+      },
+      "Reviewer 4": {
+        "neutral": 8,
+        "positive": 7,
+        "negative": 7
+      }
+    }
+  },
+  "files": {
+    "candidate_pool": "data/stage5/candidate_pool.csv",
+    "drafting_sheet": "data/stage5/drafts/drafting_sheet.csv",
+    "review_sheets": [
+      "data/stage5/review/sheets/review_round1_reviewer1.csv",
+      "data/stage5/review/sheets/review_round1_reviewer2.csv",
+      "data/stage5/review/sheets/review_round1_reviewer3.csv",
+      "data/stage5/review/sheets/review_round1_reviewer4.csv"
+    ]
+  },
+  "note": "Stage 5 sheets are NOT human verified. Do not use for evaluation or freeze until every row is reviewed and scripts/stage5_review.py finalize succeeds."
+}

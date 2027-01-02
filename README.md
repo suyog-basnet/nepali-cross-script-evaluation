@@ -22,6 +22,10 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 
 `scripts/train_stage3_consistency.py` (module `src/stage3_consistency.py`) is a separate S3 training track. It reads only the Stage 2 train-only tables and builds 17,650 records: 3,640 paired records with three aligned views `(Devanagari source, paired Romanized text, train-only stochastic transliteration variant)` plus 14,010 unpaired augmented rows (24,930 view-examples), after removing pooled rows used as pair views. The objective applies cross-entropy to every view plus a generalized three-way Jensen–Shannon divergence penalty with `lambda` in `[0.1, 2.0]` (validation grid: 0.1, 0.25, 0.5, 1.0, 1.5, 2.0). Stage 3 writes to `results/stage3/dl/` and `checkpoints/stage3/`, validates provenance and exact eval/triplet isolation before training, early-stops on validation macro-F1, and selects lambda only from validation metrics via `scripts/select_stage3_lambda.py` (test/triplet metrics are never used for tuning). Existing baseline outputs and `scripts/train_transformer.py` are unchanged.
 
+### Stage 5: Independent human-reviewed evaluation set (prepared; pending review)
+
+`scripts/stage5_review.py` (module `src/stage5_eval.py`) builds a new independent evaluation pool under `data/stage5/` from controlled-source groups not used in the frozen 68 triplets, train/validation/test, or Stage 2 external training data. It selects 90 groups (30 per label, seed 42) and writes four label-balanced review sheets. The sheets are **not human verified** and are not frozen (`data/stage5/STATUS.json`: `human_verified: false`). Human annotators must complete all three script forms and checks, then run `scripts/stage5_review.py finalize`; only after that does `data/stage5/FROZEN.json` exist. Stage 5 is evaluation-only and is never used for training, augmentation, tuning, calibration or model selection. See `data/stage5/README.md` for the review workflow.
+
 ## Repository layout
 
 | Path | Contents |
@@ -29,9 +33,9 @@ The controlled evaluation set (`data/controlled/cross_script_triplets_final.csv`
 | `data/` | Raw, processed and split data; controlled triplets, freeze record and review records |
 | `notebooks/` | `01` data preparation and `02` earlier SVM baseline (archived: do not re-run on the current splits), `03` TF-IDF baselines (Logistic Regression, SVM) and `04` model comparison and error analysis (current pipeline) |
 | `scripts/` | Model training, triplet statistics, split rebuilding (`rebuild_splits.py`), data preparation and strict data checks (`check_splits.py`) |
-| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), `stats.py` (bootstrap intervals, McNemar tests), `stage2_data.py` (S2 real data + train-only augmentation), `stage3_consistency.py` (S3 three-view JS consistency records/loss and validation-only lambda selection) |
-| `results/` | `baselines/`, `dl/`, `comparison/`, `figures/` |
-| `tests/` | Unit tests for `src/stats.py`, `src/cross_script_eval.py`, `src/split_utils.py`, transliteration and Stage 2 data |
+| `src/` | `cross_script_eval.py` (data loading, freeze check, metrics), `split_utils.py` (source-aware split helpers), `stats.py` (bootstrap intervals, McNemar tests), `stage2_data.py` (S2 real data + train-only augmentation), `stage3_consistency.py` (S3 three-view JS consistency records/loss and validation-only lambda selection), `stage4_ensemble.py` (validation-only ensemble/calibration helpers), `stage5_eval.py` (S5 independent evaluation-set preparation/review helpers) |
+| `results/` | `baselines/`, `dl/`, `comparison/`, `stage3/`, `stage4/`, `figures/` |
+| `tests/` | Unit/integration tests for `src/stats.py`, `src/cross_script_eval.py`, `src/split_utils.py`, transliteration, Stage 2 data, Stage 3 consistency, Stage 4 ensemble/calibration and Stage 5 evaluation-set helpers |
 
 ## Setup
 
@@ -63,6 +67,11 @@ done
 python scripts/select_stage3_lambda.py \
   --results-dir results/stage3/dl --out results/stage3/lambda_tuning.csv \
   --best-out results/stage3/best_lambda.json
+# Stage 5 independent evaluation set (prepared; pending human review)
+python scripts/stage5_review.py prepare                  # build pool + unverified review sheets
+python scripts/stage5_review.py status                   # check review progress/errors
+python scripts/stage5_review.py revisions                # create round-2 sheets after needs_revision
+python scripts/stage5_review.py finalize                 # freeze only after full human review
 # Comparison and error analysis: run notebooks/04_model_comparison_and_error_analysis.ipynb
 python scripts/triplet_stats.py                       # confidence intervals and McNemar tests
 python scripts/generate_paper_tables.py               # full comparison/significance tables
