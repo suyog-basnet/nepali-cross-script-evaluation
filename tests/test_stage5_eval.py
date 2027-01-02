@@ -15,6 +15,7 @@ from src.stage5_eval import (
     DRAFTING_COLUMNS,
     LONG_COLUMNS,
     REVIEW_COLUMNS,
+    apply_stage5_machine_drafts,
     assign_stage5_reviewers,
     build_stage5_candidate_pool,
     build_stage5_drafting_sheet,
@@ -257,6 +258,55 @@ class TestStage5Validation(unittest.TestCase):
             sha256_file(ROOT / "data/controlled/cross_script_triplets_final.csv"),
             FROZEN_SHA,
         )
+
+    def test_apply_machine_drafts_preserves_source_and_flags_generated(self) -> None:
+        draft = build_stage5_drafting_sheet(
+            pd.DataFrame(
+                [
+                    _pool_row("rom", "negative", rom="nepal ramro chhaina"),
+                    _pool_row("dev", "positive", dev="नेपाल राम्रो छ"),
+                    _pool_row(
+                        "pair",
+                        "neutral",
+                        dev="सामान्य समाचार",
+                        rom="samanya samachar",
+                    ),
+                ]
+            )
+        )
+        machine = pd.DataFrame(
+            [
+                {
+                    "group_id": "rom",
+                    "devanagari": "नेपाल राम्रो छैन",
+                    "romanized": "nepal ramro chhaina",
+                    "code_mixed": "Nepal ramro chhaina",
+                },
+                {
+                    "group_id": "dev",
+                    "devanagari": "नेपाल राम्रो छ",
+                    "romanized": "nepal ramro chha",
+                    "code_mixed": "Nepal ramro chha",
+                },
+                {
+                    "group_id": "pair",
+                    "devanagari": "सामान्य समाचार",
+                    "romanized": "samanya samachar",
+                    "code_mixed": "samanya news samachar",
+                },
+            ]
+        )
+        out, stats = apply_stage5_machine_drafts(draft, machine)
+        by_id = out.set_index("group_id")
+        self.assertEqual(by_id.loc["rom", "romanized"], "nepal ramro chhaina")
+        self.assertEqual(by_id.loc["rom", "auto_draft_fields"], "code_mixed;devanagari")
+        self.assertEqual(
+            by_id.loc["dev", "auto_draft_fields"], "code_mixed;romanized"
+        )
+        self.assertEqual(by_id.loc["pair", "auto_draft_fields"], "code_mixed")
+        self.assertEqual(stats["auto_draft_field_counts"]["code_mixed"], 3)
+        self.assertTrue((out["status"] == "pending_human_draft").all())
+        self.assertTrue((out["confirmed_by"] == "").all())
 
     def test_reviewer_assignment_is_balanced_and_reproducible(self) -> None:
         rows = []

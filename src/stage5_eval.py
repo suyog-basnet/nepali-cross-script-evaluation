@@ -370,6 +370,110 @@ def build_stage5_drafting_sheet(selected: pd.DataFrame) -> pd.DataFrame:
     return sheet[DRAFTING_COLUMNS]
 
 
+def apply_stage5_machine_drafts(
+    draft_sheet: pd.DataFrame,
+    machine_drafts: pd.DataFrame,
+) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Fill missing Stage 5 script forms from provisional machine drafts.
+
+    Source-provided Devanagari/Romanized text is always preserved.  Any field
+    filled from ``machine_drafts`` is recorded in ``auto_draft_fields``.  The
+    result remains unverified: status is set to ``pending_human_draft`` and no
+    reviewer checks or confirmations are created.
+    """
+    required = {"group_id", *SCRIPTS}
+    missing_cols = sorted(required - set(machine_drafts.columns))
+    if missing_cols:
+        raise ValueError(f"machine_drafts missing columns: {missing_cols}")
+    if machine_drafts["group_id"].astype(str).duplicated().any():
+        dups = sorted(
+            set(
+                machine_drafts.loc[
+                    machine_drafts["group_id"].astype(str).duplicated(keep=False),
+                    "group_id",
+                ].astype(str)
+            )
+        )
+        raise ValueError(f"machine_drafts has duplicate group_id rows: {dups[:10]}")
+
+    draft_gids = set(draft_sheet["group_id"].astype(str))
+    md_gids = set(machine_drafts["group_id"].astype(str))
+    missing = sorted(draft_gids - md_gids)
+    extra = sorted(md_gids - draft_gids)
+    if missing:
+        raise ValueError(f"machine_drafts missing selected groups: {missing[:10]}")
+    if extra:
+        raise ValueError(f"machine_drafts has extra groups: {extra[:10]}")
+
+    drafts = machine_drafts.set_index(machine_drafts["group_id"].astype(str))
+    out = draft_sheet.copy()
+    field_counts: dict[str, int] = {s: 0 for s in SCRIPTS}
+    composition_fields: dict[str, int] = {}
+
+    for i, row in out.iterrows():
+        gid = str(row["group_id"])
+        draft = drafts.loc[gid]
+        source_dev = str(row.get("source_devanagari", "") or "").strip()
+        source_rom = str(row.get("source_romanized", "") or "").strip()
+        existing_dev = str(row.get("devanagari", "") or "").strip()
+        existing_rom = str(row.get("romanized", "") or "").strip()
+
+        values = {
+            "devanagari": (
+                source_dev
+                or existing_dev
+                or str(draft["devanagari"] or "").strip()
+            ),
+            "romanized": (
+                source_rom
+                or existing_rom
+                or str(draft["romanized"] or "").strip()
+            ),
+            "code_mixed": str(draft["code_mixed"] or "").strip(),
+        }
+        auto_fields: list[str] = []
+        if not source_dev:
+            auto_fields.append("devanagari")
+        if not source_rom:
+            auto_fields.append("romanized")
+        if values["code_mixed"]:
+            auto_fields.append("code_mixed")
+        auto_fields = sorted(set(auto_fields))
+
+        for script in SCRIPTS:
+            out.at[i, script] = values[script]
+            if script in auto_fields:
+                field_counts[script] += 1
+        out.at[i, "auto_draft_fields"] = ";".join(auto_fields)
+        notes = "provisional machine draft; human review required"
+        if auto_fields:
+            notes += " (auto fields: " + ", ".join(auto_fields) + ")"
+        out.at[i, "draft_notes"] = notes
+        out.at[i, "status"] = "pending_human_draft"
+        for col in (
+            "meaning_ok",
+            "polarity_ok",
+            "context_ok",
+            "intensity_ok",
+            "label_ok",
+            "issue_tags",
+            "reason",
+            "confirmed_by",
+        ):
+            if col in out.columns:
+                out.at[i, col] = ""
+        comp = str(row.get("source_script_composition", ""))
+        composition_fields[comp] = composition_fields.get(comp, 0) + 1
+
+    stats = {
+        "groups": int(len(out)),
+        "auto_draft_field_counts": field_counts,
+        "groups_by_source_composition": composition_fields,
+        "all_code_mixed_machine_drafted": bool(field_counts["code_mixed"] == len(out)),
+    }
+    return out, stats
+
+
 def assign_stage5_reviewers(
     df: pd.DataFrame,
     *,
