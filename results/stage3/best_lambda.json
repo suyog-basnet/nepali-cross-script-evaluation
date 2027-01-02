@@ -1,0 +1,13 @@
+{
+  "run_key": "muril_s3_consistency_l0.5",
+  "model": "MuRIL",
+  "consistency_lambda": 0.5,
+  "seed": 42,
+  "val_accuracy": 0.7645600991325898,
+  "val_macro_f1": 0.7634684593231403,
+  "val_devanagari_macro_f1": 0.8103238390912567,
+  "val_negative_f1": 0.7489878542510121,
+  "val_neutral_f1": 0.69009009009009,
+  "val_positive_f1": 0.8513274336283185,
+  "val_romanized_macro_f1": 0.7445045760003227
+}
